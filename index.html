@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>House 3D Studio · NEW.pdf (Material Design 3)</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#eef3fa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto+Mono:wght@500&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
@@ -78,9 +82,11 @@
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;overflow:hidden;background:#cfe0ec;font-family:'Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--md-on-surf)}
-  canvas{display:block}
+  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#cfe0ec;font-family:'Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--md-on-surf)}
+  canvas{display:block;touch-action:none}
   svg.ic{width:16px;height:16px;fill:currentColor;flex-shrink:0;display:block;transition:transform .2s}
+  #sheetHandle{display:none;justify-content:center;align-items:center;padding:8px 0 2px;cursor:grab;touch-action:none}
+  #sheetHandle span{width:36px;height:4px;border-radius:999px;background:var(--md-outline);opacity:.45}
 
   /* ---- M3 Navigation Sheet (#hud) ---- */
   #hud{position:fixed;top:14px;left:14px;width:332px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;
@@ -274,6 +280,103 @@
   .lbl.meas span{color:inherit;opacity:.88}
   body.measure-on canvas{cursor:crosshair}
   #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px 'Plus Jakarta Sans',system-ui;color:#0b57d0;z-index:30;background:#eef3fa}
+
+  /* ---- On-Screen Mobile Touch Walk D-Pad ---- */
+  #touchPad{position:fixed;left:14px;bottom:84px;display:none;align-items:center;gap:8px;z-index:14;user-select:none;touch-action:none}
+  #touchPad.show{display:flex}
+  .tp-dpad{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,38px);gap:4px;
+           background:var(--md-surface);border:1px solid var(--md-outline-var);backdrop-filter:blur(16px);
+           padding:6px;border-radius:20px;box-shadow:var(--md-elev)}
+  .tp-btn{border:none;border-radius:11px;background:var(--md-surf-cont);color:var(--md-on-surf);
+          font:700 13px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;
+          cursor:pointer;touch-action:none;user-select:none;transition:background .1s,transform .1s}
+  .tp-btn:active,.tp-btn.act{background:var(--md-primary);color:var(--md-on-primary);transform:scale(.94)}
+  .tp-vert{display:flex;flex-direction:column;gap:5px;background:var(--md-surface);border:1px solid var(--md-outline-var);
+           backdrop-filter:blur(16px);padding:6px;border-radius:16px;box-shadow:var(--md-elev)}
+  .tp-vert .tp-btn{width:42px;height:34px;font-size:11px}
+
+  /* ---- Coarse Touch Ergonomics (Phones & Tablets) ---- */
+  @media (pointer: coarse) {
+    input[type=range]{height:16px;margin:7px 0 9px}
+    input[type=range]::-webkit-slider-thumb{width:14px;height:26px}
+    input[type=range]::-moz-range-thumb{width:14px;height:26px}
+    .fchip{min-height:38px;padding:8px 10px}
+    .seg button{padding:9px 4px}
+    .icon-btn{width:38px;height:38px}
+  }
+
+  /* ---- Mobile Portrait & Small Tablet Responsive Layout (Material 3 Bottom Sheet) ---- */
+  @media (max-width: 768px) {
+    #sheetHandle{display:flex}
+    #hud{top:auto;left:0;right:0;bottom:0;width:100%;max-width:100vw;max-height:43dvh;overflow-x:hidden;
+         border-radius:24px 24px 0 0;border-bottom:none;
+         padding-bottom:env(safe-area-inset-bottom,0px);
+         transition:max-height .26s cubic-bezier(.2,0,0,1),background .25s}
+    #hud.sheet-full{max-height:78dvh}
+    #hud.closed{max-height:calc(62px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
+    #hud .hd{padding:3px 10px 7px;gap:6px;min-width:0}
+    .brand{gap:8px;min-width:0;flex:1}
+    .brand-badge{width:32px;height:32px;border-radius:10px}
+    .brand-txt{min-width:0;flex:1}
+    .brand-txt strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-txt small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hd-btns{gap:1px;flex-shrink:0}
+    .hd-btns .icon-btn{width:32px;height:32px}
+    #hud:not(.closed) #col svg.ic{transform:rotate(180deg)}
+    #hud.closed #col svg.ic{transform:rotate(0deg)}
+    #tabs{padding:0 6px;min-width:0}
+    #tabs button{padding:5px 1px 7px;font-size:10px;min-width:0}
+    #body{padding:8px 10px 12px;min-width:0;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+    .m3-card{padding:9px 10px;min-width:0}
+    .seg{min-width:0;width:100%}
+    .seg button{padding:7px 2px;font-size:10.5px;gap:2px}
+    .seg button.on::before{width:11px;height:11px}
+    .fchips{gap:5px}
+    .fchip{min-height:36px;padding:6px 8px;font-size:11px;min-width:0}
+    .search-box input{font-size:16px}
+
+    #quickbar{top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;gap:6px;
+              overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+    #quickbar::-webkit-scrollbar{display:none}
+    #quickbar button{flex-shrink:0;height:34px;padding:0 12px;font-size:11.3px;white-space:nowrap}
+
+    #navDock{top:calc(52px + env(safe-area-inset-top,0px));bottom:auto;right:10px;gap:6px}
+    #compass{width:40px;height:40px}
+    .dock-pill button{width:38px;height:35px;font-size:11px}
+
+    #placeCard{left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
+               min-width:0;max-width:none;width:auto;padding:11px 14px;border-radius:20px;
+               transform:translateY(140%)}
+    #placeCard.show{transform:translateY(0)}
+
+    #snackbar{left:14px;right:14px;bottom:auto;top:calc(52px + env(safe-area-inset-top,0px));
+              text-align:center;transform:translateY(-70px)}
+    #snackbar.show{transform:translateY(0)}
+
+    #statusbar{display:none}
+    body.measure-on #statusbar{display:flex;bottom:auto;top:calc(52px + env(safe-area-inset-top,0px));left:10px;right:58px;font-size:10px;padding:5px 10px}
+    body.measure-on #statusbar .hint-txt,body.measure-on #statusbar .sep{display:none}
+
+    #touchPad{left:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+    .lbl{font-size:9.8px;padding:3px 7px;border-radius:8px}
+    .lbl span{font-size:8.6px}
+    .lbl.plot{font-size:9.4px;padding:2px 7px}
+    .lbl.plot3{font-size:10.2px;padding:4px 10px}
+  }
+
+  /* ---- Mobile Landscape Compact Mode ---- */
+  @media (max-height: 520px) and (max-width: 960px) {
+    #hud{top:8px;left:8px;width:280px;max-height:calc(100dvh - 16px);border-radius:22px}
+    #hud .hd{padding:9px 12px 7px}
+    #quickbar{top:8px;right:10px;left:298px;overflow-x:auto;scrollbar-width:none}
+    #quickbar::-webkit-scrollbar{display:none}
+    #quickbar button{flex-shrink:0;height:32px;padding:0 11px;font-size:11px}
+    #navDock{right:10px;bottom:10px;gap:5px}
+    #compass{width:38px;height:38px}
+    .dock-pill button{width:36px;height:31px}
+    #statusbar{display:none}
+    #snackbar{left:298px;bottom:10px}
+  }
 </style>
 <script src="./eluru_maps.js"></script>
 <script type="importmap">
@@ -287,6 +390,7 @@
 <div id="loading">Building 3D architectural studio…</div>
 
 <div id="hud">
+  <div id="sheetHandle" title="Swipe or tap to resize drawer"><span></span></div>
   <div class="hd" id="hdr">
     <div class="brand">
       <div class="brand-badge">
@@ -366,12 +470,13 @@
       <div class="m3-card">
         <div class="t">Layers &amp; visibility</div>
         <div class="fchips">
+          <label class="fchip" style="grid-column:span 2"><input type="checkbox" id="roadsChk" checked><svg class="ic" viewBox="0 0 24 24"><path d="M18 4h-2v3h-2V4h-4v3H8V4H6L3 20h6v-3h2v3h2v-3h2v3h6L18 4zm-7 9v-3h2v3h-2z"/></svg>3D Roads, footpaths &amp; storm drains</label>
           <label class="fchip"><input type="checkbox" id="roof" checked><svg class="ic" viewBox="0 0 24 24"><path d="M13 18h-2v-2h2v2zm2-4H9v6h6v-6zm4-4.7V4h-3v2.6L12 3 2 12h3l7-6.31L19 12h3l-3-2.7z"/></svg>Roof &amp; canopy</label>
-          <label class="fchip"><input type="checkbox" id="lbl" checked><svg class="ic" viewBox="0 0 24 24"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z"/></svg>Room labels</label>
+          <label class="fchip"><input type="checkbox" id="lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z"/></svg>Room labels</label>
           <label class="fchip"><input type="checkbox" id="furn" checked><svg class="ic" viewBox="0 0 24 24"><path d="M20 10V7c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v3c-1.1 0-2 .9-2 2v5h1.33L4 19h1l.67-2h12.67l.66 2h1l.67-2H22v-5c0-1.1-.9-2-2-2zm-2-3v3H6V7h12z"/></svg>Furniture</label>
           <label class="fchip"><input type="checkbox" id="doorsOpen" checked><svg class="ic" viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-4-6h-2v-2h2v2z"/></svg>Doors open</label>
           <label class="fchip"><input type="checkbox" id="siteChk" checked><svg class="ic" viewBox="0 0 24 24"><path d="M17 12h2L12 2 5.05 12H7l-3.9 6h6.92v4h3.96v-4H21z"/></svg>Plot 3 &amp; context</label>
-          <label class="fchip"><input type="checkbox" id="plotLblChk" checked><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Plot pins (1–22)</label>
+          <label class="fchip"><input type="checkbox" id="plotLblChk"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Plot pins (1–22)</label>
           <label class="fchip"><input type="checkbox" id="gridChk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg>1'/5' Plan grid</label>
           <label class="fchip"><input type="checkbox" id="edgesChk"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Crisp outlines</label>
         </div>
@@ -439,6 +544,8 @@
         <div class="t">Site, aerial &amp; technical views</div>
         <div class="grid" id="cams-ext">
           <button data-c="iso" class="cam-btn on">Plot 3 Isometric</button>
+          <button data-c="street" class="cam-btn">Street &amp; Footpath</button>
+          <button data-c="junction" class="cam-btn">12m/10m Junction</button>
           <button data-c="context" class="cam-btn">Layout Block 1–7</button>
           <button data-c="eluru" class="cam-btn">Eluru Satellite</button>
           <button data-c="plan" class="cam-btn">Top-Down Plan</button>
@@ -550,6 +657,25 @@
 
 <div id="snackbar">Ready</div>
 
+<!-- On-Screen Touch Walk D-Pad for Mobile / Tablet Walkthroughs -->
+<div id="touchPad" aria-label="Touch walk controls">
+  <div class="tp-dpad">
+    <div></div>
+    <button class="tp-btn" data-wk="w" title="Walk forward">▲</button>
+    <div></div>
+    <button class="tp-btn" data-wk="a" title="Step left">◀</button>
+    <button class="tp-btn" id="tpExit" title="Exit walk pad" style="font-size:11px">✕</button>
+    <button class="tp-btn" data-wk="d" title="Step right">▶</button>
+    <div></div>
+    <button class="tp-btn" data-wk="s" title="Walk back">▼</button>
+    <div></div>
+  </div>
+  <div class="tp-vert">
+    <button class="tp-btn" data-wk="e" title="Move up">+Y</button>
+    <button class="tp-btn" data-wk="q" title="Move down">−Y</button>
+  </div>
+</div>
+
 <div id="statusbar">
   <span id="coordTxt">X 0.0' · Z 0.0' · Y 0.0'</span>
   <span class="sep">|</span>
@@ -569,10 +695,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
    GF ceiling 10', slab 10–10.5, FF floor 10.5, FF ceiling 20.5, roof slab 20.5–21.
    ===================================================================== */
 const W = 27.84, D = 45.5, H = 10, FF = 10.5, GRADE = -1.5;
+const IS_MOBILE = matchMedia('(max-width: 820px)').matches || (navigator.maxTouchPoints > 1 && Math.min(innerWidth, innerHeight) < 820);
 
 /* ---------------- renderer / scene ---------------- */
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1.65 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -641,8 +768,9 @@ function makeTex(canvas, tileFt, isSRGB) {
   t.anisotropy = maxAniso;
   return t;
 }
-// Single-pass generator producing matched { map, bumpMap, roughnessMap }
+// Single-pass generator producing matched { map, bumpMap, roughnessMap } (auto-scaled on mobile for 4x faster boot)
 function pbrSet(size, tileFt, fn) {
+  size = IS_MOBILE ? Math.max(128, size >> 1) : size;
   const cA = document.createElement('canvas'), cB = document.createElement('canvas'), cR = document.createElement('canvas');
   cA.width = cA.height = cB.width = cB.height = cR.width = cR.height = size;
   const gA = cA.getContext('2d'), gB = cB.getContext('2d'), gR = cR.getContext('2d');
@@ -826,6 +954,59 @@ const pbrLeaf = pbrSet(256, 1.2, (u, v) => {
   return [g * 0.56, g, g * 0.44, 0.35 + vein * 0.45 + cell * 0.2, 0.62 + (1 - vein) * 0.2];
 });
 
+// 11. Municipal Civil Infrastructure PBR: Asphalt Macadam, Interlocking Paver Footpaths, Kerbs & Storm Drains
+const pbrAsphalt = pbrSet(512, 8.5, (u, v) => {
+  const macro = fbm(u, v, 4, 4, 710), grit = pnoise(u, v, 96, 723), chip = Math.pow(pnoise(u, v, 72, 737), 6);
+  const wear = fbm(u * 0.5, v * 2.0, 3, 3, 749);
+  const t = 58 + (macro - 0.5) * 14 + (grit - 0.5) * 18 + chip * 44 + (wear - 0.5) * 8;
+  return [t, t + 1, t + 3, 0.25 + grit * 0.5 + chip * 0.25, 0.80 + (1 - wear) * 0.14 - chip * 0.12];
+});
+const pbrFootpath = pbrSet(512, 3.0, (u, v) => {
+  // Staggered dual-tone municipal concrete interlocking paver blocks (8 rows x 4 cols per 3ft tile)
+  const rows = 8, ry = v * rows, row = ry | 0, fy = ry - row;
+  const cols = 4, rx = (u + (row % 2) * 0.125) * cols, col = rx | 0, fx = rx - col;
+  if (fy < 0.065 || fy > 0.935 || fx < 0.038 || fx > 0.962) return [82, 78, 73, 0.05, 0.96];
+  const bid = row * 29 + col * 13;
+  const edge = Math.min(fy - 0.065, 0.935 - fy, (fx - 0.038) * 1.6, (0.962 - fx) * 1.6);
+  const chamfer = edge < 0.07 ? 0.45 + (edge / 0.07) * 0.45 : 0.90;
+  const grain = pnoise(u, v, 64, 761), cloud = fbm(u, v, 6, 3, 773 + (bid & 31));
+  const sh = (NHASH[bid & 4095] - 0.5) * 18 + (grain - 0.5) * 14 + (cloud - 0.5) * 12;
+  // Alternating warm terracotta-red border/accent band & warm buff-grey pedestrian pavers
+  const warmBand = (row % 4 === 0);
+  const cr = (warmBand ? 186 : 182) + sh;
+  const cg = (warmBand ? 124 : 172) + sh * 0.88;
+  const cb = (warmBand ? 102 : 158) + sh * 0.78;
+  return [cr, cg, cb, chamfer + (grain - 0.5) * 0.12, 0.78 + (1 - grain) * 0.14];
+});
+const pbrKerb = pbrSet(256, 3.0, (u, v) => {
+  const jx = (u * 2) % 1;
+  if (jx < 0.025 || jx > 0.975) return [86, 84, 80, 0.06, 0.95];
+  const c = fbm(u, v, 6, 4, 791), g = pnoise(u, v, 48, 805);
+  const t = 196 + (c - 0.5) * 22 + (g - 0.5) * 14;
+  return [t, t - 2, t - 7, 0.45 + c * 0.3 + g * 0.2, 0.78 + (1 - g) * 0.14];
+});
+const pbrDrain = pbrSet(256, 3.0, (u, v) => {
+  const sx = (u * 1.5) % 1, sy = v;
+  if (sx < 0.03 || sx > 0.97 || sy < 0.04 || sy > 0.96) return [76, 74, 70, 0.06, 0.96];
+  // Twin slotted storm-water drain grate openings in precast RCC cover slab
+  const inSlotX = (sx > 0.24 && sx < 0.42) || (sx > 0.58 && sx < 0.76);
+  const inSlotY = sy > 0.36 && sy < 0.64;
+  if (inSlotX && inSlotY) return [28, 30, 32, 0.0, 0.98];
+  const c = fbm(u, v, 5, 3, 821), g = pnoise(u, v, 48, 833);
+  const t = 164 + (c - 0.5) * 20 + (g - 0.5) * 14;
+  return [t, t - 2, t - 6, 0.42 + g * 0.3, 0.84];
+});
+const pbrTactile = pbrSet(128, 1.0, (u, v) => {
+  const gx = (u * 5) % 1 - 0.5, gy = (v * 5) % 1 - 0.5, d = Math.hypot(gx, gy);
+  const dome = d < 0.30 ? 0.95 : 0.40;
+  const sh = d < 0.30 ? 12 : -8;
+  return [228 + sh, 178 + sh, 38 + sh * 0.5, dome, 0.65];
+});
+const pbrTerrainMicro = pbrSet(256, 12.0, (u, v) => {
+  const c = fbm(u, v, 5, 4, 851), g = pnoise(u, v, 64, 863);
+  return [128, 128, 128, 0.25 + c * 0.45 + g * 0.30, 0.92];
+});
+
 /* ---------------- materials (full PBR: Albedo + Bump + Roughness) ---------------- */
 const allMats = [];
 function M(color, rough = 0.8, metal = 0, extra = {}) {
@@ -847,10 +1028,17 @@ const porcelain   = MPBR(pbrPorcelain, 0.022, 1.0);
 const porcelainOv = overlay(MPBR(pbrPorcelain, 0.022, 1.0), 1);
 const woodFloor   = overlay(MPBR(pbrWoodFloor, 0.045, 1.0), 2);
 const antiskid    = overlay(MPBR(pbrSlate,     0.048, 1.0), 2);
-const stoneOv     = overlay(MPBR(pbrStone,     0.068, 1.0), 1);
+const stoneOv     = overlay(MPBR(pbrStone,     0.068, 1.0), 2);
 const terraceOv   = overlay(MPBR(pbrCotto,     0.050, 1.0), 1);
-const grassMat    = MPBR(pbrGrass, 0.085, 1.0);
+const grassMat    = overlay(MPBR(pbrGrass,     0.085, 1.0), 1);
 const soilMat     = overlay(MPBR(pbrSoil, 0.075, 1.0), 1);
+const asphaltMat  = overlay(MPBR(pbrAsphalt,  0.042, 1.0), 2);
+const shoulderMat = overlay(MPBR(pbrSoil,     0.055, 1.0, 0, 0xc8b598), 1);
+const footpathMat = MPBR(pbrFootpath, 0.048, 1.0);
+const kerbStoneMat= MPBR(pbrKerb,     0.035, 0.95);
+const drainSlabMat= MPBR(pbrDrain,    0.045, 0.96);
+const tactileMat  = MPBR(pbrTactile,  0.050, 0.85);
+const roadMarkMat = overlay(M(0xf2f4f7, 0.55, 0), 4);
 
 const glass = new THREE.MeshPhysicalMaterial({ color: 0xcfe4ee, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.24, envMapIntensity: 1.35, depthWrite: false, side: THREE.DoubleSide });
 const courtGlass = new THREE.MeshPhysicalMaterial({ color: 0xbfe2ea, roughness: 0.04, metalness: 0.05, transparent: true, opacity: 0.30, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide });
@@ -1212,37 +1400,51 @@ function plotPin(title, sub, x, y, z, primary = false) {
   const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o); plotLabels.push(o);
 }
 
-// Load pre-calibrated Eluru Janaki Nagar maps from eluru_maps.js
+// Load pre-calibrated High-Resolution Eluru Janaki Nagar maps from eluru_maps.js
 function loadDataTex(uri) {
   const t = new THREE.Texture();
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = maxAniso;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.generateMipmaps = true;
   if (uri) { const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; }; im.src = uri; }
   return t;
 }
 const EM = window.ELURU_MAPS || {};
 const texSatWide  = loadDataTex(EM.wide);
+const texSatMid   = loadDataTex(EM.mid || EM.wide);
 const texSatClose = loadDataTex(EM.close);
 const texDtcpPlan = loadDataTex(EM.plan);
 
-function mapPlane(tex, x0, x1, z0, z1, y, extra = {}) {
+function mapPlane(tex, x0, x1, z0, z1, y, extra = {}, microBumpRepeats = 0) {
   const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2);
-  const mat = new THREE.MeshStandardMaterial(Object.assign({ map: tex, roughness: 0.96, metalness: 0, envMapIntensity: 0.35 }, extra));
+  const bumpExtra = microBumpRepeats > 0 ? (() => {
+    const bm = pbrTerrainMicro.bumpMap.clone();
+    bm.wrapS = bm.wrapT = THREE.RepeatWrapping;
+    bm.repeat.set((x1 - x0) / 14, (z1 - z0) / 14);
+    bm.needsUpdate = true;
+    return { bumpMap: bm, bumpScale: 0.048 };
+  })() : {};
+  const mat = new THREE.MeshStandardMaterial(Object.assign({ map: tex, roughness: 0.94, metalness: 0, envMapIntensity: 0.36 }, bumpExtra, extra));
   const m = new THREE.Mesh(g, mat);
   m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.receiveShadow = true; m.userData.isMap = true;
   mapGrp.add(m); return m;
 }
-const meshSatWide  = mapPlane(texSatWide,  -1500, 1500, -1200, 1200, GRADE - 0.10);
-const meshSatClose = mapPlane(texSatClose, -240,  240,  -200,  220,  GRADE - 0.05, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-const meshDtcpFull = mapPlane(texDtcpPlan, -260,  260,  -210,  310,  GRADE - 0.02, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-const meshDtcpHyb  = mapPlane(texDtcpPlan, -260,  260,  -210,  310,  GRADE - 0.015, { transparent: true, opacity: 0.78, blending: THREE.MultiplyBlending, depthWrite: false });
-const meshPaperBg  = mapPlane(null, -1500, 1500, -1200, 1200, GRADE - 0.09, { color: 0xf4f6f9 });
-const meshLawnBg   = quad(mapGrp, grassMat, -900, 900, -900, 900, GRADE - 0.04); meshLawnBg.userData.isMap = true;
-scene.fog = new THREE.FogExp2(0xd8e5ee, 0.00042);
+const meshSatWide  = mapPlane(texSatWide,  -1700, 1700, -1360, 1360, GRADE - 0.30, {}, 1);
+const meshSatMid   = mapPlane(texSatMid,   -460,  560,  -420,  500,  GRADE - 0.18, {}, 1);
+const meshSatClose = mapPlane(texSatClose, -240,  240,  -200,  220,  GRADE - 0.07, {}, 1);
+const meshDtcpFull = mapPlane(texDtcpPlan, -260,  260,  -210,  310,  GRADE - 0.02, { roughness: 0.98 });
+const meshDtcpHyb  = mapPlane(texDtcpPlan, -260,  260,  -210,  310,  GRADE + 0.395, { transparent: true, opacity: 0.72, blending: THREE.MultiplyBlending, depthWrite: false, roughness: 1.0 });
+const meshPaperBg  = mapPlane(null, -1700, 1700, -1360, 1360, GRADE - 0.28, { color: 0xf6f8fb });
+const meshLawnBg   = quad(mapGrp, grassMat, -1100, 1100, -1100, 1100, GRADE - 0.05); meshLawnBg.userData.isMap = true;
+scene.fog = new THREE.FogExp2(0xd8e5ee, 0.00038);
 
 // Plot 3 Interior Manicured Lawn, Side Garden (8.5' NE strip outside Courtyard Jali), Driveway & Compound Wall
-const plot3Lawn = quad(yard, grassMat, -4.0, 36.32, -49.5, 17.4, GRADE + 0.01);
-quad(yard, stoneOv, 11.2, 26.2, 6.6, 21.0, GRADE + 0.02);   // driveway + culvert apron onto 10m front road
-quad(yard, stoneOv, 0.75, 9.5, 0.6, 3.5, GRADE + 0.02);
+const plot3Lawn = quad(yard, grassMat, -4.0, 36.32, -49.5, 17.4, GRADE + 0.018);
+quad(yard, stoneOv, 11.2, 25.8, 6.6, 17.52, GRADE + 0.032);   // interior driveway court inside Plot 3 gate
+quad(yard, stoneOv, 26.2, 29.8, 12.0, 17.52, GRADE + 0.032);  // pedestrian entry walk inside wicket gate
+quad(yard, stoneOv, 0.75, 9.5, 0.6, 3.5, GRADE + 0.028);
 // NE Side Garden stepping pavers along porous courtyard jali (x 27.84..36.32)
 for (let sz = 13.5; sz >= -34.0; sz -= 2.6) bx(yard, stoneOv, 30.4, 33.2, GRADE, GRADE + 0.06, sz - 0.75, sz + 0.75);
 tree(yard, 33.6, -24.5, GRADE, 9.2);   // tropical palm outside courtyard porous jali!
@@ -1320,28 +1522,246 @@ bx(yard, brass, 8.2, 10.1, GRADE + 2.8, GRADE + 3.5, 17.75, 17.82); // "PLOT 3" 
   bx(ctxGrp, nhMat, 82, 95, GRADE + 20.5, GRADE + 28.0, 94, 108); // stair headroom mumty
   bx(ctxGrp, nhTrim, 73, 86, GRADE + 9.5, GRADE + 10.3, 112, 123); // red-oxide porch roof visible in satellite!
   // Neighboring Janaki Nagar residences in LP. 82/2023 (North-West & North)
-  for (const [hx, hz, hw, hd, hh] of [[118, -32, 32, 38, 21], [122, 24, 30, 36, 11.5], [168, -45, 34, 40, 21.5], [-165, -240, 36, 42, 12]]) {
+  for (const [hx, hz, hw, hd, hh] of [[146, -42, 32, 38, 21], [146, 2, 30, 13, 11.5], [186, -88, 34, 34, 21.5], [-165, -240, 36, 42, 12]]) {
     bx(ctxGrp, nhMat, hx, hx + hw, GRADE, GRADE + hh, hz, hz + hd);
     bx(ctxGrp, coping, hx - 0.5, hx + hw + 0.5, GRADE + hh, GRADE + hh + 2.2, hz - 0.5, hz + hd + 0.5);
-  }
-
-  // Roadside Concrete Storm-Water Drains & Street-Light Poles along 10.00M & 12.00M Roads
-  bx(ctxGrp, plinthMat, -39.7, 75.0, GRADE, GRADE + 0.25, 17.75, 19.1, { edge: false });
-  bx(ctxGrp, plinthMat, -39.7, 75.0, GRADE, GRADE + 0.25, 49.0, 50.3, { edge: false });
-  for (const [px, pz, ang] of [[-38, 19.2, 0], [36, 19.2, 0], [-38, 49.2, Math.PI], [-78, -42, Math.PI / 2], [-78, 52, Math.PI / 2]]) {
-    cyl(ctxGrp, plinthMat, px, GRADE, pz, 0.18, 0.28, 21, 10);
-    const armZ = pz + Math.cos(ang) * 3.2, armX = px + Math.sin(ang) * 3.2;
-    rail(ctxGrp, [px, GRADE + 20.4, pz], [armX, GRADE + 21.2, armZ], 0.08, steel);
-    bx(ctxGrp, ceilLight, armX - 0.4, armX + 0.4, GRADE + 20.95, GRADE + 21.1, armZ - 0.4, armZ + 0.4, { cast: false });
   }
 
   // Tall Coastal-Andhra Coconut Palms & Broad Neem/Mango Trees around Janaki Nagar
   for (const [tx, tz, th] of [
     [52, -22, 24], [64, -85, 27], [18, -95, 25], [-24, -108, 26], [-95, -155, 28],
-    [88, 42, 26], [96, 145, 29], [-135, 165, 25], [-210, 35, 27], [145, -110, 30], [160, 85, 28]
+    [88, 62, 26], [96, 138, 29], [-135, 192, 25], [-210, 35, 27], [152, -115, 30], [160, 85, 28]
   ]) tree(ctxGrp, tx, tz, GRADE, th);
-  for (const [bx0, bz0, bs] of [[95, -75, 4.2], [-65, -175, 4.8], [135, 135, 5.2], [-215, -95, 4.5], [45, 185, 4.6]])
+  for (const [bx0, bz0, bs] of [[95, -75, 4.2], [-65, -175, 4.8], [135, 135, 5.2], [-215, -95, 4.5], [45, 192, 4.6]])
     bush(ctxGrp, bx0, GRADE, bz0, bs);
+}
+
+// ---- PROPER 3D MUNICIPAL ROADS, INTERLOCKING-PAVER FOOTPATHS, KERBS, STORM DRAINS & MARKINGS ----
+const roadsGrp = new THREE.Group();
+const streetLampLights = [];
+yard.add(roadsGrp);
+{
+  const ySub   = GRADE + 0.020;
+  const yRoadA = GRADE + 0.052; // existing angled collector streets
+  const yRoadB = GRADE + 0.058; // 10m & 12m cross roads
+  const yRoadC = GRADE + 0.064; // 12m main spine road (staggered by 4mm -> zero coplanar Z-fighting!)
+  const yMark  = GRADE + 0.078;
+  const yFoot  = GRADE + 0.34;
+  const yKerb  = GRADE + 0.38;
+
+  // Build raised 3D footpath + precast concrete kerb + slotted storm-water side drain along X or Z
+  function buildFootpath(axis, a0, a1, b0, b1, roadSide, hasDrain = true) {
+    if (a1 - a0 < 0.4) return;
+    const kw = 0.52, dw = hasDrain ? 1.15 : 0.0;
+    let k0, k1, p0, p1, d0, d1;
+    if (roadSide > 0) {
+      k0 = b1 - kw; k1 = b1; d0 = b0; d1 = b0 + dw; p0 = d1; p1 = k0;
+    } else {
+      k0 = b0; k1 = b0 + kw; d0 = b1 - dw; d1 = b1; p0 = k1; p1 = d0;
+    }
+    if (axis === 'x') {
+      bx(roadsGrp, kerbStoneMat, a0, a1, GRADE, yKerb, k0, k1, { edge: false });
+      bx(roadsGrp, footpathMat,  a0, a1, GRADE, yFoot, p0, p1, { edge: false });
+      if (hasDrain) bx(roadsGrp, drainSlabMat, a0, a1, GRADE, yFoot - 0.015, d0, d1, { edge: false });
+    } else {
+      bx(roadsGrp, kerbStoneMat, k0, k1, GRADE, yKerb, a0, a1, { edge: false });
+      bx(roadsGrp, footpathMat,  p0, p1, GRADE, yFoot, a0, a1, { edge: false });
+      if (hasDrain) bx(roadsGrp, drainSlabMat, d0, d1, GRADE, yFoot - 0.015, a0, a1, { edge: false });
+    }
+  }
+
+  // Sloped vehicular driveway curb-cut ramp across footpath + covered storm culvert
+  function buildDrivewayRamp(x0, x1, zWall, zRoad) {
+    bx(roadsGrp, drainSlabMat, x0, x1, GRADE, GRADE + 0.24, zWall, zWall + 1.25, { edge: false });
+    const steps = 6, dz = (zRoad - (zWall + 1.25)) / steps;
+    for (let i = 0; i < steps; i++) {
+      const h = mix(0.24, 0.068, (i + 0.5) / steps);
+      bx(roadsGrp, stoneOv, x0 + 0.35, x1 - 0.35, GRADE, GRADE + h, zWall + 1.25 + i * dz, zWall + 1.25 + (i + 1) * dz + 0.02, { edge: false });
+    }
+    bx(roadsGrp, kerbStoneMat, x0, x0 + 0.35, GRADE, GRADE + 0.26, zWall, zRoad, { edge: false });
+    bx(roadsGrp, kerbStoneMat, x1 - 0.35, x1, GRADE, GRADE + 0.26, zWall, zRoad, { edge: false });
+  }
+
+  // Dashed white thermoplastic centerline & solid edge lines
+  function roadLines(axis, a0, a1, bMin, bMax, skipRanges = []) {
+    const bc = (bMin + bMax) / 2, ew = 0.28, inset = 0.85;
+    const inSkip = v => skipRanges.some(([s0, s1]) => v >= s0 && v <= s1);
+    let segStart = null;
+    for (let s = a0; s <= a1; s += 1.0) {
+      const sk = inSkip(s) || s >= a1;
+      if (!sk && segStart === null) segStart = s;
+      else if (sk && segStart !== null) {
+        if (s - segStart > 2.0) {
+          if (axis === 'x') {
+            quad(roadsGrp, roadMarkMat, segStart, s, bMin + inset, bMin + inset + ew, yMark);
+            quad(roadsGrp, roadMarkMat, segStart, s, bMax - inset - ew, bMax - inset, yMark);
+          } else {
+            quad(roadsGrp, roadMarkMat, bMin + inset, bMin + inset + ew, segStart, s, yMark);
+            quad(roadsGrp, roadMarkMat, bMax - inset - ew, bMax - inset, segStart, s, yMark);
+          }
+        }
+        segStart = null;
+      }
+    }
+    for (let s = a0 + 4; s < a1 - 6; s += 13) {
+      if (inSkip(s) || inSkip(s + 7)) continue;
+      if (axis === 'x') quad(roadsGrp, roadMarkMat, s, s + 7, bc - 0.20, bc + 0.20, yMark);
+      else quad(roadsGrp, roadMarkMat, bc - 0.20, bc + 0.20, s, s + 7, yMark);
+    }
+  }
+
+  // Pedestrian zebra crosswalk + tactile yellow accessibility ramps at intersections
+  function zebraCrossing(axis, pos, bMin, bMax) {
+    for (let b = bMin + 1.4; b < bMax - 1.6; b += 2.3) {
+      if (axis === 'x') quad(roadsGrp, roadMarkMat, pos - 3.6, pos + 3.6, b, b + 1.25, yMark);
+      else quad(roadsGrp, roadMarkMat, b, b + 1.25, pos - 3.6, pos + 3.6, yMark);
+    }
+    if (axis === 'x') {
+      bx(roadsGrp, tactileMat, pos - 3.2, pos + 3.2, GRADE, yFoot + 0.02, bMin - 1.5, bMin - 0.55, { edge: false });
+      bx(roadsGrp, tactileMat, pos - 3.2, pos + 3.2, GRADE, yFoot + 0.02, bMax + 0.55, bMax + 1.5, { edge: false });
+    } else {
+      bx(roadsGrp, tactileMat, bMin - 1.5, bMin - 0.55, GRADE, yFoot + 0.02, pos - 3.2, pos + 3.2, { edge: false });
+      bx(roadsGrp, tactileMat, bMax + 0.55, bMax + 1.5, GRADE, yFoot + 0.02, pos - 3.2, pos + 3.2, { edge: false });
+    }
+  }
+
+  // Arbitrary-angle existing collector road builder (for diagonal Janaki Nagar & LP 82/2023 perimeter roads)
+  function buildAngledRoad(xA, zA, xB, zB, cwWidth, fpWidth, skipFootLeft = [], skipFootRight = [], yR = yRoadA) {
+    const dx = xB - xA, dz = zB - zA, len = Math.hypot(dx, dz);
+    const rg = new THREE.Group();
+    rg.position.set((xA + xB) / 2, 0, (zA + zB) / 2);
+    rg.rotation.y = Math.atan2(dx, dz);
+    roadsGrp.add(rg);
+
+    const hL = len / 2, hCW = cwWidth / 2, hTot = hCW + fpWidth;
+    quad(rg, shoulderMat, -hTot - 1.2, hTot + 1.2, -hL, hL, ySub - 0.004);
+    quad(rg, asphaltMat,  -hCW, hCW, -hL, hL, yR);
+    quad(rg, roadMarkMat, -hCW + 0.85, -hCW + 1.12, -hL + 8, hL - 8, yMark - 0.003);
+    quad(rg, roadMarkMat,  hCW - 1.12,  hCW - 0.85, -hL + 8, hL - 8, yMark - 0.003);
+    for (let s = -hL + 10; s < hL - 12; s += 14) quad(rg, roadMarkMat, -0.20, 0.20, s, s + 7.5, yMark - 0.003);
+
+    const emitSide = (xInner, xOuter, skips) => {
+      const sign = xInner < 0 ? 1 : -1;
+      let seg0 = null;
+      for (let z = -hL; z <= hL; z += 2.0) {
+        const distFromA = z + hL;
+        const blocked = skips.some(([s0, s1]) => distFromA >= s0 && distFromA <= s1) || z >= hL;
+        if (!blocked && seg0 === null) seg0 = z;
+        else if (blocked && seg0 !== null) {
+          if (z - seg0 > 3.0) {
+            const kw = 0.50;
+            if (sign > 0) {
+              bx(rg, kerbStoneMat, xInner - kw, xInner, GRADE, yKerb, seg0, z, { edge: false });
+              bx(rg, footpathMat,  xOuter, xInner - kw, GRADE, yFoot, seg0, z, { edge: false });
+            } else {
+              bx(rg, kerbStoneMat, xInner, xInner + kw, GRADE, yKerb, seg0, z, { edge: false });
+              bx(rg, footpathMat,  xInner + kw, xOuter, GRADE, yFoot, seg0, z, { edge: false });
+            }
+          }
+          seg0 = null;
+        }
+      }
+    };
+    if (fpWidth > 0.5) {
+      emitSide(-hCW, -hTot, skipFootLeft);
+      emitSide( hCW,  hTot, skipFootRight);
+    }
+  }
+
+  // 1. MAIN 12.00M WIDE SPINE ROAD (39.37' ROW: X ∈ [-79.07, -39.70], Z ∈ [-496, +465])
+  quad(roadsGrp, shoulderMat, -80.2, -38.6, -496, 465, ySub + 0.002);
+  quad(roadsGrp, asphaltMat,  -74.07, -44.70, -496, 465, yRoadC);
+  const spineCrossSkips = [[-318, -286], [-216, -184], [16.5, 51.4], [145.8, 180.8], [264, 299], [394, 429]];
+  roadLines('z', -486, 458, -74.07, -44.70, spineCrossSkips);
+  for (const [z0, z1] of [[-482, -316.5], [-287.5, -214.5], [-185.5, 17.53], [50.34, 146.90], [179.71, 265.0], [298.0, 395.0], [428.0, 460.0]]) {
+    buildFootpath('z', z0, z1, -44.70, -39.70, -1, true);
+    buildFootpath('z', z0, z1, -79.07, -74.07, +1, true);
+  }
+
+  // 2. PLOT 3 FRONT 10.00M ROAD + SOUTH BRANCH + EXISTING 12M CONTINUATION (Z ∈ [17.53, 50.34], X ∈ [-183.14, 298.0])
+  quad(roadsGrp, shoulderMat, -184.5, 298.0, 16.6, 51.3, ySub);
+  quad(roadsGrp, asphaltMat,  -183.14, 298.0, 22.03, 45.84, yRoadB);
+  roadLines('x', -180.0, 290.0, 22.03, 45.84, [[-80.5, -38.2], [100.5, 139.5]]);
+  buildFootpath('x', -183.14, -79.07, 17.53, 22.03, +1, true);
+  buildFootpath('x', -39.70,   10.75, 17.53, 22.03, +1, true);
+  buildDrivewayRamp(10.75, 25.85, 17.53, 22.03); // Plot 3 sloped vehicular gate curb-cut ramp!
+  bx(roadsGrp, stoneOv, 25.85, 30.10, GRADE, yFoot + 0.012, 17.53, 18.70, { edge: false });
+  bx(roadsGrp, footpathMat, 25.85, 30.10, GRADE, yFoot, 18.70, 21.51, { edge: false });
+  bx(roadsGrp, kerbStoneMat, 25.85, 30.10, GRADE, yKerb, 21.51, 22.03, { edge: false });
+  buildFootpath('x', 30.10,   102.00, 17.53, 22.03, +1, true);
+  buildFootpath('x', 138.00,  284.00, 17.53, 22.03, +1, true);
+  buildFootpath('x', -183.14, -79.07, 45.84, 50.34, -1, true);
+  buildFootpath('x', -39.70,  285.00, 45.84, 50.34, -1, true);
+
+  // 3. EAST PERIMETER 10.00M ROAD + EXISTING 12M CONTINUATION (Z ∈ [146.90, 179.71], X ∈ [-183.14, 311.0])
+  quad(roadsGrp, shoulderMat, -184.5, 311.0, 146.0, 180.6, ySub);
+  quad(roadsGrp, asphaltMat,  -183.14, 311.0, 151.40, 175.21, yRoadB);
+  roadLines('x', -180.0, 302.0, 151.40, 175.21, [[-80.5, -38.2]]);
+  buildFootpath('x', -183.14, -79.07, 146.90, 151.40, +1, true);
+  buildFootpath('x', -39.70,  296.00, 146.90, 151.40, +1, true);
+  buildFootpath('x', -183.14, -79.07, 175.21, 179.71, -1, true);
+  buildFootpath('x', -39.70,  297.00, 175.21, 179.71, -1, true);
+
+  // 4. EXISTING SURROUNDING COLONY ROADS & FOOTPATHS ALREADY AVAILABLE (LP 82/2023 & JANAKI NAGAR)
+  quad(roadsGrp, shoulderMat, 101.0, 139.0, -308.0, 22.03, ySub);
+  quad(roadsGrp, asphaltMat,  106.5, 133.5, -308.0, 22.03, yRoadA + 0.003);
+  roadLines('z', -296.0, 14.0, 106.5, 133.5, []);
+  buildFootpath('z', -294.0, 17.53, 102.0, 106.5, +1, true);
+  buildFootpath('z', -282.0, 17.53, 133.5, 138.0, -1, true);
+
+  for (const [z0, z1, xMax] of [[-316.5, -287.5, 92.0], [-214.5, -185.5, 48.0], [265.0, 298.0, 323.0], [395.0, 428.0, 338.0]]) {
+    const fp = 4.2, cw0 = z0 + fp, cw1 = z1 - fp;
+    quad(roadsGrp, shoulderMat, -184.0, xMax, z0 - 0.8, z1 + 0.8, ySub);
+    quad(roadsGrp, asphaltMat,  -183.14, xMax, cw0, cw1, yRoadB);
+    roadLines('x', -180.0, xMax - 6.0, cw0, cw1, [[-80.5, -38.2]]);
+    buildFootpath('x', -183.14, -79.07, z0, cw0, +1, false);
+    buildFootpath('x', -183.14, -79.07, cw1, z1, -1, false);
+    buildFootpath('x', -39.70, xMax - 12.0, z0, cw0, +1, false);
+    buildFootpath('x', -39.70, xMax - 12.0, cw1, z1, -1, false);
+  }
+
+  // LP. 82/2023 Eastern/Northern Perimeter Collector Road + Main Janaki Nagar Diagonal Collector Road
+  buildAngledRoad(276.0, -153.0, 348.0, 465.0, 24.0, 4.5, [], [[168, 209], [298, 339], [417, 458], [548, 589]], yRoadA + 0.002);
+  buildAngledRoad(-190.0, -638.0, 540.0, 121.0, 28.0, 5.0, [], [[162, 216], [426, 470], [652, 694]], yRoadA);
+
+  // 5. PEDESTRIAN ZEBRA CROSSINGS, TACTILE RAMPS, AVENUE TREE PITS & MUNICIPAL LED STREETLIGHTS
+  zebraCrossing('x', -35.0, 22.03, 45.84);
+  zebraCrossing('x', -83.8, 22.03, 45.84);
+  zebraCrossing('z',  12.8, -74.07, -44.70);
+  zebraCrossing('z',  55.1, -74.07, -44.70);
+  zebraCrossing('x', -35.0, 151.40, 175.21);
+  zebraCrossing('z', 142.2, -74.07, -44.70);
+
+  for (const [tx, tz] of [
+    [-22.0, 18.8], [3.5, 18.8], [45.0, 18.8], [64.0, 18.8],
+    [-16.0, 49.0], [22.0, 49.0], [56.0, 49.0],
+    [-41.2, -18.0], [-41.2, -68.0], [-41.2, 86.0],
+    [-77.6, -18.0], [-77.6, 86.0]
+  ]) {
+    bx(roadsGrp, kerbStoneMat, tx - 1.1, tx + 1.1, GRADE, yFoot + 0.08, tz - 0.9, tz + 0.9, { edge: false });
+    bx(roadsGrp, soilMat, tx - 0.85, tx + 0.85, GRADE, yFoot + 0.05, tz - 0.65, tz + 0.65, { edge: false });
+    bush(roadsGrp, tx, yFoot + 3.4, tz, 1.55);
+    cyl(roadsGrp, trunkMat, tx, yFoot, tz, 0.11, 0.15, 3.8, 8);
+  }
+
+  for (const [px, pz, ang, hasPointLight] of [
+    [-36.5, 18.5, 0, true], [8.8, 18.5, 0, true], [35.2, 18.5, 0, true], [68.0, 18.5, 0, false],
+    [-12.0, 49.4, Math.PI, true], [48.0, 49.4, Math.PI, false], [152.0, 18.5, 0, false],
+    [-40.6, -32.0, -Math.PI / 2, true], [-40.6, -96.0, -Math.PI / 2, false], [-40.6, 98.0, -Math.PI / 2, true],
+    [-78.2, 4.0, Math.PI / 2, false], [-78.2, 140.0, Math.PI / 2, false], [-128.0, 18.5, 0, false]
+  ]) {
+    cyl(roadsGrp, kerbStoneMat, px, GRADE, pz, 0.34, 0.44, 1.4, 10);
+    cyl(roadsGrp, frameMat, px, GRADE + 1.4, pz, 0.14, 0.22, 19.8, 10);
+    const armX = px + Math.sin(ang) * 3.6, armZ = pz + Math.cos(ang) * 3.6;
+    rail(roadsGrp, [px, GRADE + 20.8, pz], [armX, GRADE + 21.6, armZ], 0.08, frameMat);
+    bx(roadsGrp, frameMat, armX - 0.55, armX + 0.55, GRADE + 21.48, GRADE + 21.66, armZ - 0.36, armZ + 0.36, { edge: false });
+    bx(roadsGrp, ceilLight, armX - 0.46, armX + 0.46, GRADE + 21.40, GRADE + 21.49, armZ - 0.28, armZ + 0.28, { cast: false, edge: false });
+    if (hasPointLight) {
+      const sl = new THREE.PointLight(0xffd699, 28, 46, 1.7);
+      sl.position.set(armX, GRADE + 20.6, armZ); sl.userData.base = 28;
+      roadsGrp.add(sl); streetLampLights.push(sl);
+    }
+  }
 }
 
 // Floating 3D DTCP Plot Pins & Eluru Janaki Nagar Landmarks
@@ -1356,8 +1776,9 @@ plotPin('Plot 9', '10.06m × 14.63m', 19.8, 2.2, 122.0);
 plotPin('Plot 18', '12.34m × 16.77m', -99.5, 2.2, -10.0);
 plotPin('Plot 16', 'Excavation stage', -136.0, 2.2, 74.5);
 plotPin('Public Open Space', '809.40 sq.m + Amenity 22', -132.0, 2.5, -95.0);
-plotPin('10.00M Front Road', '33 ft wide · East-Southeast', 16.2, 1.2, 33.9);
-plotPin('12.00M Main Road', '40 ft wide · Layout Spine', -59.4, 1.2, 33.9);
+plotPin('10.00M Front Road', '33 ft ROW · 4.5\' Paver Footpaths', 16.2, 1.2, 33.9);
+plotPin('12.00M Main Road', '40 ft ROW · 5.0\' Paver Footpaths', -59.4, 1.2, 33.9);
+plotPin('Existing 12M Colony Road', 'LP. NO. 82/2023 · Footpaths', 120.0, 1.8, -55.0);
 plotPin('↖ Eluru Canal & KK Raju Green City', 'Janaki Nagar North-West', 260, 18, -260);
 plotPin('↙ Uma Nilayam & Krishna City', 'Approach Road West', -85, 16, -250);
 plotPin('↗ Calvary Prayer Fellowship', 'Janaki Nagar East', 240, 18, 220);
@@ -1784,8 +2205,9 @@ scene.add(hemi);
 
 const sun = new THREE.DirectionalLight(0xfff0dc, 3.2);
 sun.target.position.set(14, 4, -18);
-sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-Object.assign(sun.shadow.camera, { left: -46, right: 46, top: 46, bottom: -46, near: 1, far: 220 });
+const shMapRes = IS_MOBILE ? 2048 : 4096;
+sun.castShadow = true; sun.shadow.mapSize.set(shMapRes, shMapRes);
+Object.assign(sun.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, near: 1, far: 250 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
 scene.add(sun, sun.target);
 
@@ -1819,6 +2241,12 @@ for (const [grpRef, x, y, z, col, w] of [
   grpRef.add(l); accentLights.push(l);
 }
 
+streetLampLights.forEach(sl => accentLights.push(sl));
+// On mobile GPUs, keep key primary point lights active and cull secondary point lights for locked 60 FPS
+if (IS_MOBILE) {
+  interiorLights.forEach((l, idx) => { if (idx % 2 === 1) l.visible = false; });
+  accentLights.forEach((l, idx) => { if (idx > 6) l.visible = false; });
+}
 const LIGHT_PRESETS = {
   day:      { label: '☀️ Crisp Daylight', nightUI: false, time: 10.75, azi: 35,  sunI: 3.25, sunC: 0xfff2e0, hemiS: 0xe3f1ff, hemiG: 0x8d7d63, hemiI: 0.78, envI: 0.55, intPct: 55,  accPct: 15,  exp: 1.00, sky: ['#76aadc', '#cde1f0', '#eef3f2'] },
   morning:  { label: '🌅 Morning Jali',   nightUI: false, time: 7.5,   azi: 82,  sunI: 3.4,  sunC: 0xffd7a8, hemiS: 0xffead6, hemiG: 0x7d6d58, hemiI: 0.65, envI: 0.45, intPct: 75,  accPct: 45,  exp: 1.04, sky: ['#5f8ec4', '#e3c8b4', '#fce5c8'] },
@@ -1920,18 +2348,23 @@ label('OPEN TO BELOW', 'double-height living', 22.8, B + 2.0, -6.0, 'ff');
    CAMERAS & CONTROLS
    ===================================================================== */
 const el = renderer.domElement;
-const camP = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.3, 4500);
-camP.position.set(64, 52, 42);
-const ctlP = new OrbitControls(camP, el); ctlP.target.set(14, 5, -19); ctlP.enableDamping = true; ctlP.dampingFactor = 0.08;
+const isPortrait = () => innerWidth < innerHeight && innerWidth <= 768;
+const camP = new THREE.PerspectiveCamera(isPortrait() ? 46 : 40, innerWidth / innerHeight, 0.3, 4500);
+camP.position.set(isPortrait() ? 78 : 64, isPortrait() ? 64 : 52, isPortrait() ? 56 : 42);
+const ctlP = new OrbitControls(camP, el); ctlP.target.set(14, isPortrait() ? 1 : 5, -19); ctlP.enableDamping = true; ctlP.dampingFactor = 0.08;
 ctlP.maxPolarAngle = Math.PI * 0.495; ctlP.minDistance = 0.5; ctlP.maxDistance = 1500;
+ctlP.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+ctlP.rotateSpeed = IS_MOBILE ? 0.78 : 1.0;
 
 const camPlan = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 500);
 camPlan.up.set(0, 0, -1); camPlan.position.set(13.92, 150, -16.1); camPlan.lookAt(13.92, 0, -16.1);
 const ctlPlan = new OrbitControls(camPlan, el); ctlPlan.target.set(13.92, 0, -16.1); ctlPlan.enableRotate = false; ctlPlan.screenSpacePanning = true; ctlPlan.enabled = false;
+ctlPlan.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
 
 const camElev = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.5, 500);
 camElev.position.set(13.92, 9.8, 16.8); camElev.lookAt(13.92, 9.8, 0);
 const ctlElev = new OrbitControls(camElev, el); ctlElev.target.set(13.92, 9.8, 0); ctlElev.enableRotate = false; ctlElev.screenSpacePanning = true; ctlElev.enabled = false;
+ctlElev.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_PAN };
 
 function fitOrtho(cam, w, h) {
   const a = innerWidth / innerHeight; let vh = h, vw = h * a; if (vw < w) { vw = w; vh = w / a; }
@@ -1942,20 +2375,29 @@ let active = camP, activeCtl = ctlP, tween = null;
 function useCam(c, ctl) { active = c; activeCtl = ctl; [ctlP, ctlPlan, ctlElev].forEach(k => k.enabled = (k === ctl)); }
 function setFov(f) { camP.fov = f; camP.updateProjectionMatrix(); document.getElementById('fov').value = f; document.getElementById('fovv').textContent = Math.round(f) + '°'; if (typeof syncRanges === 'function') syncRanges(); }
 function flyTo(pos, tgt, dur = 1.05, fov = 40) {
-  setFov(fov); useCam(camP, ctlP);
-  tween = { p0: camP.position.clone(), t0: ctlP.target.clone(), p1: new THREE.Vector3(...pos), t1: new THREE.Vector3(...tgt), s: performance.now(), d: dur * 1000 };
+  const port = isPortrait();
+  const adjFov = port ? Math.min(68, fov + 7) : fov;
+  const pVec = new THREE.Vector3(...pos), tVec = new THREE.Vector3(...tgt);
+  if (port && pVec.distanceTo(tVec) > 22) {
+    const dir = pVec.clone().sub(tVec).multiplyScalar(1.16);
+    pVec.copy(tVec).add(dir);
+    tVec.y -= Math.min(7, pVec.distanceTo(tVec) * 0.06);
+  }
+  setFov(adjFov); useCam(camP, ctlP);
+  tween = { p0: camP.position.clone(), t0: ctlP.target.clone(), p1: pVec, t1: tVec, s: performance.now(), d: dur * 1000 };
 }
 
 /* =====================================================================
    STATE, RENDER STYLES, EXPLODED VIEW & INTERACTIVE CONTROLS
    ===================================================================== */
-let mode = 'full', roofOn = true, cutH = 10, labelsOn = true, plotLblsOn = true, curCam = 'iso', curStyle = 'pbr', curMap = 'sat';
+let mode = 'full', roofOn = true, cutH = 10, labelsOn = false, plotLblsOn = false, roadsOn = true, curCam = 'iso', curStyle = 'pbr', curMap = 'sat';
 let edgesOn = false, explodeCur = 0, explodeTgt = 0;
 
-const MAP_LABELS = { sat: '🛰️ Satellite', hybrid: '🗺️ Hybrid + DTCP', plan: '📐 DTCP Plan', lawn: '🌿 Studio Lawn' };
+const MAP_LABELS = { sat: '🛰️ Satellite HD', hybrid: '🗺️ Hybrid + DTCP', plan: '📐 DTCP Plan', lawn: '🌿 Studio Lawn' };
 function setMapMode(mm) {
   curMap = mm;
   meshSatWide.visible  = (mm === 'sat' || mm === 'hybrid');
+  meshSatMid.visible   = (mm === 'sat' || mm === 'hybrid');
   meshSatClose.visible = (mm === 'sat' || mm === 'hybrid');
   meshDtcpHyb.visible  = (mm === 'hybrid');
   meshDtcpFull.visible = (mm === 'plan');
@@ -1963,8 +2405,9 @@ function setMapMode(mm) {
   meshLawnBg.visible   = (mm === 'lawn');
   plot3Lawn.visible    = (mm !== 'plan');
   ctxGrp.visible       = (mm !== 'lawn');
+  roadsGrp.visible     = roadsOn && (mm !== 'plan');
   document.querySelectorAll('#mapModes button').forEach(b => b.classList.toggle('on', b.dataset.mm === mm));
-  const qm = document.getElementById('qMap'); if (qm) qm.textContent = MAP_LABELS[mm] || '🛰️ Satellite';
+  const qm = document.getElementById('qMap'); if (qm) qm.textContent = MAP_LABELS[mm] || '🛰️ Satellite HD';
 }
 
 function applyCut() {
@@ -2002,11 +2445,13 @@ function updateVis() {
   G.roof.visible = mode !== 'gf' && roofEff;
   G.sky.visible = roofOn && (mode !== 'gf' || fullH);
   const elevHide = curCam === 'front' || curCam === 'east';
+  const intCams = ['court', 'living', 'dining', 'bed1', 'bed2', 'upper'];
+  const inWalk = intCams.includes(curCam);
   for (const l of labels) {
     const showFloor = isExp ? true : (l.floor === 'gf' ? mode === 'gf' : mode !== 'gf');
     l.obj.visible = labelsOn && !elevHide && showFloor;
   }
-  for (const pl of plotLabels) pl.visible = plotLblsOn && !elevHide && G.yard.visible;
+  for (const pl of plotLabels) pl.visible = plotLblsOn && !elevHide && !inWalk && G.yard.visible;
   document.querySelectorAll('#floors button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   document.getElementById('qExplode').classList.toggle('on', isExp);
 }
@@ -2041,6 +2486,7 @@ document.getElementById('doorsOpen').onchange = e => {
 document.querySelectorAll('#mapModes button').forEach(b => b.onclick = () => { setMapMode(b.dataset.mm); toast(`Map overlay: ${MAP_LABELS[b.dataset.mm]}`); });
 const mapKeys = ['sat', 'hybrid', 'plan', 'lawn'];
 document.getElementById('qMap').onclick = () => { const nx = mapKeys[(mapKeys.indexOf(curMap) + 1) % mapKeys.length]; setMapMode(nx); toast(`Map overlay: ${MAP_LABELS[nx]}`); };
+document.getElementById('roadsChk').onchange = e => { roadsOn = e.target.checked; roadsGrp.visible = roadsOn && (curMap !== 'plan'); };
 document.getElementById('siteChk').onchange = e => { G.yard.visible = mapGrp.visible = e.target.checked; updateVis(); };
 document.getElementById('plotLblChk').onchange = e => { plotLblsOn = e.target.checked; updateVis(); };
 document.getElementById('gridChk').onchange = e => { G.grid.visible = e.target.checked; };
@@ -2057,9 +2503,11 @@ document.getElementById('expLvl').oninput = e => { const v = parseFloat(e.target
 
 // Camera presets
 const PRESETS = {
-  iso:     () => { curCam = 'iso'; updateVis(); flyTo([72, 54, 48], [15, 5, -17], 1.05, 40); },
-  context: () => { curCam = 'context'; updateVis(); flyTo([-118, 138, 158], [10, 3, 5], 1.15, 42); },
-  eluru:   () => { curCam = 'eluru'; updateVis(); flyTo([-195, 480, 290], [10, 0, -10], 1.25, 44); },
+  iso:      () => { curCam = 'iso'; updateVis(); flyTo([72, 54, 48], [15, 5, -17], 1.05, 40); },
+  street:   () => { curCam = 'street'; updateVis(); flyTo([-22, 11.5, 34.5], [20, 4.5, 11.5], 1.05, 48); },
+  junction: () => { curCam = 'junction'; updateVis(); flyTo([-96, 48, 86], [-18, 2, 24], 1.1, 44); },
+  context:  () => { curCam = 'context'; updateVis(); flyTo([-118, 138, 158], [10, 3, 5], 1.15, 42); },
+  eluru:    () => { curCam = 'eluru'; updateVis(); flyTo([-195, 480, 290], [10, 0, -10], 1.25, 44); },
   nw:      () => { curCam = 'nw'; updateVis(); flyTo([-42, 50, -82], [15, 6, -22], 1.05, 40); },
   bird:    () => { curCam = 'bird'; updateVis(); flyTo([42, 36, -64], [14, 12.5, -35], 1.05, 42); },
   plan:    () => { curCam = 'plan'; if (mode === 'full' || mode === 'exploded') setMode('gf'); setCut(4); useCam(camPlan, ctlPlan); camPlan.zoom = 1; camPlan.position.set(16.16, 150, -16.0); ctlPlan.target.set(16.16, 0, -16.0); camPlan.updateProjectionMatrix(); updateVis(); },
@@ -2171,6 +2619,9 @@ function showSpaceCard(sp, fly = false) {
   document.getElementById('pcSub').textContent = `${sp.floor === 'gf' ? 'Ground Floor' : 'First Floor'} · Bounds X(${x0.toFixed(1)}'–${x1.toFixed(1)}') Z(${z0.toFixed(1)}'–${z1.toFixed(1)}')`;
   document.getElementById('pcBadges').innerHTML = `<span class="pc-badge">📐 ${sp.dims}</span><span class="pc-badge">▣ ~${sp.sqft} sq.ft</span><span class="pc-badge">✦ ${sp.mat}</span>`;
   document.getElementById('placeCard').classList.add('show');
+  if (innerWidth <= 768) {
+    const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
+  }
   renderSpaceList();
   if (fly) {
     if (mode === 'gf' && sp.floor === 'ff') setMode('full');
@@ -2229,20 +2680,79 @@ document.getElementById('shareBtn').onclick = () => {
 };
 
 function toggleHud() {
-  const h = document.getElementById('hud'); h.classList.toggle('closed');
+  const h = document.getElementById('hud');
+  h.classList.remove('sheet-full');
+  h.classList.toggle('closed');
 }
 document.getElementById('col').onclick = e => { e.stopPropagation(); toggleHud(); };
+
+// Mobile Material 3 Bottom Sheet swipe / tap gestures (Closed <-> Half-Peek <-> Full Sheet)
+{
+  const h = document.getElementById('hud'), handle = document.getElementById('sheetHandle'), hdr = document.getElementById('hdr');
+  let sy = null;
+  const onStart = e => { if (innerWidth > 768 || e.target.closest('button')) return; sy = e.touches ? e.touches[0].clientY : e.clientY; };
+  const onEnd = e => {
+    if (sy === null || innerWidth > 768) return;
+    const ey = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+    const dy = ey - sy; sy = null;
+    if (Math.abs(dy) < 10) {
+      if (e.target.closest('#sheetHandle')) {
+        if (h.classList.contains('closed')) h.classList.remove('closed');
+        else if (!h.classList.contains('sheet-full')) h.classList.add('sheet-full');
+        else { h.classList.remove('sheet-full'); h.classList.add('closed'); }
+      }
+      return;
+    }
+    if (dy < -28) {
+      if (h.classList.contains('closed')) h.classList.remove('closed');
+      else h.classList.add('sheet-full');
+      document.getElementById('placeCard').classList.remove('show');
+    } else if (dy > 28) {
+      if (h.classList.contains('sheet-full')) h.classList.remove('sheet-full');
+      else h.classList.add('closed');
+    }
+  };
+  [handle, hdr].forEach(elH => {
+    elH.addEventListener('touchstart', onStart, { passive: true });
+    elH.addEventListener('touchend', onEnd, { passive: true });
+    elH.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') onStart(e); });
+    elH.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') onEnd(e); });
+  });
+}
+
+// On-Screen Touch Walk D-Pad bindings
+const touchPad = document.getElementById('touchPad');
+touchPad.querySelectorAll('[data-wk]').forEach(btn => {
+  const k = btn.dataset.wk;
+  const setK = on => { keys[k] = on; btn.classList.toggle('act', on); };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); btn.setPointerCapture?.(e.pointerId); setK(true); });
+  btn.addEventListener('pointerup', () => setK(false));
+  btn.addEventListener('pointercancel', () => setK(false));
+  btn.addEventListener('lostpointercapture', () => setK(false));
+});
+document.getElementById('tpExit').onclick = () => {
+  touchPad.classList.remove('show');
+  ['w','a','s','d','q','e'].forEach(k => keys[k] = false);
+  selectCam('iso');
+};
 
 // Right-side Google Earth Navigation Dock actions
 document.getElementById('btn2d3d').onclick = () => {
   const to2D = active !== camPlan;
+  touchPad.classList.remove('show');
   selectCam(to2D ? 'plan' : 'iso');
   document.getElementById('btn2d3d').textContent = to2D ? '3D' : '2D';
   document.getElementById('btn2d3d').classList.toggle('on', to2D);
 };
 document.getElementById('walkBtn').onclick = () => {
   selectCam('living');
-  toast('Eye-level walk mode · Use WASD / Arrows to explore');
+  if (IS_MOBILE || navigator.maxTouchPoints > 0 || innerWidth <= 900) {
+    const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
+    touchPad.classList.add('show');
+    toast('Touch Walk active · Use thumb D-Pad + drag to look');
+  } else {
+    toast('Eye-level walk mode · Use WASD / Arrows to explore');
+  }
 };
 document.getElementById('zoomIn').onclick = () => {
   if (active === camP) { camP.position.lerp(ctlP.target, 0.22); }
@@ -2298,16 +2808,23 @@ function pickWorld(ev) {
   return hits.length ? hits[0].point : null;
 }
 
+let lastHoverPick = 0;
 el.addEventListener('pointermove', ev => {
+  if (ev.pointerType !== 'mouse' || ev.buttons !== 0) return;
+  const now = performance.now();
+  if (now - lastHoverPick < 55) return;
+  lastHoverPick = now;
   const pt = pickWorld(ev);
   if (pt) document.getElementById('coordTxt').textContent = `X ${pt.x.toFixed(1)}' · Z ${pt.z.toFixed(1)}' · Y ${pt.y.toFixed(1)}'`;
 });
 let downPos = [0, 0];
 el.addEventListener('pointerdown', ev => { downPos = [ev.clientX, ev.clientY]; });
 el.addEventListener('pointerup', ev => {
-  if (ev.button !== 0) return;
-  if (Math.hypot(ev.clientX - downPos[0], ev.clientY - downPos[1]) > 5) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  const slop = ev.pointerType === 'touch' ? 13 : 5;
+  if (Math.hypot(ev.clientX - downPos[0], ev.clientY - downPos[1]) > slop) return;
   const pt = pickWorld(ev); if (!pt) return;
+  document.getElementById('coordTxt').textContent = `X ${pt.x.toFixed(1)}' · Z ${pt.z.toFixed(1)}' · Y ${pt.y.toFixed(1)}'`;
 
   if (!measureOn) {
     // Click-to-inspect room in 3D!
@@ -2344,10 +2861,11 @@ document.getElementById('resetBtn').onclick = () => {
   if (ctlP.autoRotate) toggleSpin();
   uiDarkOverride = null;
   document.getElementById('roof').checked = roofOn = true;
-  document.getElementById('lbl').checked = labelsOn = true;
+  document.getElementById('lbl').checked = labelsOn = false;
   document.getElementById('furn').checked = gfFurn.visible = ffFurn.visible = true;
+  document.getElementById('roadsChk').checked = roadsOn = true;
   document.getElementById('siteChk').checked = G.yard.visible = mapGrp.visible = true;
-  document.getElementById('plotLblChk').checked = plotLblsOn = true;
+  document.getElementById('plotLblChk').checked = plotLblsOn = false;
   document.getElementById('gridChk').checked = G.grid.visible = false;
   document.getElementById('edgesChk').checked = edgesOn = false;
   document.getElementById('sunArcChk').checked = sunArcGrp.visible = false;
@@ -2422,7 +2940,8 @@ function loop(now) {
 
   activeCtl.update();
   if (active === camP) {
-    const farOut = camP.position.distanceTo(ctlP.target) > 190;
+    const dist = camP.position.distanceTo(ctlP.target);
+    const farOut = dist > (innerWidth <= 768 ? 82 : 175);
     const elevHide = curCam === 'front' || curCam === 'east';
     const isExp = mode === 'exploded';
     for (const l of labels) {
@@ -2451,6 +2970,7 @@ setMapMode('sat'); setLighting('day'); applyCut(); updateVis(); syncRanges();
   if (q.get('tab')) { const tb = document.querySelector(`#tabs button[data-tab="${q.get('tab')}"]`); if (tb) tb.click(); }
   const c = q.get('cam');
   if (c && PRESETS[c]) { selectCam(c); if (tween) { camP.position.copy(tween.p1); ctlP.target.copy(tween.t1); tween = null; } }
+  if (q.get('walkpad') === '1') { document.getElementById('hud').classList.add('closed'); touchPad.classList.add('show'); }
   if (q.get('space')) { const sp = SPACES.find(s => s.id === q.get('space')); if (sp) showSpaceCard(sp, false); }
   syncRanges();
 }
