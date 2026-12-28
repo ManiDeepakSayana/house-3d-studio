@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto+Mono:wght@500&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Roboto+Mono:wght@500&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ===================================================================
      GOOGLE MATERIAL DESIGN 3 (MATERIAL YOU) TOKEN SYSTEM
@@ -82,7 +82,8 @@
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#cfe0ec;font-family:'Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--md-on-surf)}
+  html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#cfe0ec;font-family:'Roboto','Noto Sans Telugu',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--md-on-surf)}
+  button,select,input,.lbl{font-family:'Plus Jakarta Sans','Noto Sans Telugu','Roboto',system-ui,sans-serif}
   canvas{display:block;touch-action:none}
   svg.ic{width:16px;height:16px;fill:currentColor;flex-shrink:0;display:block;transition:transform .2s}
   #sheetHandle{display:none;justify-content:center;align-items:center;padding:8px 0 2px;cursor:grab;touch-action:none}
@@ -93,18 +94,21 @@
        background:var(--md-surface);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
        border:1px solid var(--md-outline-var);border-radius:28px;box-shadow:var(--md-elev);
        color:var(--md-on-surf);font-size:12.5px;z-index:12;user-select:none;transition:background .25s,color .25s,box-shadow .25s}
-  #hud .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;gap:8px}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .brand-badge{width:36px;height:36px;border-radius:12px;background:var(--md-pri-cont);color:var(--md-on-pri-cont);
+  #hud .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 13px 9px;gap:6px}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+  .brand-badge{width:34px;height:34px;border-radius:11px;background:var(--md-pri-cont);color:var(--md-on-pri-cont);
                display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .brand-badge svg.ic{width:20px;height:20px}
-  .brand-txt strong{display:block;font:700 14.5px/1.2 'Plus Jakarta Sans','Roboto',sans-serif;letter-spacing:-.1px}
-  .brand-txt small{display:block;font:500 11px/1.25 'Roboto',sans-serif;color:var(--md-on-surf-var)}
-  .hd-btns{display:flex;gap:3px;align-items:center}
-  .icon-btn{border:none;background:transparent;color:var(--md-on-surf-var);border-radius:999px;width:34px;height:34px;padding:0;
+  .brand-badge svg.ic{width:19px;height:19px}
+  .brand-txt{min-width:0;flex:1}
+  .brand-txt strong{display:block;font:700 13.8px/1.22 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;letter-spacing:-.1px}
+  .brand-txt small{display:block;font:500 10.6px/1.25 'Roboto','Noto Sans Telugu',sans-serif;color:var(--md-on-surf-var)}
+  .hd-btns{display:flex;gap:1px;align-items:center;flex-shrink:0}
+  .icon-btn{border:none;background:transparent;color:var(--md-on-surf-var);border-radius:999px;width:30px;height:30px;padding:0;
             cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
   .icon-btn:hover{background:var(--md-surf-high);color:var(--md-on-surf)}
   .icon-btn.on{background:var(--md-sec-cont);color:var(--md-on-sec-cont)}
+  .icon-btn.lang-chip{width:auto;min-width:34px;padding:0 9px;font:700 11.5px/1 'Noto Sans Telugu','Plus Jakarta Sans',sans-serif;background:var(--md-sec-cont);color:var(--md-on-sec-cont);border:1px solid var(--md-outline-var)}
+  .icon-btn.lang-chip.on{background:var(--md-primary);color:var(--md-on-primary)}
   .icon-btn svg.ic{width:18px;height:18px}
   #hud.closed #col svg.ic{transform:rotate(180deg)}
 
@@ -463,11 +467,12 @@
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10L12 3zm0 2.5 7 5.4V19h-2v-6H7v6H5v-8.1l7-5.4z"/></svg>
       </div>
       <div class="brand-txt">
-        <strong>Plot 3 · Janaki Nagar</strong>
+        <strong id="brandTitle">Plot 3 · Janaki Nagar</strong>
         <small id="brandSub">Eluru · Vastu 4BHK · 3,555 sq.ft</small>
       </div>
     </div>
     <div class="hd-btns">
+      <button class="icon-btn lang-chip" id="langBtn" title="భాష మార్చండి · Switch English / తెలుగు">తెలుగు</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Material UI">
         <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
       </button>
@@ -711,6 +716,7 @@
 <!-- Top-Right M3 Assist Chips -->
 <div id="quickbar">
   <button id="qTour" title="Start guided 3D architectural walkthrough (T)">🎬 Walkthrough</button>
+  <button id="qLang" title="భాష మార్చండి · Switch English / తెలుగు">🌐 తెలుగు</button>
   <select id="qVer" title="Switch architectural plan version">
     <option value="v1_1" selected>📐 v1.1 · Balcony + Open Atrium (2,546 ft²)</option>
     <option value="v1">📄 v1 · Original PDF (2,233 ft²)</option>
@@ -1309,8 +1315,12 @@ function grp(p, x, y, z, rot = 0) { const g = new THREE.Group(); g.position.set(
 const ROT = { W: 0, S: Math.PI / 2, N: -Math.PI / 2, E: Math.PI };
 function label(name, dims, x, y, z, floor) {
   const d = document.createElement('div'); d.className = 'lbl' + (floor === 'ff' ? ' ff' : '');
-  d.innerHTML = `${name}${dims ? `<span>${dims}</span>` : ''}`;
-  const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o); labels.push({ obj: o, floor, baseY: y });
+  const nm = typeof tr === 'function' ? tr(name) : name;
+  const dm = dims ? (typeof tr === 'function' ? tr(dims) : dims) : '';
+  d.innerHTML = `${nm}${dm ? `<span>${dm}</span>` : ''}`;
+  const o = new CSS2DObject(d); o.position.set(x, y, z);
+  o.userData = { enName: name, enDims: dims, el: d };
+  scene.add(o); labels.push({ obj: o, floor, baseY: y });
 }
 
 /* ---------------- walls with openings ---------------- */
@@ -1540,7 +1550,9 @@ const plotLabels = [];
 function plotPin(title, sub, x, y, z, primary = false) {
   const d = document.createElement('div'); d.className = 'lbl ' + (primary ? 'plot3' : 'plot');
   d.innerHTML = `${title}${sub ? `<span>${sub}</span>` : ''}`;
-  const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o); plotLabels.push(o);
+  const o = new CSS2DObject(d); o.position.set(x, y, z);
+  o.userData = { enTitle: title, enSub: sub, el: d };
+  scene.add(o); plotLabels.push(o);
 }
 
 // Load pre-calibrated High-Resolution Eluru Janaki Nagar maps from eluru_maps.js
@@ -1968,6 +1980,7 @@ const vastuLabels = [];
     const d = document.createElement('div'); d.className = 'lbl vastu';
     d.innerHTML = `${t1}<span>${t2}</span>`;
     const lo = new CSS2DObject(d); lo.position.set((x0 + x1) / 2, 1.2, (z0 + z1) / 2); lo.visible = false;
+    lo.userData = { enT1: t1, enT2: t2, el: d };
     scene.add(lo); vastuLabels.push(lo);
   }
 }
@@ -3248,8 +3261,585 @@ function refreshSceneMaterialCache() {
   }
 }
 
+/* =====================================================================
+   BILINGUAL LOCALIZATION ENGINE: ENGLISH (en) ⇄ TELUGU (తెలుగు - te)
+   ===================================================================== */
+let curLang = 'en';
+
+const TE_VER = {
+  v1_1: {
+    optPlan: 'v1.1 · విస్తరించిన బాల్కనీ & ఓపెన్ ఏట్రియం (2,546 చ.అ.)',
+    optQuick: '📐 v1.1 · బాల్కనీ + ఓపెన్ ఏట్రియం (2,546 చ.అ.)',
+    sub: 'ఏలూరు · v1.1 విస్తరించిన బాల్కనీ & ఓపెన్ ఏట్రియం · 2,546 చ.అ.',
+    foot: 'గ్రౌండ్ 1,524 + మొదటి 1,022 = 2,546 చ.అ.',
+    axis: '27.84\' × 51.9\' · 15\'1" బాల్కనీ · ఓపెన్ ఏట్రియం',
+    gain: '+313 చ.అ. · ఏట్రియం + బాల్కనీ',
+    badges: ['🌿 డబుల్-హైట్ ముందు ఏట్రియం', '🌅 15\'1" కవర్డ్ బాల్కనీ', '🛕 హాల్ ఎదురుగా పూజ గది'],
+    note: 'గాజు కోర్ట్‌యార్డ్ ముందు భాగాన్ని క్రిందికి ఓపెన్ చేసి డబుల్-హైట్ ఏట్రియం ఏర్పరచబడింది, మొదటి అంతస్తు బాల్కనీ 15\'1"×6\'5" కు విస్తరించబడింది, ఉత్తర ప్రవేశంతో పూజ గది, మెట్ల క్రింద యుటిలిటీ, మరియు మధ్య గోడపై టీవీ అమర్చబడ్డాయి.'
+  },
+  v1: {
+    optPlan: 'v1 · ఒరిజినల్ PDF ప్లాన్ (NEW.pdf · 2,233 చ.అ.)',
+    optQuick: '📄 v1 · ఒరిజినల్ PDF (2,233 చ.అ.)',
+    sub: 'ఏలూరు · ఒరిజినల్ NEW.pdf · 2,233 చ.అ.',
+    foot: 'గ్రౌండ్ 1,381 + మొదటి 852 = 2,233 చ.అ.',
+    axis: 'మూలం (0,0) నైరుతి · 27.84\' × 45.5\' నిర్మాణం',
+    gain: 'మూల PDF ప్లాన్',
+    badges: ['📄 ఒరిజినల్ NEW.pdf', '▣ 50% స్థల వినియోగం', '🛏️ 3 BHK + టెర్రస్'],
+    note: 'NEW.pdf లోని అసలు 27.8\' × 45.5\' ప్లాన్ — 3 పడకగదులు, లోపలి కోర్ట్‌యార్డ్ మరియు ఓపెన్ టెర్రస్‌తో.'
+  },
+  v2: {
+    optPlan: 'v2 · వాస్తు మాక్స్-స్పేస్ 4BHK (3,555 చ.అ.)',
+    optQuick: '✦ v2 · వాస్తు 4BHK (3,555 చ.అ.)',
+    sub: 'ఏలూరు · వాస్తు మాక్స్ 4BHK · 3,555 చ.అ.',
+    foot: 'గ్రౌండ్ 1,870 + మొదటి 1,685 = 3,555 చ.అ.',
+    axis: '34\'×49\' + 6\' తూర్పు పోర్టికో · 100% తూర్పు వాస్తు',
+    gain: '+59% స్థలం · వాస్తు',
+    badges: ['✦ 100% తూర్పు ముఖ వాస్తు', '▣ 69% స్థల వినియోగం', '🛏️ 4 BHK + హోమ్ థియేటర్'],
+    note: '100% వాస్తు ప్రకారం 34\'×55\' విస్తరణ: ఈశాన్య ప్రవేశం/పూజ/ఓపెన్ టెర్రస్, ఆగ్నేయ తూర్పు వంటగది, నైరుతి మాస్టర్ సూట్‌లు, దక్షిణ ప్రదక్షిణ మెట్లు & ఓపెన్ బ్రహ్మస్థానం.'
+  },
+  v3: {
+    optPlan: 'v3 · వాస్తు ఫుల్-క్రౌన్ 5BHK + స్కై డెక్ (3,895 చ.అ.)',
+    optQuick: '🏛️ v3 · వాస్తు 5BHK (3,895 చ.అ.)',
+    sub: 'ఏలూరు · వాస్తు క్రౌన్ 5BHK · 3,895 చ.అ.',
+    foot: 'గ్రౌండ్ 1,870 + మొదటి 2,025 = 3,895 చ.అ.',
+    axis: '34\'×55\' పూర్తి డూప్లెక్స్ + రూఫ్‌టాప్ స్కై-లాంజ్',
+    gain: '+74% గరిష్ట స్థలం',
+    badges: ['✦ 100% తూర్పు వాస్తు డూప్లెక్స్', '▣ గరిష్టం 3,895 చ.అ.', '🛏️ 5 సూట్‌లు + రూఫ్‌టాప్ డెక్'],
+    note: '5వ ఈశాన్య ధ్యాన/స్టూడియో సూట్, పూర్తి 34\' తూర్పు బాల్కనీ కెనోపీ, మరియు 2వ అంతస్తు రూఫ్‌టాప్ స్కై-లాంజ్‌తో గరిష్ట డూప్లెక్స్ డిజైన్.'
+  }
+};
+
+const TE_MAP = {
+  // Brand & Top Quickbar
+  'Plot 3 · Janaki Nagar': 'ప్లాట్ 3 · జానకి నగర్',
+  '🎬 Walkthrough': '🎬 వాక్‌త్రూ',
+  'Explode': 'విడివిడిగా',
+  'Measure': 'కొలత',
+  '🛰️ Satellite HD': '🛰️ శాటిలైట్ HD',
+  '🗺️ Hybrid + DTCP': '🗺️ హైబ్రిడ్ + DTCP',
+  '📐 DTCP Plan': '📐 DTCP ప్లాన్',
+  '🌿 Studio Lawn': '🌿 గార్డెన్ లాన్',
+  '☀️ Crisp Daylight': '☀️ పగటి వెలుతురు',
+  '🌅 Morning Jali': '🌅 ఉదయపు జాలీ',
+  '🌇 Golden Hour': '🌇 గోల్డెన్ అవర్',
+  '☁️ Overcast Studio': '☁️ మేఘావృతం',
+  '🌙 Evening Warm': '🌙 సంధ్యా లైట్లు',
+  '🌌 Midnight Glow': '🌌 రాత్రి వెలుగులు',
+
+  // Primary Tabs
+  'View': 'వీక్షణ',
+  'Spaces': 'గదులు',
+  'Lighting': 'వెలుతురు',
+  'Camera': 'కెమెరా',
+  'Tools': 'పరికరాలు',
+
+  // View Tab
+  'Architectural plan version': 'ఇంటి ప్లాన్ వెర్షన్',
+  '🎬 Guided House Walkthrough (All Aspects)': '🎬 ఇంటి పూర్తి 3D వాక్‌త్రూ (అన్ని భాగాలు)',
+  'Show 3D Vastu 9-Zone Mandala Compass': '3D వాస్తు 9-భాగాల మండల దిక్సూచి',
+  'Eluru map & survey overlay': 'ఏలూరు మ్యాప్ & సర్వే లేఅవుట్',
+  'Satellite': 'శాటిలైట్',
+  'Hybrid': 'హైబ్రిడ్',
+  'DTCP Plan': 'DTCP ప్లాన్',
+  'Lawn': 'గార్డెన్ లాన్',
+  'Floor mode': 'అంతస్తు ఎంపిక',
+  'Ground': 'గ్రౌండ్',
+  'First': 'మొదటి',
+  'Full': 'పూర్తి ఇల్లు',
+  'Exploded': 'విడివిడిగా',
+  'Cutaway wall height': 'గోడ కట్ ఎత్తు',
+  "3.5' Plan cut": "3.5' ప్లాన్ కట్",
+  "6.0' Mid cut": "6.0' మధ్య కట్",
+  "10' Full wall": "10' పూర్తి గోడ",
+  'Render style': 'రెండర్ శైలి',
+  'Realistic': 'రియలిస్టిక్',
+  'Arch. Clay': 'క్లే మోడల్',
+  'Blueprint': 'బ్లూప్రింట్',
+  'Layers & visibility': 'లేయర్లు & దృశ్యమానత',
+  '3D Roads, footpaths & storm drains': '3D రోడ్లు, ఫుట్‌పాత్‌లు & డ్రైనేజీ',
+  'Roof & canopy': 'పైకప్పు & కెనోపీ',
+  'Room labels': 'గదుల పేర్లు',
+  'Furniture': 'ఫర్నిచర్',
+  'Doors open': 'తలుపులు తెరిచి',
+  'Plot 3 & context': 'ప్లాట్ 3 & పరిసరాలు',
+  'Plot pins (1–22)': 'ప్లాట్ పిన్‌లు (1–22)',
+  "1'/5' Plan grid": "1'/5' ప్లాన్ గ్రిడ్",
+  'Crisp outlines': 'స్పష్టమైన గీతలు',
+  'Material You accent': 'థీమ్ రంగు',
+
+  // Lighting Tab
+  'Atmosphere & lighting preset': 'వాతావరణం & లైటింగ్',
+  'Crisp Daylight': 'పగటి వెలుతురు',
+  '11:00 AM clear': 'ఉదయం 11:00 స్పష్టం',
+  'Morning Jali': 'ఉదయపు జాలీ',
+  'East sun beams': 'తూర్పు సూర్య కిరణాలు',
+  'Golden Hour': 'గోల్డెన్ అవర్',
+  'Sunset amber': 'సూర్యాస్తమయ కాంతి',
+  'Overcast': 'మేఘావృతం',
+  'Diffuse studio': 'మృదువైన వెలుతురు',
+  'Evening Warm': 'సంధ్యా వెలుగు',
+  'Twilight + LED': 'సాయంత్రం + LED',
+  'Midnight Glow': 'రాత్రి వెలుగులు',
+  'Full architectural': 'పూర్తి రాత్రి లైటింగ్',
+  'Sun time of day': 'సూర్య సమయం',
+  'Sun compass azimuth': 'సూర్య దిశ కోణం',
+  'Show 3D solar path arc': '3D సూర్య గమన రేఖ',
+  'Interior warm lights': 'ఇంటి లోపలి లైట్లు',
+  'Camera exposure': 'కెమెరా ఎక్స్‌పోజర్',
+
+  // Camera & Tools Tabs
+  'Cinematic guided house tour': 'సినిమాటిక్ గైడెడ్ హౌస్ టూర్',
+  '22 Chapters': '22 భాగాలు',
+  '🎬 Play Full Architectural Walkthrough': '🎬 పూర్తి ఇంటి 3D వాక్‌త్రూ ప్లే చేయండి',
+  'Site, aerial & technical views': 'సైట్, ఏరియల్ & టెక్నికల్ వ్యూస్',
+  'Plot 3 Isometric': 'ప్లాట్ 3 ఐసోమెట్రిక్',
+  'Street & Footpath': 'రోడ్డు & ఫుట్‌పాత్',
+  '12m/10m Junction': '12మీ/10మీ జంక్షన్',
+  'Layout Block 1–7': 'లేఅవుట్ బ్లాక్ 1–7',
+  'Eluru Satellite': 'ఏలూరు శాటిలైట్',
+  'Top-Down Plan': 'పైనుండి ప్లాన్',
+  'East Road Elev.': 'తూర్పు ఎలివేషన్',
+  'Side Garden Jali': 'సైడ్ గార్డెన్ జాలీ',
+  'Rear West Iso': 'వెనుక పడమర వ్యూ',
+  'Aerial Terrace': 'పైనుండి టెర్రస్',
+  'Interior eye-level walkthroughs': 'ఇంటి లోపలి వీక్షణలు',
+  'Courtyard & Jali': 'కోర్ట్‌యార్డ్ & జాలీ',
+  'Living Room': 'లివింగ్ రూమ్ (హాల్)',
+  'Dining & Kitchen': 'డైనింగ్ & వంటగది',
+  'GF Bed 1 (NW)': 'గ్రౌండ్ బెడ్ 1 (వాయువ్యం)',
+  'GF Bed 2 (NE)': 'గ్రౌండ్ బెడ్ 2 (ఈశాన్యం)',
+  'FF Upper Living': 'మొదటి అంతస్తు హాల్',
+  'Perspective lens FOV': 'కెమెరా లెన్స్ కోణం (FOV)',
+  '3D architectural tape measure': '3D కొలత టేప్ (Measure)',
+  'Measure distance': 'దూరం కొలవండి',
+  'Click 2 points…': '2 పాయింట్లు క్లిక్ చేయండి…',
+  'Clear': 'తొలగించు',
+  'Share & export': 'షేర్ & సేవ్',
+  'Save PNG': 'PNG సేవ్ చేయండి',
+  'Copy View Link': 'లింక్ కాపీ చేయండి',
+  'Reset studio defaults': 'డిఫాల్ట్‌కు రీసెట్',
+  'Keyboard shortcuts': 'కీబోర్డ్ షార్ట్‌కట్‌లు',
+  'Fly to Space': 'గదిలోకి వెళ్ళండి',
+  'Plan Cut View': 'ప్లాన్ కట్ వీక్షణ',
+  'Click any room to inspect': 'వివరాల కోసం ఏదైనా గదిపై క్లిక్ చేయండి',
+
+  // 3D Room Labels (GF & FF across all versions)
+  'SIT OUT': 'సిట్ అవుట్',
+  'LIVING': 'లివింగ్ హాల్',
+  'FRONT ENTRANCE FOYER': 'ముందు ఫోయర్',
+  'ENTRANCE HALL': 'ప్రవేశ హాల్',
+  'POOJA': 'పూజ గది',
+  'PASSAGE': 'ప్యాసేజ్',
+  'FOYER': 'ఫోయర్',
+  'COURTYARD': 'గాజు కోర్ట్‌యార్డ్',
+  'KITCHEN': 'వంటగది',
+  'UTILITY': 'యుటిలిటీ & లాండ్రీ',
+  'DINING': 'డైనింగ్ హాల్',
+  'BED': 'పడకగది',
+  'TOILET': 'బాత్‌రూమ్',
+  'DRESS': 'డ్రెస్సింగ్',
+  'STAIR': 'మెట్లు',
+  'BALCONY': 'బాల్కనీ',
+  'UPPER LIVING': 'పై అంతస్తు హాల్',
+  'FF FOYER & GALLERY': 'మొదటి అంతస్తు ఫోయర్ & గ్యాలరీ',
+  'FF STUDY & LOUNGE': 'మొదటి అంతస్తు స్టడీ & లాంజ్',
+  'OPEN TERRACE': 'ఓపెన్ టెర్రస్',
+  'OPEN TO BELOW': 'క్రిందికి ఓపెన్ (డబుల్-హైట్)',
+  '3 glass walls · open to sky': '3 గాజు గోడలు · ఆకాశానికి ఓపెన్',
+  '2 glass walls · porous jali': '2 గాజు గోడలు · టెర్రకోట జాలీ',
+  "15' × 9' 1\" · Open Hall": "15' × 9' 1\" · ఓపెన్ హాల్",
+  "12' × 9' · Open to Jali": "12' × 9' · జాలీ వైపు ఓపెన్",
+  "13' 1\" × 4' 5\" · Under Stair": "13' 1\" × 4' 5\" · మెట్ల క్రింద",
+  'UP ← Short then ↑ Long': 'పైకి ← చిన్నది తర్వాత ↑ పెద్దది',
+  'UP ← then N': 'పైకి ← తర్వాత ఉత్తరం',
+  'stair & courtyard atrium': 'మెట్లు & కోర్ట్‌యార్డ్ ఏట్రియం',
+  'double-height living': 'డబుల్-హైట్ లివింగ్',
+  'lounge · sun deck · BBQ': 'లాంజ్ · సన్ డెక్ · BBQ',
+  'ISHANYA VERANDAH': 'ఈశాన్య వరండా',
+  'NE POOJA MANDIR': 'ఈశాన్య పూజ మందిరం',
+  'GRAND LIVING': 'గ్రాండ్ లివింగ్ హాల్',
+  'AGNEYA KITCHEN': 'ఆగ్నేయ వంటగది',
+  'SE UTILITY': 'ఆగ్నేయ యుటిలిటీ',
+  'BRAHMASTHAN DINING': 'బ్రహ్మస్థానం డైనింగ్',
+  'UTTARA COURTYARD': 'ఉత్తర కోర్ట్‌యార్డ్',
+  'DAKSHIN STAIR': 'దక్షిణ ప్రదక్షిణ మెట్లు',
+  'SW MASTER SUITE 1': 'నైరుతి మాస్టర్ సూట్ 1',
+  'NW GUEST SUITE 2': 'వాయువ్య అతిథి గది 2',
+  'SW MASTER SUITE 3': 'నైరుతి మాస్టర్ సూట్ 3',
+  'NW SUITE 4': 'వాయువ్య సూట్ 4',
+  'HOME THEATER & LOUNGE': 'హోమ్ థియేటర్ & లాంజ్',
+  'ISHANYA SKY TERRACE': 'ఈశాన్య ఓపెన్ టెర్రస్',
+  'NE MEDITATION SUITE 5': 'ఈశాన్య ధ్యాన గది 5',
+  'ROOFTOP SKY-LOUNGE': 'రూఫ్‌టాప్ స్కై-లాంజ్',
+
+  // Spaces Directory Room Names & Materials
+  'Sit Out Porch': 'సిట్ అవుట్ వరండా',
+  'East Sit Out Porch': 'తూర్పు సిట్ అవుట్ వరండా',
+  'Pooja Room': 'పూజ గది',
+  'Pooja Room (North Entry)': 'పూజ గది (ఉత్తర ప్రవేశం)',
+  'Pooja Room (across the Hall)': 'పూజ గది (హాల్ ఎదురుగా)',
+  'Indoor Courtyard': 'లోపలి గాజు కోర్ట్‌యార్డ్',
+  'Front-Hall Courtyard': 'ముందు హాల్ గాజు కోర్ట్‌యార్డ్',
+  'Central Foyer': 'సెంట్రల్ ఫోయర్',
+  'Entrance Hall': 'ప్రవేశ హాల్',
+  'Extended Front Entrance Foyer': 'విస్తరించిన ముందు ప్రవేశ ఫోయర్',
+  'Dining Hall': 'డైనింగ్ హాల్ (భోజనశాల)',
+  'Open Kitchen': 'ఓపెన్ వంటగది',
+  'Expanded Open Kitchen': 'విస్తరించిన ఓపెన్ వంటగది',
+  'Utility & Laundry': 'యుటిలిటీ & లాండ్రీ',
+  'Utility & Laundry Room': 'యుటిలిటీ & లాండ్రీ గది (మెట్ల క్రింద)',
+  'Bedroom 1 (NW)': 'పడకగది 1 (వాయువ్యం)',
+  'Toilet 1 (W)': 'బాత్‌రూమ్ 1 (పడమర)',
+  'Bedroom 2 (NE)': 'పడకగది 2 (ఈశాన్యం)',
+  'Dress & Toilet 2': 'డ్రెస్సింగ్ & బాత్‌రూమ్ 2',
+  'Covered Balcony': 'కవర్డ్ బాల్కనీ',
+  'East Covered Balcony': 'తూర్పు కవర్డ్ బాల్కనీ',
+  'Expanded Covered Balcony': 'విస్తరించిన కవర్డ్ బాల్కనీ',
+  'FF Foyer & Courtyard Gallery': 'మొదటి అంతస్తు ఫోయర్ & కోర్ట్‌యార్డ్ గ్యాలరీ',
+  'Upper Living': 'పై అంతస్తు ఫ్యామిలీ హాల్',
+  'FF Master Bedroom': 'మొదటి అంతస్తు మాస్టర్ బెడ్‌రూమ్',
+  'Open Terrace Deck': 'ఓపెన్ టెర్రస్ డెక్',
+  'NE Ishanya Verandah': 'ఈశాన్య వరండా',
+  'NE Pooja Mandir': 'ఈశాన్య పూజ మందిరం',
+  'Grand East Living': 'గ్రాండ్ తూర్పు లివింగ్ హాల్',
+  'SE Agneya Kitchen': 'ఆగ్నేయ వంటగది',
+  'SE Utility & Wet Kitchen': 'ఆగ్నేయ యుటిలిటీ',
+  'Brahmasthan Dining Hall': 'బ్రహ్మస్థానం డైనింగ్ హాల్',
+  'North Glass & Jali Courtyard': 'ఉత్తర గాజు & జాలీ కోర్ట్‌యార్డ్',
+  'SW Nairutya Master Suite 1': 'నైరుతి మాస్టర్ సూట్ 1',
+  'NW Vayavya Guest Suite 2': 'వాయువ్య అతిథి సూట్ 2',
+  'SW Grand Master Suite 3': 'నైరుతి గ్రాండ్ మాస్టర్ సూట్ 3',
+  'NW Suite 4 (Children/Bedroom)': 'వాయువ్య పడకగది 4',
+  'FF Family Lounge & Theater': 'ఫ్యామిలీ లాంజ్ & హోమ్ థియేటర్',
+  'West Study & Library': 'పడమర స్టడీ & లైబ్రరీ',
+  'NE Ishanya Open Sky Terrace': 'ఈశాన్య ఓపెన్ స్కై టెర్రస్',
+  'NE Suite 5 (Studio / Lounge)': 'ఈశాన్య సూట్ 5 (స్టూడియో / ధ్యాన గది)',
+  'East Cantilevered Balcony': 'తూర్పు క్యాంటిలీవర్ బాల్కనీ',
+  '2nd-Floor Rooftop Sky-Lounge': '2వ అంతస్తు రూఫ్‌టాప్ స్కై-లాంజ్',
+  'Travertine Stone': 'ట్రావెర్టైన్ రాయి',
+  'Calacatta Porcelain': 'కలకత్తా మార్బుల్ టైల్స్',
+  'Natural Soil & Jali': 'సహజ మట్టి & జాలీ',
+  'Natural Soil & Glass': 'సహజ మట్టి & గాజు గోడలు',
+  'Calacatta & Granite': 'మార్బుల్ టైల్స్ & గ్రానైట్',
+  'Anti-Skid Slate': 'యాంటీ-స్కిడ్ స్లేట్ టైల్స్',
+  'White-Oak Planks': 'వైట్-ఓక్ వుడ్ ఫ్లోరింగ్',
+  'Oak & Cleft Slate': 'వుడ్ & స్లేట్ టైల్స్',
+  'Travertine & Teak': 'ట్రావెర్టైన్ & టేకు కలప',
+  'Terracotta Cotto': 'టెర్రకోట టైల్స్',
+  'Left-Shifted MD & Stairs': 'ఎడమ వైపు సింహద్వారం & మెట్లు',
+  'Calacatta & Glass Rail': 'మార్బుల్ టైల్స్ & గాజు రెయిలింగ్',
+
+  // 3D Vastu 9-Pada Mandala Labels
+  'NE · ISHANYA (Water)': 'ఈశాన్యం · జల స్థానం',
+  'Pooja · Simha Dwara · Sump': 'పూజ · సింహద్వారం · సంప్',
+  'E · PURVA (Sun)': 'తూర్పు · సూర్య స్థానం',
+  'East Main Entry · Verandah': 'తూర్పు ప్రధాన ప్రవేశం · వరండా',
+  'SE · AGNEYA (Fire)': 'ఆగ్నేయం · అగ్ని స్థానం',
+  'Kitchen (East-Facing Hob)': 'వంటగది (తూర్పు ముఖ వంట)',
+  'N · UTTARA (Kubera)': 'ఉత్తరం · కుబేర స్థానం',
+  'Glass & Porous Jali Courtyard': 'గాజు & జాలీ కోర్ట్‌యార్డ్',
+  'BRAHMASTHAN (Sky)': 'బ్రహ్మస్థానం · ఆకాశ తత్వం',
+  'Open Central Dining & Foyer': 'ఓపెన్ సెంట్రల్ డైనింగ్ & ఫోయర్',
+  'S · DAKSHIN (Yama)': 'దక్షిణం · యమ స్థానం',
+  'Clockwise Pradakshina Stair': 'ప్రదక్షిణ మెట్లు',
+  'NW · VAYAVYA (Air)': 'వాయువ్యం · వాయు స్థానం',
+  'Guest / Children Suite & Bath': 'అతిథి / పిల్లల గది & బాత్',
+  'W · PASCHIM (Varuna)': 'పడమర · వరుణ స్థానం',
+  'Study · West Ensuite Baths': 'స్టడీ · పడమర బాత్‌రూమ్‌లు',
+  'SW · NAIRUTYA (Earth)': 'నైరుతి · పృథ్వి స్థానం',
+  'Heavy Master Suite & OH Tank': 'మాస్టర్ బెడ్‌రూమ్ & ఓవర్‌హెడ్ ట్యాంక్',
+
+  // Plot Pins
+  'PLOT 3 · YOUR SITE': 'ప్లాట్ 3 · మీ స్థలం',
+  "12.29m × 20.43m (40.3' × 67.0') · 300 sq.yd": "12.29మీ × 20.43మీ (40.3' × 67.0') · 300 చ.గజాలు",
+  'Public Open Space': 'పబ్లిక్ ఓపెన్ స్పేస్ (పార్క్)',
+  '10.00M Front Road': '10.00మీ ముందు రోడ్డు',
+  '12.00M Main Road': '12.00మీ ప్రధాన రోడ్డు',
+  'Existing 12M Colony Road': '12మీ కాలనీ రోడ్డు'
+};
+
+// Complete 22-Chapter Telugu translations for v1.1 Guided Walkthrough
+const TE_TOUR_V11 = [
+  { zone: 'స్థలం & పరిసరాలు', title: 'ప్లాట్ 3 · జానకి నగర్ ఏరియల్ వ్యూ',
+    desc: 'ఏలూరు జానకి నగర్‌లోని ప్లాట్ 3 (40.3\' × 67.0\', 300 చ.గజాలు), 10మీ/12మీ రోడ్లు, ఫుట్‌పాత్‌లు, డ్రైనేజీ మరియు సెట్‌బ్యాక్‌ల విహంగ వీక్షణం.',
+    specs: ['📐 ప్లాట్ 40.3\' × 67.0\'', '▣ 2,546 చ.అ. నిర్మాణం', '🛰️ ఏలూరు సర్వే లేఅవుట్'] },
+  { zone: 'ముందు ఎలివేషన్', title: 'విస్తరించిన ముందు భాగం, ప్రధాన ద్వారం & బాల్కనీ కెనోపీ',
+    desc: 'z = +6.40\' వరకు విస్తరించిన ముందు గోడ, ఎడమ వైపుకు జరిపిన డబుల్ మెయిన్ డోర్ (MD), దాని పైన 15\' 1" బాల్కనీ టేకు-గాజు కెనోపీ రక్షణ.',
+    specs: ['🚪 డబుల్ టేకు ప్రధాన ద్వారం', '🌅 15\' 1" బాల్కనీ కెనోపీ', '✦ టేకు లూవర్స్ & గ్లాస్'] },
+  { zone: 'గ్రౌండ్ ఫ్లోర్ · వరండా', title: 'తూర్పు సిట్-అవుట్ వరండా',
+    desc: '1.5\' ఎత్తైన ట్రావెర్టైన్ రాతి ప్లింత్‌పై తూర్పు సిట్-అవుట్ వరండా, అవుట్‌డోర్ టేబుల్-కుర్చీలు మరియు గార్డెన్ మొక్కలు.',
+    specs: ['📐 8\' 4" × 6\' 5"', '▣ 54 చ.అ.', '✦ ట్రావెర్టైన్ రాయి'] },
+  { zone: 'డబుల్-హైట్ ఏట్రియం', title: 'ముందు ప్రవేశ ఫోయర్ & మార్చిన L-ఆకారపు మెట్లు',
+    desc: 'ప్రధాన ద్వారం నుండి లోపలికి అడుగుపెట్టగానే 20.5\' ఎత్తైన డబుల్-హైట్ ఏట్రియం: ముందు చిన్న 6-మెట్ల వరుస (←) ఎక్కి, 90° తిరిగి పడమర గోడ వెంట (↑) పైకి వెళ్ళే మెట్లు.',
+    specs: ['📐 18\' × 9\' 1" ఫోయర్', '🪜 18 మెట్లు @ 7.0"', '✦ పైన ఓపెన్ ఏట్రియం'] },
+  { zone: 'ప్రకృతి కాంతి కేంద్రం', title: 'ముందు హాల్ గాజు కోర్ట్‌యార్డ్ & స్కైలైట్',
+    desc: 'మూడు వైపులా పూర్తి ఎత్తు గాజు గోడలు & స్లైడింగ్ డోర్‌తో కూడిన లోపలి తోట — సహజ మట్టి, నడిచే రాళ్ళు, తాటి మొక్క మరియు 21\' పైన గాజు స్కైలైట్.',
+    specs: ['📐 7\' × 5\' 7" షాఫ్ట్', '🌿 3 గాజు గోడలు + డోర్', '☀️ పైకప్పు స్కైలైట్'] },
+  { zone: 'స్మార్ట్ స్థల వినియోగం', title: 'మెట్ల క్రింద యుటిలిటీ & లాండ్రీ గది',
+    desc: 'పైకి వెళ్ళే మెట్ల క్రింద 7.35\'–9.9\' ఎత్తుతో చక్కగా అమర్చిన యుటిలిటీ గది — డబుల్ సింక్, వాషింగ్ మెషిన్, వంటగది తలుపు మరియు పడమర బయటి తలుపు.',
+    specs: ['📐 13\' 1" × 4\' 5"', '▣ 58 చ.అ.', '🧺 మెట్ల క్రింద లాండ్రీ'] },
+  { zone: 'గ్రౌండ్ ఫ్లోర్ · హాల్', title: 'డబుల్-హైట్ లివింగ్ రూమ్ & మధ్య గోడపై టీవీ',
+    desc: '20.5\' ఎత్తైన విశాలమైన లివింగ్ రూమ్, పైన ఇత్తడి షాండ్లియర్, తూర్పు-ఉత్తర సోఫాలు మరియు పొడిగించిన మధ్య గోడపై (x = 14.23\') వుడ్-స్లాట్ టీవీ యూనిట్.',
+    specs: ['📐 12\' 5.6" × 12\'', '📺 మధ్య గోడపై టీవీ', '✦ 20.5\' డబుల్-హైట్'] },
+  { zone: 'వంటగది భాగం', title: 'విస్తరించిన ఓపెన్ వంటగది (కిచెన్)',
+    desc: 'యుటిలిటీని మెట్ల క్రిందకు మార్చడంతో 13\' 1" × 8\' 10.8" కు విస్తరించిన వంటగది — నల్ల గ్రానైట్ L-కౌంటర్, 4-బర్నర్ స్టవ్, చిమ్నీ, సింక్, ఫ్రిజ్ & పడమర కౌంటర్.',
+    specs: ['📐 13\' 1" × 8\' 10.8"', '▣ 117 చ.అ. (+50%)', '✦ బ్లాక్ గ్రానైట్ & ఓక్'] },
+  { zone: 'భోజనశాల', title: 'సెంట్రల్ డైనింగ్ హాల్ & హ్యాండ్-వాష్ బేసిన్',
+    desc: 'వంటగది, ప్రవేశ హాల్ మరియు పడకగదులను కలిపే కేంద్ర భోజనశాల — 4-సీటర్ టేకు డైనింగ్ టేబుల్, పెండెంట్ లైట్ మరియు వాయువ్య వాష్ బేసిన్.',
+    specs: ['📐 14\' 3.2" × 8\' 1.2"', '▣ 116 చ.అ.', '✦ కలకత్తా మార్బుల్ టైల్స్'] },
+  { zone: 'ఉదయపు సూర్య కిరణాలు', title: 'ప్రవేశ హాల్ & టెర్రకోట జాలీ వెలుతురు',
+    desc: 'తూర్పు గోడలోని రంధ్రాల టెర్రకోట జాలీ గుండా ఉదయపు సూర్య కిరణాలు 12\' × 9\' ప్రవేశ హాల్‌లోకి ప్రసరించి ఆహ్లాదకరమైన వెలుతురును అందిస్తాయి.',
+    specs: ['📐 12\' × 9\' హాల్', '🌅 ఉదయపు జాలీ కాంతి', '🧱 టెర్రకోట జాలీ స్క్రీన్'] },
+  { zone: 'పవిత్ర పూజా స్థలం', title: 'పూజ గది · ఉత్తర ప్రవేశం & తూర్పు ముఖ మందిరం',
+    desc: 'ప్రవేశ హాల్ నుండి నేరుగా ఉత్తర గోడపై ఉన్న చెక్కిన టేకు ద్వారం & ఇత్తడి గడప గుండా ప్రవేశం; తూర్పు గోడపై మందిరం మరియు దీపాలతో వాస్తు ప్రకారం పూజ.',
+    specs: ['📐 7\' 8" × 4\' 1"', '🚪 ఉత్తర టేకు ద్వారం', '🛕 తూర్పు ముఖ మందిరం'] },
+  { zone: 'పడకగది 1 (వాయువ్యం)', title: 'గ్రౌండ్ ఫ్లోర్ బెడ్‌రూమ్ 1 & అటాచ్డ్ బాత్‌రూమ్ 1',
+    desc: 'వాయువ్య పడకగది (13\' × 12\') — వైట్-ఓక్ వుడ్ ఫ్లోరింగ్, పడమర గోడకు హెడ్‌బోర్డ్‌తో బెడ్, తూర్పు వార్డ్‌రోబ్ మరియు 9\' 2.8" × 6\' అటాచ్డ్ బాత్‌రూమ్.',
+    specs: ['📐 13\' × 12\' బెడ్‌రూమ్', '🚿 9\' 2.8" × 6\' బాత్', '✦ పడమర హెడ్‌బోర్డ్'] },
+  { zone: 'పడకగది 2 (ఈశాన్యం)', title: 'గ్రౌండ్ ఫ్లోర్ బెడ్‌రూమ్ 2, వాక్-ఇన్ డ్రెస్ & బాత్‌రూమ్ 2',
+    desc: 'ఈశాన్య పడకగది (12\' 11.6" × 12\') — దక్షిణ గోడకు బెడ్, తూర్పు గార్డెన్ కిటికీ, ఉత్తర వార్డ్‌రోబ్, 4\' వాక్-ఇన్ డ్రెస్సింగ్ & బాత్‌రూమ్ 2 (8\' 11.6" × 5\').',
+    specs: ['📐 12\' 11.6" × 12\'', '👗 4\' వాక్-ఇన్ డ్రెస్', '🚿 8\' 11.6" × 5\' బాత్'] },
+  { zone: 'మొదటి అంతస్తు · గ్యాలరీ', title: 'మొదటి అంతస్తు ఫోయర్ & డబుల్-హైట్ ఏట్రియం వ్యూ',
+    desc: 'మెట్లు ఎక్కగానే రెండు వైపులా గాజు రెయిలింగ్‌ల గుండా ముందు మెట్లు/కోర్ట్‌యార్డ్ ఓపెన్ ఏట్రియం మరియు డబుల్-హైట్ లివింగ్ రూమ్ కనిపిస్తాయి.',
+    specs: ['📐 15\' × 7\' 7" గ్యాలరీ', '🪟 గాజు రెయిలింగ్', '✦ రెండు డబుల్-హైట్ వ్యూస్'] },
+  { zone: 'మొదటి అంతస్తు · బాల్కనీ', title: 'విస్తరించిన 15\' 1" కవర్డ్ బాల్కనీ',
+    desc: 'x = 12.75\'..27.84\' వరకు (15\' 1" × 6\' 5") విస్తరించిన బాల్కనీ — డబుల్ తలుపులు, ట్రావెర్టైన్ ఫ్లోర్ మరియు పైన స్టీల్, టేకు లూవర్స్ & గ్లాస్ కెనోపీ.',
+    specs: ['📐 15\' 1" × 6\' 5"', '▣ 97 చ.అ. (+80%)', '✦ స్టీల్ & టేకు కెనోపీ'] },
+  { zone: 'మొదటి అంతస్తు · లాంజ్', title: 'అప్పర్ ఫ్యామిలీ లివింగ్ & షాండ్లియర్ వ్యూ',
+    desc: 'వెనుక ఓపెన్ టెర్రస్‌కు తలుపుతో పాటు క్రింది డబుల్-హైట్ లివింగ్ రూమ్ షాండ్లియర్‌ను వీక్షించే పై అంతస్తు ఫ్యామిలీ లాంజ్.',
+    specs: ['📐 12\' 5.6" × 8\' 1.2"', '▣ 101 చ.అ.', '✦ లివింగ్ వాయిడ్ వ్యూ'] },
+  { zone: 'మొదటి అంతస్తు · మాస్టర్ సూట్', title: 'మొదటి అంతస్తు మాస్టర్ బెడ్‌రూమ్, డ్రెస్ & బాత్',
+    desc: 'పై అంతస్తులో ప్రైవేట్ మాస్టర్ బెడ్‌రూమ్ (13\' 6" × 12\') — దక్షిణ గోడకు బెడ్, వుడ్ ఫ్లోరింగ్, వాక్-ఇన్ వార్డ్‌రోబ్ & 9\' 2.8" × 6\' గ్లాస్-షవర్ బాత్‌రూమ్.',
+    specs: ['📐 13\' 6" × 12\'', '▣ 162 చ.అ.', '🚿 9\' 2.8" × 6\' బాత్'] },
+  { zone: 'సాయంకాలం · ఓపెన్ టెర్రస్', title: 'ఓపెన్ టెర్రస్ డెక్ · ఫైర్-పిట్, సన్ డెక్ & BBQ బార్',
+    desc: '390 చ.అ. టెర్రకోట టెర్రస్ — L-ఆకారపు అవుట్‌డోర్ సోఫా, వెలిగే ఫైర్-పిట్ టేబుల్, పెద్ద గొడుగు, సన్ లాంజర్లు మరియు గ్రానైట్ BBQ కౌంటర్.',
+    specs: ['▣ 390 చ.అ. స్కై డెక్', '🔥 ఫైర్-పిట్ లాంజ్', '🌇 సూర్యాస్తమయ కాంతి'] },
+  { zone: 'ప్లాన్ కట్ · గ్రౌండ్ ఫ్లోర్', title: 'గ్రౌండ్ ఫ్లోర్ 4.0\' ప్లాన్-సెక్షన్ కట్',
+    desc: '4.0\' ఎత్తులో గోడల కట్ వీక్షణ — గ్రౌండ్ ఫ్లోర్‌లోని ప్రతి గది కొలతలు, 9" బయటి / 4.5" లోపలి గోడలు, తలుపుల దిశ మరియు ఫర్నిచర్ అమరిక.',
+    specs: ['📐 గ్రౌండ్ 1,524 చ.అ.', '✂️ 4.0\' ప్లాన్ కట్', '🏷️ గదుల కొలతలు'] },
+  { zone: 'ప్లాన్ కట్ · మొదటి అంతస్తు', title: 'మొదటి అంతస్తు 4.0\' ప్లాన్-సెక్షన్ కట్',
+    desc: 'మొదటి అంతస్తు 4.0\' కట్ వీక్షణ — రెండు డబుల్-హైట్ ఓపెన్ భాగాలు, 15\' 1" బాల్కనీ, మాస్టర్ బెడ్‌రూమ్, అప్పర్ లివింగ్ & ఓపెన్ టెర్రస్.',
+    specs: ['📐 మొదటి 1,022 చ.అ.', '✂️ 4.0\' ప్లాన్ కట్', '🪟 డబుల్-హైట్ ఓపెనింగ్స్'] },
+  { zone: 'నిర్మాణ పొరలు (EXPLODED)', title: 'విడివిడిగా 3D నిర్మాణ వీక్షణ (Axonometric)',
+    desc: 'గ్రౌండ్ ఫ్లోర్, 6" స్లాబ్, మొదటి అంతస్తు, బాల్కనీ కెనోపీ మరియు కోర్ట్‌యార్డ్ స్కైలైట్ పొరలను నిలువుగా విడదీసి చూపే నిర్మాణ వ్యూ.',
+    specs: ['🏗️ 4 నిర్మాణ పొరలు', '📏 లోడ్-బేరింగ్ గైడ్స్', '✦ మొత్తం 2,546 చ.అ.'] },
+  { zone: 'సంధ్యా ముగింపు', title: 'సాయంకాలపు ఇంటి వెలుగులు (Twilight Finale)',
+    desc: 'డబుల్-హైట్ ఏట్రియం కిటికీలు, గాజు కోర్ట్‌యార్డ్ స్కైలైట్, బాల్కనీ కెనోపీ LED లైట్లు, టెర్రస్ ఫైర్-పిట్ మరియు వీధి దీపాల వెచ్చని కాంతులలో పూర్తి ఇల్లు.',
+    specs: ['🌙 వెచ్చని 2700K లైటింగ్', '💡 కెనోపీ & జాలీ వెలుగులు', '🏡 ప్లాట్ 3 సంపూర్ణ వీక్షణ'] }
+];
+
+function tr(s) {
+  if (!s || curLang !== 'te') return s;
+  if (TE_MAP[s]) return TE_MAP[s];
+  return s;
+}
+
+function setNodeLeadText(el, txt) {
+  if (!el) return;
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3 && n.nodeValue.trim().length > 0) {
+      if (!el.dataset.enLead) el.dataset.enLead = n.nodeValue.trim();
+      n.nodeValue = txt + ' ';
+      return;
+    }
+  }
+}
+function setNodeTrailText(el, txt) {
+  if (!el) return;
+  const nodes = [...el.childNodes].reverse();
+  for (const n of nodes) {
+    if (n.nodeType === 3 && n.nodeValue.trim().length > 0) {
+      if (!el.dataset.enTrail) el.dataset.enTrail = n.nodeValue.trim();
+      n.nodeValue = txt;
+      return;
+    }
+  }
+}
+function setPlainText(el, txt) {
+  if (!el) return;
+  if (!el.dataset.enTxt) el.dataset.enTxt = el.textContent.trim();
+  el.textContent = txt;
+}
+
+function applyLanguage(lang, silent = false) {
+  curLang = lang === 'te' ? 'te' : 'en';
+  document.documentElement.lang = curLang;
+  try { localStorage.setItem('house3d_lang', curLang); } catch (_) {}
+  const isTe = curLang === 'te';
+
+  // Update switch buttons (#langBtn in HUD header & #qLang in quickbar)
+  const lb = document.getElementById('langBtn'), ql = document.getElementById('qLang');
+  if (lb) { lb.textContent = isTe ? 'EN' : 'తెలుగు'; lb.classList.toggle('on', isTe); }
+  if (ql) { ql.textContent = isTe ? '🌐 English · తెలుగు ✓' : '🌐 తెలుగు'; ql.classList.toggle('on', isTe); }
+
+  // Brand title & version dropdown options
+  const bt = document.getElementById('brandTitle');
+  if (bt) bt.textContent = isTe ? TE_MAP['Plot 3 · Janaki Nagar'] : 'Plot 3 · Janaki Nagar';
+  ['v1_1', 'v1', 'v2', 'v3'].forEach(vk => {
+    const op1 = document.querySelector(`#planVer option[value="${vk}"]`);
+    const op2 = document.querySelector(`#qVer option[value="${vk}"]`);
+    if (op1) {
+      if (!op1.dataset.en) op1.dataset.en = op1.textContent;
+      op1.textContent = isTe ? TE_VER[vk].optPlan : op1.dataset.en;
+    }
+    if (op2) {
+      if (!op2.dataset.en) op2.dataset.en = op2.textContent;
+      op2.textContent = isTe ? TE_VER[vk].optQuick : op2.dataset.en;
+    }
+  });
+
+  // Top quickbar static buttons
+  [['qTour', '🎬 Walkthrough'], ['qExplode', 'Explode'], ['qMeasure', 'Measure']].forEach(([id, en]) => {
+    const b = document.getElementById(id);
+    if (b) b.textContent = isTe ? (TE_MAP[en] || en) : en;
+  });
+  const qm = document.getElementById('qMap');
+  if (qm && typeof MAP_LABELS === 'object') {
+    const mEn = MAP_LABELS[curMap] || '🛰️ Satellite HD';
+    qm.textContent = isTe ? (TE_MAP[mEn] || mEn) : mEn;
+  }
+  const qlt = document.getElementById('qLight');
+  if (qlt && typeof LIGHT_PRESETS === 'object' && LIGHT_PRESETS[curLight]) {
+    const lEn = LIGHT_PRESETS[curLight].label;
+    qlt.textContent = isTe ? (TE_MAP[lEn] || lEn) : lEn;
+  }
+
+  // Primary navigation tabs (preserve SVG icons!)
+  document.querySelectorAll('#tabs button').forEach(b => {
+    const orig = b.dataset.enTrail || [...b.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.trim())?.nodeValue.trim();
+    if (orig) setNodeTrailText(b, isTe ? (TE_MAP[orig] || orig) : orig);
+  });
+
+  // Card titles (.m3-card .t) — preserve trailing .val-pill spans!
+  document.querySelectorAll('.m3-card .t').forEach(tEl => {
+    if (tEl.children.length === 0) {
+      const orig = tEl.dataset.enTxt || tEl.textContent.trim();
+      setPlainText(tEl, isTe ? (TE_MAP[orig] || orig) : orig);
+    } else {
+      const orig = tEl.dataset.enLead || [...tEl.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim())?.nodeValue.trim();
+      if (orig) setNodeLeadText(tEl, isTe ? (TE_MAP[orig] || orig) : orig);
+      const pill = tEl.querySelector('.val-pill:not([id])');
+      if (pill) {
+        const pOrig = pill.dataset.enTxt || pill.textContent.trim();
+        setPlainText(pill, isTe ? (TE_MAP[pOrig] || pOrig) : pOrig);
+      }
+    }
+  });
+
+  // Segmented controls, Cutaway chips, Camera preset buttons & Action buttons
+  document.querySelectorAll('#mapModes button, #floors button, [data-cut], #styles button, .cam-btn, #startTourViewBtn, #startTourCamBtn, #snapBtn2, #shareBtn, #resetBtn, #measClear, #pcFly, #pcPlan').forEach(b => {
+    const orig = b.dataset.enTxt || b.textContent.trim();
+    setPlainText(b, isTe ? (TE_MAP[orig] || orig) : orig);
+  });
+  const mt = document.getElementById('measToggle');
+  if (mt) {
+    const key = (typeof measureOn !== 'undefined' && measureOn) ? 'Click 2 points…' : 'Measure distance';
+    mt.textContent = isTe ? (TE_MAP[key] || key) : key;
+  }
+
+  // Layer & Vastu & Solar Arc checkbox chips (.fchip) — preserve <input> and <svg>!
+  document.querySelectorAll('label.fchip').forEach(lbl => {
+    const orig = lbl.dataset.enTrail || [...lbl.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.trim())?.nodeValue.trim();
+    if (orig) setNodeTrailText(lbl, isTe ? (TE_MAP[orig] || orig) : orig);
+  });
+
+  // Material You accent label, Spaces search & filters, Lighting preset cards, Readouts & Statusbar
+  const seedSpan = document.querySelector('.seed-row > span');
+  if (seedSpan) { const o = seedSpan.dataset.enTxt || seedSpan.textContent.trim(); setPlainText(seedSpan, isTe ? (TE_MAP[o] || o) : o); }
+  const spSearch = document.getElementById('spaceSearch');
+  if (spSearch) spSearch.placeholder = isTe ? `${SPACES.length} గదులు & భాగాలను వెతకండి…` : `Search ${SPACES.length} rooms & zones…`;
+  document.querySelectorAll('#spaceFilter button').forEach(b => {
+    const sf = b.dataset.sf;
+    if (sf === 'all') b.textContent = isTe ? `అన్నీ (${SPACES.length})` : `All (${SPACES.length})`;
+    else if (sf === 'gf') b.textContent = isTe ? 'గ్రౌండ్' : 'Ground';
+    else if (sf === 'ff') b.textContent = isTe ? 'మొదటి' : 'First';
+  });
+  document.querySelectorAll('#lights button').forEach(b => {
+    const sp = b.querySelector('span'), sm = b.querySelector('small');
+    if (sp) { const o = sp.dataset.enTxt || sp.textContent.trim(); setPlainText(sp, isTe ? (TE_MAP[o] || o) : o); }
+    if (sm) { const o = sm.dataset.enTxt || sm.textContent.trim(); setPlainText(sm, isTe ? (TE_MAP[o] || o) : o); }
+  });
+  const camTourReadout = document.querySelector('#pane-cam .m3-card:first-child .readout');
+  if (camTourReadout) {
+    if (!camTourReadout.dataset.enHtml) camTourReadout.dataset.enHtml = camTourReadout.innerHTML;
+    camTourReadout.innerHTML = isTe
+      ? 'బయటి ఎలివేషన్, ఫోయర్, మెట్లు, గాజు కోర్ట్‌యార్డ్, మెట్ల క్రింద యుటిలిటీ, లివింగ్, వంటగది, డైనింగ్, జాలీ హాల్, పూజ గది, అన్ని పడకగదులు, 15\'1" బాల్కనీ, టెర్రస్, 4\' ప్లాన్ కట్ మరియు 3D నిర్మాణ పొరలను వరుసగా చూపిస్తుంది.'
+      : camTourReadout.dataset.enHtml;
+  }
+  const walkReadout = document.querySelector('#pane-cam .m3-card:last-child .readout');
+  if (walkReadout) {
+    if (!walkReadout.dataset.enHtml) walkReadout.dataset.enHtml = walkReadout.innerHTML;
+    walkReadout.innerHTML = isTe
+      ? '<b>నడక నియంత్రణ:</b> <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> లేదా బాణం కీలతో నడవండి, <span class="kbd">Q</span>/<span class="kbd">E</span> ఎత్తు, లేదా ఏదైనా గదిపై క్లిక్ చేయండి.'
+      : walkReadout.dataset.enHtml;
+  }
+  const measOut = document.getElementById('measOut');
+  if (measOut && !measPtA && G.meas.children.length === 0) {
+    if (!measOut.dataset.enHtml) measOut.dataset.enHtml = measOut.innerHTML;
+    measOut.innerHTML = isTe
+      ? '<b>కొలత (Measure)</b> ఆన్ చేసి, నేల, గోడలు లేదా ఫర్నిచర్‌పై ఏవైనా 2 పాయింట్లు క్లిక్ చేసి ఖచ్చితమైన కొలతలు చూడండి.'
+      : measOut.dataset.enHtml;
+  }
+  const hint = document.querySelector('#statusbar .hint-txt');
+  if (hint) { const o = hint.dataset.enTxt || hint.textContent.trim(); setPlainText(hint, isTe ? (TE_MAP[o] || o) : o); }
+
+  // Tour Player controls
+  const tpPrev = document.getElementById('tourPrev'), tpNext = document.getElementById('tourNext');
+  if (tpPrev) tpPrev.textContent = isTe ? '⏮ వెనుకకు' : '⏮ Prev';
+  if (tpNext) tpNext.textContent = isTe ? 'తరువాత ⏭' : 'Next ⏭';
+  if (typeof syncTourPlayBtn === 'function') syncTourPlayBtn();
+
+  // Translate 3D Floating Room Labels, 3D Vastu Mandala Labels & 3D Plot Pins live in scene!
+  labels.forEach(l => {
+    const u = l.obj.userData; if (!u || !u.el) return;
+    const nm = isTe ? (TE_MAP[u.enName] || u.enName) : u.enName;
+    const dm = u.enDims ? (isTe ? (TE_MAP[u.enDims] || u.enDims) : u.enDims) : '';
+    u.el.innerHTML = `${nm}${dm ? `<span>${dm}</span>` : ''}`;
+  });
+  vastuLabels.forEach(lo => {
+    const u = lo.userData; if (!u || !u.el) return;
+    const t1 = isTe ? (TE_MAP[u.enT1] || u.enT1) : u.enT1;
+    const t2 = isTe ? (TE_MAP[u.enT2] || u.enT2) : u.enT2;
+    u.el.innerHTML = `${t1}<span>${t2}</span>`;
+  });
+  plotLabels.forEach(po => {
+    const u = po.userData; if (!u || !u.el) return;
+    const t1 = isTe ? (TE_MAP[u.enTitle] || u.enTitle) : u.enTitle;
+    const t2 = u.enSub ? (isTe ? (TE_MAP[u.enSub] || u.enSub) : u.enSub) : '';
+    u.el.innerHTML = `${t1}${t2 ? `<span>${t2}</span>` : ''}`;
+  });
+
+  // Refresh dynamic panels (Version banner, Spaces list, active Place Card, Walkthrough chapters)
+  updateVersionBanner(curVer);
+  if (typeof renderSpaceList === 'function') renderSpaceList();
+  if (typeof activeSpace !== 'undefined' && activeSpace && document.getElementById('placeCard').classList.contains('show')) {
+    showSpaceCard(activeSpace, false);
+  }
+  if (typeof rebuildTourUI === 'function') {
+    tourChapters = buildTourChapters(curVer);
+    const sel = document.getElementById('tourSel');
+    if (sel) sel.innerHTML = tourChapters.map((c, i) => `<option value="${i}">${String(i + 1).padStart(2, '0')} · ${c.title}</option>`).join('');
+    if (typeof tourActive !== 'undefined' && tourActive && tourChapters[tourIdx]) {
+      const ch = tourChapters[tourIdx];
+      document.getElementById('tourZone').textContent = ch.zone;
+      document.getElementById('tourTitle').textContent = ch.title;
+      document.getElementById('tourDesc').textContent = ch.desc;
+      document.getElementById('tourSpecs').innerHTML = (ch.specs || []).map(s => `<span class="pc-badge">${s}</span>`).join('');
+      if (sel) sel.value = String(tourIdx);
+    }
+  }
+  if (!silent && typeof toast === 'function') {
+    toast(isTe ? 'తెలుగు భాష ఆన్ చేయబడింది (Telugu Enabled)' : 'Switched to English');
+  }
+}
+
+function toggleLanguage() {
+  applyLanguage(curLang === 'te' ? 'en' : 'te', false);
+}
+
 function updateVersionBanner(ver) {
-  const info = VERSION_INFO[ver] || VERSION_INFO.v2;
+  const isTe = curLang === 'te';
+  const info = isTe && TE_VER[ver] ? TE_VER[ver] : (VERSION_INFO[ver] || VERSION_INFO.v2);
   document.getElementById('planVer').value = ver;
   document.getElementById('qVer').value = ver;
   document.getElementById('brandSub').textContent = info.sub;
@@ -3259,7 +3849,7 @@ function updateVersionBanner(ver) {
   document.getElementById('verBadges').innerHTML = info.badges.map((b, i) => `<span class="v-pill${i === 0 && ver !== 'v1' ? ' ok' : ''}">${b}</span>`).join('');
   document.getElementById('verNote').textContent = info.note;
   const allBtn = document.querySelector('#spaceFilter button[data-sf="all"]');
-  if (allBtn) allBtn.textContent = `All (${SPACES.length})`;
+  if (allBtn) allBtn.textContent = isTe ? `అన్నీ (${SPACES.length})` : `All (${SPACES.length})`;
 }
 
 function setPlanVersion(ver, silent = false) {
@@ -3359,7 +3949,7 @@ function setLighting(key) {
   document.getElementById('expLvl').value = P.exp;
   document.getElementById('expv').textContent = P.exp.toFixed(2) + '×';
   document.querySelectorAll('#lights button').forEach(b => b.classList.toggle('on', b.dataset.l === key));
-  document.getElementById('qLight').textContent = P.label;
+  document.getElementById('qLight').textContent = tr(P.label);
   if (scene.fog) scene.fog.color.set(P.sky[2]);
   if (typeof syncRanges === 'function') syncRanges();
   if (typeof refreshSunArc === 'function') refreshSunArc();
@@ -3428,7 +4018,7 @@ function setMapMode(mm) {
   ctxGrp.visible       = (mm !== 'lawn');
   roadsGrp.visible     = roadsOn && (mm !== 'plan');
   document.querySelectorAll('#mapModes button').forEach(b => b.classList.toggle('on', b.dataset.mm === mm));
-  const qm = document.getElementById('qMap'); if (qm) qm.textContent = MAP_LABELS[mm] || '🛰️ Satellite HD';
+  const qm = document.getElementById('qMap'); if (qm) qm.textContent = tr(MAP_LABELS[mm] || '🛰️ Satellite HD');
 }
 
 function applyCut() {
@@ -3632,9 +4222,11 @@ function showSpaceCard(sp, fly = false) {
   fill.rotation.x = -Math.PI / 2; fill.position.set((x0 + x1) / 2, hy - 0.02, (z0 + z1) / 2);
   hlGrp.add(border, fill);
 
-  document.getElementById('pcTitle').textContent = sp.name;
-  document.getElementById('pcSub').textContent = `${sp.floor === 'gf' ? 'Ground Floor' : 'First Floor'} · Bounds X(${x0.toFixed(1)}'–${x1.toFixed(1)}') Z(${z0.toFixed(1)}'–${z1.toFixed(1)}')`;
-  document.getElementById('pcBadges').innerHTML = `<span class="pc-badge">📐 ${sp.dims}</span><span class="pc-badge">▣ ~${sp.sqft} sq.ft</span><span class="pc-badge">✦ ${sp.mat}</span>`;
+  document.getElementById('pcTitle').textContent = tr(sp.name);
+  const flTxt = curLang === 'te' ? (sp.floor === 'gf' ? 'గ్రౌండ్ ఫ్లోర్' : 'మొదటి అంతస్తు') : (sp.floor === 'gf' ? 'Ground Floor' : 'First Floor');
+  const sqUnit = curLang === 'te' ? 'చ.అ.' : 'sq.ft';
+  document.getElementById('pcSub').textContent = `${flTxt} · X(${x0.toFixed(1)}'–${x1.toFixed(1)}') Z(${z0.toFixed(1)}'–${z1.toFixed(1)}')`;
+  document.getElementById('pcBadges').innerHTML = `<span class="pc-badge">📐 ${sp.dims}</span><span class="pc-badge">▣ ~${sp.sqft} ${sqUnit}</span><span class="pc-badge">✦ ${tr(sp.mat)}</span>`;
   document.getElementById('placeCard').classList.add('show');
   if (innerWidth <= 768) {
     const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
@@ -3649,10 +4241,17 @@ function showSpaceCard(sp, fly = false) {
 function renderSpaceList() {
   const q = document.getElementById('spaceSearch').value.trim().toLowerCase();
   const box = document.getElementById('spaceList'); box.innerHTML = '';
-  SPACES.filter(s => (spaceFilter === 'all' || s.floor === spaceFilter) && (!q || s.name.toLowerCase().includes(q) || s.mat.toLowerCase().includes(q))).forEach(sp => {
+  const isTe = curLang === 'te';
+  SPACES.filter(s => {
+    if (spaceFilter !== 'all' && s.floor !== spaceFilter) return false;
+    if (!q) return true;
+    return s.name.toLowerCase().includes(q) || s.mat.toLowerCase().includes(q) || tr(s.name).toLowerCase().includes(q) || tr(s.mat).toLowerCase().includes(q);
+  }).forEach(sp => {
     const elDiv = document.createElement('div');
     elDiv.className = 'sp-item' + (activeSpace && activeSpace.id === sp.id ? ' on' : '');
-    elDiv.innerHTML = `<div><strong>${sp.name}</strong><small>${sp.dims} · ${sp.mat}</small></div><span class="sp-tag">${sp.floor.toUpperCase()} · ${sp.sqft}ft²</span>`;
+    const flTag = isTe ? (sp.floor === 'gf' ? 'గ్రౌండ్' : 'మొదటి') : sp.floor.toUpperCase();
+    const uTag = isTe ? 'చ.అ.' : 'ft²';
+    elDiv.innerHTML = `<div><strong>${tr(sp.name)}</strong><small>${sp.dims} · ${tr(sp.mat)}</small></div><span class="sp-tag">${flTag} · ${sp.sqft}${uTag}</span>`;
     elDiv.onclick = () => showSpaceCard(sp, true);
     box.appendChild(elDiv);
   });
@@ -3690,11 +4289,13 @@ document.getElementById('snapBtn').onclick = saveSnapshot;
 document.getElementById('snapBtn2').onclick = saveSnapshot;
 
 document.getElementById('shareBtn').onclick = () => {
-  const hash = `#ver=${curVer}&cam=${curCam}&light=${curLight}&mode=${mode}&cut=${cutH}&style=${curStyle}&seed=${document.body.dataset.seed || 'blue'}`;
+  const hash = `#ver=${curVer}&lang=${curLang}&cam=${curCam}&light=${curLight}&mode=${mode}&cut=${cutH}&style=${curStyle}&seed=${document.body.dataset.seed || 'blue'}`;
   history.replaceState(null, '', hash);
   if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {});
-  toast('View URL updated & copied to clipboard');
+  toast(curLang === 'te' ? 'వ్యూ లింక్ కాపీ చేయబడింది' : 'View URL updated & copied to clipboard');
 };
+document.getElementById('langBtn').onclick = toggleLanguage;
+document.getElementById('qLang').onclick = toggleLanguage;
 
 function toggleHud() {
   const h = document.getElementById('hud');
@@ -3802,9 +4403,9 @@ function toggleMeasure(force) {
   measPtA = null;
   document.body.classList.toggle('measure-on', measureOn);
   document.getElementById('measToggle').classList.toggle('on', measureOn);
-  document.getElementById('measToggle').textContent = measureOn ? 'Click 2 points…' : 'Measure distance';
+  document.getElementById('measToggle').textContent = tr(measureOn ? 'Click 2 points…' : 'Measure distance');
   document.getElementById('qMeasure').classList.toggle('on', measureOn);
-  if (measureOn) toast('Tape measure active · Click any 2 points');
+  if (measureOn) toast(curLang === 'te' ? 'కొలత టేప్ ఆన్ · ఏవైనా 2 పాయింట్లు క్లిక్ చేయండి' : 'Tape measure active · Click any 2 points');
 }
 function clearMeasures() {
   while (G.meas.children.length) G.meas.remove(G.meas.children[0]);
@@ -3902,8 +4503,9 @@ let tourP0 = new THREE.Vector3(), tourT0 = new THREE.Vector3(), tourFov0 = 40;
 let tourSavedState = null;
 
 function buildTourChapters(ver) {
+  const isTe = curLang === 'te';
   if (ver === 'v1_1') {
-    return [
+    const chs = [
       { zone: 'SITE & CONTEXT', title: 'Plot 3 · Janaki Nagar Aerial Arrival',
         desc: 'Aerial overview of Plot 3 (40.3\' × 67.0\') in Janaki Nagar, Eluru with 10m/12m roads, paved footpaths, storm drains, and landscaped setbacks.',
         specs: ['📐 Plot 40.3\' × 67.0\'', '▣ 2,546 sq.ft Built', '🛰️ Eluru Survey Context'],
@@ -3957,7 +4559,7 @@ function buildTourChapters(ver) {
       { zone: 'SACRED SANCTUARY', title: 'Pooja Room · North Entrance & East Vastu Mandir', spaceId: 'pooja',
         desc: 'Entered directly from the Entrance Hall through its North carved-teak portal & brass threshold, with the sacred mandir and oil lamps positioned on the East wall.',
         specs: ['📐 7\' 8" × 4\' 1"', '🚪 North Carved Portal', '🛕 East-Facing Shrine'],
-        pos: [22.4, 4.6, -24.6], posEnd: [23.2, 4.4, -22.4], tgt: [26.3, 3.5, -19.5], tgtEnd: [26.4, 3.4, -19.5], fov: 58,
+        pos: [23.3, 4.5, -23.6], posEnd: [23.6, 4.3, -21.9], tgt: [26.4, 3.5, -19.5], tgtEnd: [26.4, 3.4, -19.5], fov: 60,
         mode: 'full', cut: 10, light: 'morning', lbl: false, fly: 1.3, dwell: 4.8 },
       { zone: 'PRIVATE SUITE 1 (NW)', title: 'Ground Floor Bedroom 1 & Attached Toilet 1', spaceId: 'bed1',
         desc: 'North-West suite featuring white-oak plank flooring, king bed anchored on the West wall with twin nightstands, full-height East wardrobe, and 9\' 2.8" × 6\' ensuite bath.',
@@ -4015,13 +4617,18 @@ function buildTourChapters(ver) {
         pos: [52, 26, 46], posEnd: [40, 19, 38], tgt: [14.5, 8.5, -12], tgtEnd: [14.5, 8.5, -14], fov: 40,
         mode: 'full', cut: 10, light: 'evening', lbl: false, fly: 1.6, dwell: 5.5 }
     ];
+    if (isTe) {
+      chs.forEach((c, idx) => { if (TE_TOUR_V11[idx]) Object.assign(c, TE_TOUR_V11[idx]); });
+    }
+    return chs;
   }
 
   // Dynamic fallback tour builder for v1, v2, and v3 using their version-specific SPACES + architectural modes!
+  const vInf = isTe && TE_VER[ver] ? TE_VER[ver] : VERSION_INFO[ver];
   const list = [
-    { zone: 'SITE & CONTEXT', title: `${VERSION_INFO[ver].sub} · Aerial Arrival`,
-      desc: VERSION_INFO[ver].note,
-      specs: VERSION_INFO[ver].badges,
+    { zone: isTe ? 'స్థలం & పరిసరాలు' : 'SITE & CONTEXT', title: `${vInf.sub} · ${isTe ? 'ఏరియల్ వ్యూ' : 'Aerial Arrival'}`,
+      desc: vInf.note,
+      specs: vInf.badges,
       pos: [74, 52, 50], posEnd: [54, 36, 42], tgt: [15, 6, -18], tgtEnd: [15, 6, -16], fov: 40,
       mode: 'full', cut: 10, light: 'day', lbl: false, fly: 1.5, dwell: 4.5 }
   ];
@@ -4029,24 +4636,30 @@ function buildTourChapters(ver) {
     const p = sp.cam[0], t = sp.cam[1];
     const dir = new THREE.Vector3(t[0] - p[0], 0, t[2] - p[2]).normalize().multiplyScalar(1.1);
     const isTerr = sp.id.includes('terr') || sp.id.includes('deck');
+    const flZ = isTe ? (sp.floor === 'gf' ? 'గ్రౌండ్ ఫ్లోర్' : 'మొదటి అంతస్తు') : (sp.floor === 'gf' ? 'GROUND FLOOR' : 'FIRST FLOOR');
+    const sqU = isTe ? 'చ.అ.' : 'sq.ft';
     list.push({
-      zone: `${sp.floor === 'gf' ? 'GROUND FLOOR' : 'FIRST FLOOR'} · ${sp.mat.toUpperCase()}`,
-      title: sp.name, spaceId: sp.id,
-      desc: `Exploring ${sp.name} (${sp.dims}, ~${sp.sqft} sq.ft) finished in ${sp.mat}.`,
-      specs: [`📐 ${sp.dims}`, `▣ ~${sp.sqft} sq.ft`, `✦ ${sp.mat}`],
+      zone: `${flZ} · ${tr(sp.mat).toUpperCase()}`,
+      title: tr(sp.name), spaceId: sp.id,
+      desc: isTe
+        ? `${tr(sp.name)} (${sp.dims}, ~${sp.sqft} చ.అ.) — ${tr(sp.mat)} ఫినిషింగ్‌తో రూపొందించబడింది.`
+        : `Exploring ${sp.name} (${sp.dims}, ~${sp.sqft} sq.ft) finished in ${sp.mat}.`,
+      specs: [`📐 ${sp.dims}`, `▣ ~${sp.sqft} ${sqU}`, `✦ ${tr(sp.mat)}`],
       pos: p, posEnd: [p[0] + dir.x, p[1], p[2] + dir.z], tgt: t, tgtEnd: t, fov: isTerr ? 48 : 58,
       mode: 'full', cut: 10, light: isTerr ? 'golden' : 'day', lbl: false, fly: 1.4, dwell: 4.4
     });
   });
   list.push(
-    { zone: 'ARCHITECTURAL CUTAWAY · GF', title: 'Ground Floor 4.0\' Plan-Section Cutaway',
-      desc: '4.0\' horizontal section cut revealing all Ground Floor rooms, wall thicknesses, doors, and furniture.',
-      specs: ['✂️ 4.0\' Section Cut', '🏷️ Room Dimensions', VERSION_INFO[ver].foot],
+    { zone: isTe ? 'ప్లాన్ కట్ · గ్రౌండ్ ఫ్లోర్' : 'ARCHITECTURAL CUTAWAY · GF',
+      title: isTe ? 'గ్రౌండ్ ఫ్లోర్ 4.0\' ప్లాన్-సెక్షన్ కట్' : 'Ground Floor 4.0\' Plan-Section Cutaway',
+      desc: isTe ? '4.0\' గోడల కట్ వీక్షణ — గ్రౌండ్ ఫ్లోర్‌లోని అన్ని గదులు, కొలతలు, తలుపులు & ఫర్నిచర్.' : '4.0\' horizontal section cut revealing all Ground Floor rooms, wall thicknesses, doors, and furniture.',
+      specs: [isTe ? '✂️ 4.0\' ప్లాన్ కట్' : '✂️ 4.0\' Section Cut', isTe ? '🏷️ గదుల కొలతలు' : '🏷️ Room Dimensions', vInf.foot],
       pos: [44, 50, 28], posEnd: [34, 48, 22], tgt: [15, 1.5, -20], tgtEnd: [15, 1.5, -20], fov: 38,
       mode: 'gf', cut: 4.0, light: 'day', lbl: true, fly: 1.5, dwell: 4.6 },
-    { zone: 'EXPLODED 3D STACK', title: 'Exploded Axonometric & Twilight Finale',
-      desc: 'Exploded structural stack separating Ground Floor, Slab, First Floor, and Roof Canopy.',
-      specs: ['🏗️ Exploded Stack', VERSION_INFO[ver].gain, VERSION_INFO[ver].foot],
+    { zone: isTe ? 'నిర్మాణ పొరలు (EXPLODED)' : 'EXPLODED 3D STACK',
+      title: isTe ? 'విడివిడిగా 3D నిర్మాణ వీక్షణ & సంధ్యా ముగింపు' : 'Exploded Axonometric & Twilight Finale',
+      desc: isTe ? 'గ్రౌండ్ ఫ్లోర్, స్లాబ్, మొదటి అంతస్తు & పైకప్పు కెనోపీ పొరల విడివిడి వీక్షణ.' : 'Exploded structural stack separating Ground Floor, Slab, First Floor, and Roof Canopy.',
+      specs: [isTe ? '🏗️ నిర్మాణ పొరలు' : '🏗️ Exploded Stack', vInf.gain, vInf.foot],
       pos: [76, 62, 50], posEnd: [66, 58, 55], tgt: [15, 11, -20], tgtEnd: [15, 11, -20], fov: 40,
       mode: 'exploded', cut: 10, light: 'evening', lbl: true, fly: 1.6, dwell: 5.0 }
   );
@@ -4079,7 +4692,8 @@ function rebuildTourUI() {
 function syncTourPlayBtn() {
   const b = document.getElementById('tourPlay');
   if (!b) return;
-  b.textContent = tourPaused ? '▶ Resume' : '⏸ Pause';
+  if (curLang === 'te') b.textContent = tourPaused ? '▶ కొనసాగించు' : '⏸ విరామం';
+  else b.textContent = tourPaused ? '▶ Resume' : '⏸ Pause';
 }
 
 function goToTourChapter(idx, instant = false) {
@@ -4185,8 +4799,8 @@ function updateTour(dt) {
         goToTourChapter(tourIdx + 1, false);
       } else {
         tourPaused = true;
-        document.getElementById('tourPlay').textContent = '↻ Replay';
-        toast('Walkthrough complete · Click ↻ Replay or explore freely');
+        document.getElementById('tourPlay').textContent = curLang === 'te' ? '↻ మళ్ళీ చూడండి' : '↻ Replay';
+        toast(curLang === 'te' ? 'వాక్‌త్రూ పూర్తయింది · మళ్ళీ చూడటానికి ↻ క్లిక్ చేయండి' : 'Walkthrough complete · Click ↻ Replay or explore freely');
       }
     }
   }
@@ -4309,8 +4923,11 @@ function loop(now) {
 
 {
   const q = new URLSearchParams(location.hash.slice(1));
+  let initLang = q.get('lang');
+  if (!initLang) { try { initLang = localStorage.getItem('house3d_lang'); } catch (_) {} }
+  curLang = initLang === 'te' ? 'te' : 'en';
   setPlanVersion(q.get('ver') || 'v1_1', true);
-  setMapMode('sat'); setLighting('day'); applyCut(); updateVis(); syncRanges();
+  setMapMode('sat'); setLighting('day'); applyCut(); updateVis(); applyLanguage(curLang, true); syncRanges();
   if (q.get('seed')) { document.body.dataset.seed = q.get('seed'); document.querySelectorAll('#seedPicker .seed-dot').forEach(d => d.classList.toggle('on', d.dataset.seed === q.get('seed'))); }
   if (q.get('map')) setMapMode(q.get('map'));
   if (q.get('light')) setLighting(q.get('light'));
@@ -4336,7 +4953,7 @@ function loop(now) {
 }
 document.getElementById('loading').remove();
 requestAnimationFrame(loop);
-window.__viewer = { scene, setPlanVersion, setMode, setCut, setLighting, applyStyle, PRESETS, startTour, stopTour };
+window.__viewer = { scene, setPlanVersion, setMode, setCut, setLighting, applyStyle, applyLanguage, PRESETS, startTour, stopTour };
 </script>
 </body>
 </html>
