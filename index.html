@@ -83,45 +83,57 @@
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#cfe0ec;font-family:'Roboto','Noto Sans Telugu',system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--md-on-surf)}
-  button,select,input,.lbl{font-family:'Plus Jakarta Sans','Noto Sans Telugu','Roboto',system-ui,sans-serif}
+  button,select,input,label{font-family:'Plus Jakarta Sans','Noto Sans Telugu','Roboto',system-ui,sans-serif;touch-action:manipulation}
+  .lbl{font-family:'Plus Jakarta Sans','Noto Sans Telugu','Roboto',system-ui,sans-serif}
   canvas{display:block;touch-action:none}
   svg.ic{width:16px;height:16px;fill:currentColor;flex-shrink:0;display:block;transition:transform .2s}
   #sheetHandle{display:none;justify-content:center;align-items:center;padding:8px 0 2px;cursor:grab;touch-action:none}
   #sheetHandle span{width:36px;height:4px;border-radius:999px;background:var(--md-outline);opacity:.45}
 
   /* ---- M3 Navigation Sheet (#hud) ---- */
-  #hud{position:fixed;top:14px;left:14px;width:332px;max-height:calc(100vh - 28px);display:flex;flex-direction:column;
+  #hud{position:fixed;top:14px;left:14px;width:348px;max-width:calc(100vw - 28px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;
        background:var(--md-surface);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
        border:1px solid var(--md-outline-var);border-radius:28px;box-shadow:var(--md-elev);
        color:var(--md-on-surf);font-size:12.5px;z-index:12;user-select:none;transition:background .25s,color .25s,box-shadow .25s}
-  #hud .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 13px 9px;gap:6px}
-  .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-  .brand-badge{width:34px;height:34px;border-radius:11px;background:var(--md-pri-cont);color:var(--md-on-pri-cont);
+  #hud .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px;gap:8px;min-width:0}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+  .brand-badge{width:36px;height:36px;border-radius:12px;background:var(--md-pri-cont);color:var(--md-on-pri-cont);
                display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .brand-badge svg.ic{width:19px;height:19px}
   .brand-txt{min-width:0;flex:1}
-  .brand-txt strong{display:block;font:700 13.8px/1.22 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;letter-spacing:-.1px}
-  .brand-txt small{display:block;font:500 10.6px/1.25 'Roboto','Noto Sans Telugu',sans-serif;color:var(--md-on-surf-var)}
-  .hd-btns{display:flex;gap:1px;align-items:center;flex-shrink:0}
-  .icon-btn{border:none;background:transparent;color:var(--md-on-surf-var);border-radius:999px;width:30px;height:30px;padding:0;
+  .brand-txt strong{display:block;font:700 14.2px/1.25 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;letter-spacing:-.1px;
+                    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-txt small{display:block;font:500 11px/1.28 'Roboto','Noto Sans Telugu',sans-serif;color:var(--md-on-surf-var);
+                   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd-btns{display:flex;gap:5px;align-items:center;flex-shrink:0}
+  .hd-tools{display:flex;gap:6px;padding:0 14px 8px}
+  .hd-tool-btn{flex:1;height:29px;border:1px solid var(--md-outline-var);border-radius:999px;background:var(--md-surf-cont);
+               color:var(--md-on-surf-var);font:600 10.8px/1 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;
+               display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 8px;
+               white-space:nowrap;transition:background .15s,color .15s}
+  .hd-tool-btn:hover{background:var(--md-surf-high);color:var(--md-on-surf)}
+  .hd-tool-btn.on{background:var(--md-pri-cont);color:var(--md-on-pri-cont);border-color:var(--md-primary)}
+  .hd-tool-btn svg.ic{width:14px;height:14px}
+  .icon-btn{border:none;background:transparent;color:var(--md-on-surf-var);border-radius:999px;width:32px;height:32px;padding:0;
             cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
   .icon-btn:hover{background:var(--md-surf-high);color:var(--md-on-surf)}
   .icon-btn.on{background:var(--md-sec-cont);color:var(--md-on-sec-cont)}
-  .icon-btn.lang-chip{width:auto;min-width:34px;padding:0 9px;font:700 11.5px/1 'Noto Sans Telugu','Plus Jakarta Sans',sans-serif;background:var(--md-sec-cont);color:var(--md-on-sec-cont);border:1px solid var(--md-outline-var)}
+  .icon-btn.lang-chip{width:auto;height:30px;min-width:44px;padding:0 11px;font:700 11.4px/1 'Noto Sans Telugu','Plus Jakarta Sans',sans-serif;background:var(--md-sec-cont);color:var(--md-on-sec-cont);border:1px solid var(--md-outline-var)}
   .icon-btn.lang-chip.on{background:var(--md-primary);color:var(--md-on-primary)}
   .icon-btn svg.ic{width:18px;height:18px}
   #hud.closed #col svg.ic{transform:rotate(180deg)}
 
   /* ---- M3 Primary Navigation Tabs ---- */
-  #tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:0 12px;border-bottom:1px solid var(--md-outline-var)}
-  #tabs button{position:relative;border:none;background:transparent;color:var(--md-on-surf-var);padding:7px 2px 9px;
-               font:600 11px/1.15 'Plus Jakarta Sans','Roboto',sans-serif;cursor:pointer;display:flex;flex-direction:column;
-               align-items:center;gap:4px;border-radius:12px 12px 0 0;transition:color .16s,background .16s}
+  #tabs{display:grid;grid-template-columns:repeat(5,1fr);padding:0 10px;border-bottom:1px solid var(--md-outline-var)}
+  #tabs button{position:relative;border:none;background:transparent;color:var(--md-on-surf-var);padding:6px 2px 8px;
+               font:600 10.8px/1.18 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;cursor:pointer;display:flex;flex-direction:column;
+               align-items:center;gap:4px;border-radius:12px 12px 0 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .16s,background .16s}
   #tabs button:hover{background:var(--md-hover);color:var(--md-on-surf)}
   #tabs button.on{color:var(--md-primary)}
   #tabs button.on::after{content:"";position:absolute;bottom:0;left:22%;right:22%;height:3px;border-radius:3px 3px 0 0;background:var(--md-primary)}
-  #hud.closed #tabs,#hud.closed #body{display:none}
-  #hud.closed{border-radius:24px}
+  #hud.closed #tabs,#hud.closed #body,#hud.closed .hd-tools{display:none}
+  #hud.closed .hd{padding-bottom:12px}
+  #hud.closed{border-radius:24px;overflow:hidden}
 
   #body{padding:10px 12px 14px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:8px}
   .pane{display:none;flex-direction:column;gap:8px}
@@ -129,17 +141,18 @@
 
   /* ---- M3 Surface Container Cards ---- */
   .m3-card{background:var(--md-surf-cont);border-radius:18px;padding:11px 12px;border:1px solid transparent}
-  .t{font:600 12px/1.2 'Plus Jakarta Sans','Roboto',sans-serif;color:var(--md-on-surf-var);margin-bottom:8px;
-     display:flex;justify-content:space-between;align-items:center}
+  .t{font:600 12px/1.25 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;color:var(--md-on-surf-var);margin-bottom:8px;
+     display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
   .val-pill{background:var(--md-sec-cont);color:var(--md-on-sec-cont);padding:2px 9px;border-radius:999px;
-            font:600 11.5px/1.3 'Roboto Mono',monospace}
+            font:600 11px/1.3 'Roboto Mono','Noto Sans Telugu',monospace;white-space:nowrap;flex-shrink:0}
 
   /* ---- M3 Version Dropdown & Vastu Summary Card ---- */
   .ver-card{background:linear-gradient(135deg,var(--md-pri-cont) 0%,var(--md-surf-cont) 68%);border:1px solid var(--md-outline-var)}
-  .m3-select-wrap{position:relative;display:flex;align-items:center}
-  .m3-select{appearance:none;-webkit-appearance:none;width:100%;border:1.5px solid var(--md-primary);border-radius:14px;
-             background:var(--md-surface);color:var(--md-on-surf);padding:8px 32px 8px 11px;
-             font:600 11.6px/1.25 'Plus Jakarta Sans','Roboto',sans-serif;cursor:pointer;outline:none;
+  .m3-select-wrap{position:relative;display:flex;align-items:center;min-width:0;max-width:100%}
+  .m3-select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;max-width:100%;border:1.5px solid var(--md-primary);border-radius:14px;
+             background:var(--md-surface);color:var(--md-on-surf);padding:8px 30px 8px 11px;
+             font:600 11.6px/1.25 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;cursor:pointer;outline:none;
+             overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
              box-shadow:0 1px 4px rgba(0,0,0,.06);transition:border-color .15s,background .15s}
   .m3-select:hover{background:var(--md-surf-high)}
   .m3-select-wrap::after{content:"▾";position:absolute;right:11px;pointer-events:none;color:var(--md-primary);font-size:13px;font-weight:700}
@@ -245,13 +258,16 @@
   .readout b{color:var(--md-on-surf)}
   .kbd{display:inline-block;padding:1px 5px;border-radius:5px;background:var(--md-surf-high);border:1px solid var(--md-outline-var);
        color:var(--md-on-surf);font:600 9.5px 'Roboto Mono',monospace}
-  .foot{font-size:10.5px;color:var(--md-on-surf-var);padding:2px 4px 0;line-height:1.45;display:flex;justify-content:space-between;align-items:center}
+  .foot{font-size:10.5px;color:var(--md-on-surf-var);padding:2px 4px 0;line-height:1.45;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 
   /* ---- Top-Right M3 Assist Chip Bar ---- */
-  #quickbar{position:fixed;top:14px;right:16px;display:flex;gap:7px;z-index:11}
+  #quickbar{position:fixed;top:14px;left:374px;right:16px;display:flex;justify-content:flex-end;gap:7px;z-index:11;
+            overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #quickbar::-webkit-scrollbar{display:none}
+  #quickbar button,#qVer{flex-shrink:0;white-space:nowrap}
   #quickbar button{background:var(--md-surface);color:var(--md-on-surf);border:1px solid var(--md-outline-var);
                    backdrop-filter:blur(16px);border-radius:999px;height:36px;padding:0 14px;
-                   font:600 11.8px 'Plus Jakarta Sans','Roboto',sans-serif;box-shadow:var(--md-elev);
+                   font:600 11.8px 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;box-shadow:var(--md-elev);
                    cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
   #quickbar button:hover{background:var(--md-surf-high)}
   #quickbar button.on{background:var(--md-pri-cont);color:var(--md-on-pri-cont);border-color:var(--md-primary)}
@@ -365,69 +381,99 @@
     input[type=range]::-moz-range-thumb{width:14px;height:26px}
     .fchip{min-height:38px;padding:8px 10px}
     .seg button{padding:9px 4px}
-    .icon-btn{width:38px;height:38px}
+    .icon-btn{width:36px;height:36px}
+    .icon-btn.lang-chip{height:34px;padding:0 12px}
+    .hd-tool-btn{height:33px}
   }
 
   /* ---- Mobile Portrait & Small Tablet Responsive Layout (Material 3 Bottom Sheet) ---- */
   @media (max-width: 768px) {
     #sheetHandle{display:flex}
-    #hud{top:auto;left:0;right:0;bottom:0;width:100%;max-width:100vw;max-height:43dvh;overflow-x:hidden;
+    #hud{top:auto;left:0;right:0;bottom:0;width:100%;max-width:100vw;max-height:44dvh;overflow-x:hidden;
          border-radius:24px 24px 0 0;border-bottom:none;
          padding-bottom:env(safe-area-inset-bottom,0px);
          transition:max-height .26s cubic-bezier(.2,0,0,1),background .25s}
     #hud.sheet-full{max-height:78dvh}
-    #hud.closed{max-height:calc(62px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
-    #hud .hd{padding:3px 10px 7px;gap:6px;min-width:0}
-    .brand{gap:8px;min-width:0;flex:1}
-    .brand-badge{width:32px;height:32px;border-radius:10px}
+    #hud.closed{max-height:calc(58px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
+    #hud .hd{padding:3px 12px 7px;gap:8px;min-width:0;cursor:pointer}
+    #hud.closed .hd{padding-bottom:8px}
+    .hd-tools{padding:0 12px 7px;gap:6px}
+    .hd-tool-btn{height:32px;font-size:11px}
+    .brand{gap:9px;min-width:0;flex:1}
+    .brand-badge{width:34px;height:34px;border-radius:10px}
     .brand-txt{min-width:0;flex:1}
-    .brand-txt strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .brand-txt small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .hd-btns{gap:1px;flex-shrink:0}
-    .hd-btns .icon-btn{width:32px;height:32px}
+    .brand-txt strong{font-size:13.8px;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-txt small{font-size:10.6px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hd-btns{gap:5px;flex-shrink:0}
+    .hd-btns .icon-btn{width:34px;height:34px}
+    .hd-btns .icon-btn.lang-chip{width:auto;height:32px;padding:0 11px;font-size:11.3px}
     #hud:not(.closed) #col svg.ic{transform:rotate(180deg)}
     #hud.closed #col svg.ic{transform:rotate(0deg)}
     #tabs{padding:0 6px;min-width:0}
-    #tabs button{padding:5px 1px 7px;font-size:10px;min-width:0}
-    #body{padding:8px 10px 12px;min-width:0;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-    .m3-card{padding:9px 10px;min-width:0}
+    #tabs button{padding:5px 2px 7px;font-size:10px;min-width:0}
+    #body{padding:8px 10px 14px;min-width:0;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+    .m3-card{padding:10px 11px;min-width:0}
     .seg{min-width:0;width:100%}
-    .seg button{padding:7px 2px;font-size:10.5px;gap:2px}
-    .seg button.on::before{width:11px;height:11px}
-    .fchips{gap:5px}
-    .fchip{min-height:36px;padding:6px 8px;font-size:11px;min-width:0}
+    .seg button{padding:8px 3px;font-size:10.6px;line-height:1.15;text-align:center;gap:2px}
+    .seg button.on::before{width:11px;height:11px;flex-shrink:0}
+    .fchips{gap:6px}
+    .fchip{min-height:38px;padding:7px 9px;font-size:11.2px;min-width:0}
     .search-box input{font-size:16px}
 
-    #quickbar{top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;gap:6px;
+    #quickbar{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;gap:6px;justify-content:flex-start;
               overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
     #quickbar::-webkit-scrollbar{display:none}
-    #quickbar button,#qVer{flex-shrink:0;height:34px;font-size:11.3px;white-space:nowrap}
+    #quickbar button,#qVer{flex-shrink:0;height:35px;font-size:11.4px;white-space:nowrap}
     #quickbar button{padding:0 12px}
-    #qVer{padding:0 24px 0 11px}
+    #qVer{padding:0 25px 0 11px;max-width:235px;overflow:hidden;text-overflow:ellipsis}
 
-    #navDock{top:calc(52px + env(safe-area-inset-top,0px));bottom:auto;right:10px;gap:6px}
-    #compass{width:40px;height:40px}
-    .dock-pill button{width:38px;height:35px;font-size:11px}
+    #navDock{top:calc(50px + env(safe-area-inset-top,0px));bottom:auto;right:8px;gap:6px}
+    #compass{width:38px;height:38px}
+    .dock-pill button{width:36px;height:34px;font-size:11px}
 
-    #placeCard{left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
-               min-width:0;max-width:none;width:auto;padding:11px 14px;border-radius:20px;
-               transform:translateY(140%)}
+    #placeCard{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));
+               min-width:0;max-width:none;width:auto;padding:11px 13px;border-radius:20px;
+               transform:translateY(150%)}
     #placeCard.show{transform:translateY(0)}
 
-    #tourBar{left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom,0px));
-             width:auto;padding:11px 13px;border-radius:20px;transform:translateY(150%)}
+    #tourBar{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));
+             width:auto;padding:10px 12px 10px;border-radius:20px;transform:translateY(150%)}
     #tourBar.show{transform:translateY(0)}
-    #tourSel{max-width:138px}
+    body.mob-sheet-open #tourBar.show,body.mob-sheet-open #placeCard.show{transform:translateY(150%);opacity:0;pointer-events:none}
+    .tb-head{gap:5px;margin-bottom:4px}
+    .tb-meta{gap:4px;flex:1;min-width:0;flex-wrap:nowrap;overflow:hidden}
+    .tb-zone{overflow:hidden;text-overflow:ellipsis;max-width:130px}
+    #tourSel{max-width:124px;height:28px;font-size:10.6px;padding:0 7px}
+    .tb-title{font-size:13.6px;line-height:1.22}
+    .tb-desc{font-size:11px;line-height:1.35;margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .tb-specs{gap:4px;margin-bottom:7px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+    .tb-specs::-webkit-scrollbar{display:none}
+    .tb-specs .pc-badge{white-space:nowrap;flex-shrink:0;font-size:10.2px;padding:2px 8px}
+    .tb-prog{margin-bottom:7px}
+    .tb-ctrls{gap:4px}
+    .tb-btns{gap:4px;flex:1;min-width:0}
+    .tb-btn{height:34px;padding:0 9px;font-size:10.8px;white-space:nowrap}
+    .tb-btn.pri{min-width:76px;flex:1;max-width:124px}
+  }
+  @media (max-width: 420px) {
+    .tb-zone{max-width:96px;font-size:9.3px;padding:2px 7px}
+    #tourSel{max-width:108px;font-size:10.2px}
+    .tb-btn{padding:0 7px;font-size:10.2px;height:33px}
+    .tb-btn.pri{min-width:68px}
+    .hd-tool-btn{font-size:10.3px;padding:0 6px}
+    #tabs button{font-size:9.6px}
+    .seg button{font-size:10px;padding:8px 2px}
+  }
 
-    #snackbar{left:14px;right:14px;bottom:auto;top:calc(52px + env(safe-area-inset-top,0px));
+    #snackbar{left:12px;right:12px;bottom:auto;top:calc(50px + env(safe-area-inset-top,0px));
               text-align:center;transform:translateY(-70px)}
     #snackbar.show{transform:translateY(0)}
 
     #statusbar{display:none}
-    body.measure-on #statusbar{display:flex;bottom:auto;top:calc(52px + env(safe-area-inset-top,0px));left:10px;right:58px;font-size:10px;padding:5px 10px}
+    body.measure-on #statusbar{display:flex;bottom:auto;top:calc(50px + env(safe-area-inset-top,0px));left:8px;right:54px;font-size:10px;padding:5px 10px}
     body.measure-on #statusbar .hint-txt,body.measure-on #statusbar .sep{display:none}
 
-    #touchPad{left:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+    #touchPad{left:8px;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
     .lbl{font-size:9.8px;padding:3px 7px;border-radius:8px}
     .lbl span{font-size:8.6px}
     .lbl.plot{font-size:9.4px;padding:2px 7px}
@@ -436,16 +482,25 @@
 
   /* ---- Mobile Landscape Compact Mode ---- */
   @media (max-height: 520px) and (max-width: 960px) {
-    #hud{top:8px;left:8px;width:280px;max-height:calc(100dvh - 16px);border-radius:22px}
-    #hud .hd{padding:9px 12px 7px}
-    #quickbar{top:8px;right:10px;left:298px;overflow-x:auto;scrollbar-width:none}
+    #hud{top:8px;left:8px;width:286px;max-height:calc(100dvh - 16px);border-radius:22px}
+    #hud .hd{padding:8px 11px 6px}
+    .hd-tools{padding:0 11px 6px;gap:4px}
+    .hd-tool-btn{height:27px;font-size:10px;padding:0 6px}
+    #quickbar{top:8px;right:10px;left:304px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
     #quickbar::-webkit-scrollbar{display:none}
-    #quickbar button{flex-shrink:0;height:32px;padding:0 11px;font-size:11px}
-    #navDock{right:10px;bottom:10px;gap:5px}
-    #compass{width:38px;height:38px}
-    .dock-pill button{width:36px;height:31px}
+    #quickbar button,#qVer{flex-shrink:0;height:31px;font-size:10.8px}
+    #quickbar button{padding:0 10px}
+    #navDock{right:8px;bottom:8px;top:auto;gap:4px}
+    #compass{width:34px;height:34px}
+    .dock-pill button{width:34px;height:29px}
+    #tourBar{left:304px;right:52px;bottom:8px;width:auto;padding:8px 12px;border-radius:18px;transform:translateY(150%)}
+    #tourBar.show{transform:translateY(0)}
+    .tb-desc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 5px}
+    .tb-specs{display:none}
+    #placeCard{left:304px;right:52px;bottom:8px;min-width:0;max-width:none;width:auto;padding:9px 12px;transform:translateY(150%)}
+    #placeCard.show{transform:translateY(0)}
     #statusbar{display:none}
-    #snackbar{left:298px;bottom:10px}
+    #snackbar{left:304px;bottom:10px}
   }
 </style>
 <script src="./eluru_maps.js"></script>
@@ -468,24 +523,29 @@
       </div>
       <div class="brand-txt">
         <strong id="brandTitle">Plot 3 · Janaki Nagar</strong>
-        <small id="brandSub">Eluru · Vastu 4BHK · 3,555 sq.ft</small>
+        <small id="brandSub">Eluru · v1.1 · 2,546 sq.ft</small>
       </div>
     </div>
     <div class="hd-btns">
       <button class="icon-btn lang-chip" id="langBtn" title="భాష మార్చండి · Switch English / తెలుగు">తెలుగు</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle Light / Dark Material UI">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-      </button>
-      <button class="icon-btn" id="spinBtn" title="Auto-orbit turntable (Space)">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3C7.58 4 4 7.58 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
-      </button>
-      <button class="icon-btn" id="snapBtn" title="Save PNG render">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M9 3 7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-      </button>
       <button class="icon-btn" id="col" title="Collapse drawer (H)">
         <svg class="ic" viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
       </button>
     </div>
+  </div>
+  <div class="hd-tools">
+    <button class="hd-tool-btn" id="themeBtn" title="Toggle Light / Dark Material UI">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      <span data-i18n="Theme">Theme</span>
+    </button>
+    <button class="hd-tool-btn" id="spinBtn" title="Auto-orbit turntable (Space)">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3C7.58 4 4 7.58 4 12c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg>
+      <span data-i18n="Orbit">Orbit</span>
+    </button>
+    <button class="hd-tool-btn" id="snapBtn" title="Save PNG render">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 3 7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      <span data-i18n="Photo">Photo</span>
+    </button>
   </div>
 
   <div id="tabs" role="tablist">
@@ -3312,6 +3372,9 @@ const TE_VER = {
 const TE_MAP = {
   // Brand & Top Quickbar
   'Plot 3 · Janaki Nagar': 'ప్లాట్ 3 · జానకి నగర్',
+  'Theme': 'థీమ్',
+  'Orbit': 'భ్రమణం',
+  'Photo': 'ఫోటో',
   '🎬 Walkthrough': '🎬 వాక్‌త్రూ',
   'Explode': 'విడివిడిగా',
   'Measure': 'కొలత',
@@ -3672,9 +3735,13 @@ function applyLanguage(lang, silent = false) {
   if (lb) { lb.textContent = isTe ? 'EN' : 'తెలుగు'; lb.classList.toggle('on', isTe); }
   if (ql) { ql.textContent = isTe ? '🌐 English · తెలుగు ✓' : '🌐 తెలుగు'; ql.classList.toggle('on', isTe); }
 
-  // Brand title & version dropdown options
+  // Brand title, header utility chips & version dropdown options
   const bt = document.getElementById('brandTitle');
   if (bt) bt.textContent = isTe ? TE_MAP['Plot 3 · Janaki Nagar'] : 'Plot 3 · Janaki Nagar';
+  document.querySelectorAll('[data-i18n]').forEach(sp => {
+    const k = sp.dataset.i18n;
+    sp.textContent = isTe ? (TE_MAP[k] || k) : k;
+  });
   ['v1_1', 'v1', 'v2', 'v3'].forEach(vk => {
     const op1 = document.querySelector(`#planVer option[value="${vk}"]`);
     const op2 = document.querySelector(`#qVer option[value="${vk}"]`);
@@ -3837,12 +3904,27 @@ function toggleLanguage() {
   applyLanguage(curLang === 'te' ? 'en' : 'te', false);
 }
 
+const EN_SHORT_SUB = {
+  v1_1: 'Eluru · v1.1 Balcony & Atrium · 2,546 sq.ft',
+  v1:   'Eluru · v1 Original PDF · 2,233 sq.ft',
+  v2:   'Eluru · v2 Vastu 4BHK · 3,555 sq.ft',
+  v3:   'Eluru · v3 Vastu 5BHK · 3,895 sq.ft'
+};
+const TE_SHORT_SUB = {
+  v1_1: 'ఏలూరు · v1.1 · 2,546 చ.అ.',
+  v1:   'ఏలూరు · v1 PDF · 2,233 చ.అ.',
+  v2:   'ఏలూరు · v2 వాస్తు 4BHK · 3,555 చ.అ.',
+  v3:   'ఏలూరు · v3 వాస్తు 5BHK · 3,895 చ.అ.'
+};
+
 function updateVersionBanner(ver) {
   const isTe = curLang === 'te';
   const info = isTe && TE_VER[ver] ? TE_VER[ver] : (VERSION_INFO[ver] || VERSION_INFO.v2);
   document.getElementById('planVer').value = ver;
   document.getElementById('qVer').value = ver;
-  document.getElementById('brandSub').textContent = info.sub;
+  const subEl = document.getElementById('brandSub');
+  subEl.textContent = (isTe ? TE_SHORT_SUB[ver] : EN_SHORT_SUB[ver]) || info.sub;
+  subEl.title = info.sub;
   document.getElementById('footSqft').textContent = info.foot;
   document.getElementById('footAxis').textContent = info.axis;
   document.getElementById('verGain').textContent = info.gain;
@@ -4230,6 +4312,7 @@ function showSpaceCard(sp, fly = false) {
   document.getElementById('placeCard').classList.add('show');
   if (innerWidth <= 768) {
     const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
+    syncMobileSheetClass();
   }
   renderSpaceList();
   if (fly) {
@@ -4297,16 +4380,24 @@ document.getElementById('shareBtn').onclick = () => {
 document.getElementById('langBtn').onclick = toggleLanguage;
 document.getElementById('qLang').onclick = toggleLanguage;
 
+function syncMobileSheetClass() {
+  const h = document.getElementById('hud');
+  const open = innerWidth <= 768 && !h.classList.contains('closed');
+  document.body.classList.toggle('mob-sheet-open', open);
+}
 function toggleHud() {
   const h = document.getElementById('hud');
   h.classList.remove('sheet-full');
   h.classList.toggle('closed');
+  syncMobileSheetClass();
 }
 document.getElementById('col').onclick = e => { e.stopPropagation(); toggleHud(); };
 
 // Mobile Material 3 Bottom Sheet swipe / tap gestures (Closed <-> Half-Peek <-> Full Sheet)
 {
   const h = document.getElementById('hud'), handle = document.getElementById('sheetHandle'), hdr = document.getElementById('hdr');
+  if (innerWidth <= 768) { h.classList.add('closed'); }
+  syncMobileSheetClass();
   let sy = null;
   const onStart = e => { if (innerWidth > 768 || e.target.closest('button')) return; sy = e.touches ? e.touches[0].clientY : e.clientY; };
   const onEnd = e => {
@@ -4314,10 +4405,11 @@ document.getElementById('col').onclick = e => { e.stopPropagation(); toggleHud()
     const ey = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
     const dy = ey - sy; sy = null;
     if (Math.abs(dy) < 10) {
-      if (e.target.closest('#sheetHandle')) {
+      if (e.target.closest('#sheetHandle') || e.target.closest('#hdr')) {
         if (h.classList.contains('closed')) h.classList.remove('closed');
-        else if (!h.classList.contains('sheet-full')) h.classList.add('sheet-full');
+        else if (e.target.closest('#sheetHandle') && !h.classList.contains('sheet-full')) h.classList.add('sheet-full');
         else { h.classList.remove('sheet-full'); h.classList.add('closed'); }
+        syncMobileSheetClass();
       }
       return;
     }
@@ -4329,6 +4421,7 @@ document.getElementById('col').onclick = e => { e.stopPropagation(); toggleHud()
       if (h.classList.contains('sheet-full')) h.classList.remove('sheet-full');
       else h.classList.add('closed');
     }
+    syncMobileSheetClass();
   };
   [handle, hdr].forEach(elH => {
     elH.addEventListener('touchstart', onStart, { passive: true });
@@ -4366,6 +4459,7 @@ document.getElementById('walkBtn').onclick = () => {
   selectCam('living');
   if (IS_MOBILE || navigator.maxTouchPoints > 0 || innerWidth <= 900) {
     const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
+    syncMobileSheetClass();
     touchPad.classList.add('show');
     toast('Touch Walk active · Use thumb D-Pad + drag to look');
   } else {
@@ -4436,7 +4530,15 @@ el.addEventListener('pointermove', ev => {
   if (pt) document.getElementById('coordTxt').textContent = `X ${pt.x.toFixed(1)}' · Z ${pt.z.toFixed(1)}' · Y ${pt.y.toFixed(1)}'`;
 });
 let downPos = [0, 0];
-el.addEventListener('pointerdown', ev => { downPos = [ev.clientX, ev.clientY]; });
+el.addEventListener('pointerdown', ev => {
+  downPos = [ev.clientX, ev.clientY];
+  if (innerWidth <= 768) {
+    const h = document.getElementById('hud');
+    if (h.classList.contains('sheet-full') || (tourActive && !h.classList.contains('closed'))) {
+      h.classList.remove('sheet-full'); h.classList.add('closed'); syncMobileSheetClass();
+    }
+  }
+});
 el.addEventListener('pointerup', ev => {
   if (ev.pointerType === 'mouse' && ev.button !== 0) return;
   const slop = ev.pointerType === 'touch' ? 13 : 5;
@@ -4745,6 +4847,7 @@ function startTour(startIdx = 0, instant = false) {
   document.getElementById('placeCard').classList.remove('show');
   if (innerWidth <= 768) {
     const h = document.getElementById('hud'); h.classList.remove('sheet-full'); h.classList.add('closed');
+    syncMobileSheetClass();
   }
   tourActive = true;
   tourPaused = false;
@@ -4863,6 +4966,7 @@ addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
   camP.aspect = innerWidth / innerHeight; camP.updateProjectionMatrix();
   fitOrtho(camPlan, 44, 71); fitOrtho(camElev, curCam === 'east' ? 64 : 54, 33);
+  syncMobileSheetClass();
 });
 
 /* =====================================================================
@@ -4949,6 +5053,7 @@ function loop(now) {
     startTour(ti, true);
     if (q.get('pause') === '1') { tourPaused = true; syncTourPlayBtn(); }
   }
+  if (q.get('sheet') === '1') { document.getElementById('hud').classList.remove('closed'); syncMobileSheetClass(); }
   syncRanges();
 }
 document.getElementById('loading').remove();
