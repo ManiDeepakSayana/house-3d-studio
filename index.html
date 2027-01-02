@@ -215,6 +215,17 @@
   .seed-dot:hover{transform:scale(1.12)}
   .seed-dot.on{border-color:var(--md-on-surf);transform:scale(1.1)}
 
+  /* ---- v1.2 Vernacular Roof Tile Colour Swatch Grid ---- */
+  #vernTileRow{margin-top:9px;padding-top:8px;border-top:1px solid var(--md-outline-var)}
+  .tile-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px}
+  .tile-chip{display:flex;align-items:center;gap:6px;padding:6px 7px;border-radius:10px;cursor:pointer;
+             border:1px solid var(--md-outline-var);background:var(--md-surface);color:var(--md-on-surf-var);
+             font:500 10.8px/1.15 'Plus Jakarta Sans','Noto Sans Telugu','Roboto',sans-serif;transition:.14s;min-width:0}
+  .tile-chip:hover{background:var(--md-surf-high);color:var(--md-on-surf)}
+  .tile-chip.on{background:var(--md-pri-cont);color:var(--md-on-pri-cont);border-color:var(--md-primary);font-weight:700}
+  .tile-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(255,255,255,.65);box-shadow:0 1px 3px rgba(0,0,0,.28)}
+  .tile-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
   /* ---- M3 Lighting & Camera Cards ---- */
   .lgrid,.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .lgrid button{border:1px solid var(--md-outline-var);background:var(--md-surface);color:var(--md-on-surf);border-radius:14px;
@@ -539,7 +550,7 @@
       </div>
       <div class="brand-txt">
         <strong id="brandTitle">Plot 3 · Janaki Nagar</strong>
-        <small id="brandSub">Eluru · v1.1 · 2,546 sq.ft</small>
+        <small id="brandSub">Eluru · v1.2 Vernacular · 2,598 sq.ft</small>
       </div>
     </div>
     <div class="hd-btns">
@@ -580,7 +591,8 @@
         <div class="t">Architectural plan version <span class="val-pill" id="verGain">+10% · Flipped Stair</span></div>
         <div class="m3-select-wrap">
           <select id="planVer" class="m3-select" aria-label="Select architectural plan version">
-            <option value="v1_1" selected>v1.1 · SE Courtyard &amp; 15'1" Balcony (2,598 sq.ft)</option>
+            <option value="v1_2" selected>v1.2 · Vernacular Elevation (Mangalore Tile &amp; Teak · 2,598 sq.ft)</option>
+            <option value="v1_1">v1.1 · Modern Elevation (2-Storey Courtyard · 2,598 sq.ft)</option>
             <option value="v1">v1 · Original PDF Plan (NEW.pdf · 2,233 sq.ft)</option>
             <option value="v2">v2 · Vastu Max-Space 4BHK (3,555 sq.ft)</option>
             <option value="v3">v3 · Vastu Full-Crown 5BHK + Sky Deck (3,895 sq.ft)</option>
@@ -588,6 +600,17 @@
         </div>
         <div class="ver-badges" id="verBadges"></div>
         <div class="ver-note" id="verNote"></div>
+        <div id="vernTileRow">
+          <div class="t" style="margin-bottom:3px">Roof tile colour <span class="val-pill" id="tileColName">Heritage Clay</span></div>
+          <div class="tile-swatches" id="tileSwatches">
+            <button class="tile-chip on" data-tile="terracotta" title="Heritage Kiln Terracotta"><i class="tile-dot" style="background:#9c361f"></i><span>Heritage Red</span></button>
+            <button class="tile-chip" data-tile="maroon" title="Chettinad Deep Maroon Glaze"><i class="tile-dot" style="background:#7a1e24"></i><span>Maroon</span></button>
+            <button class="tile-chip" data-tile="charcoal" title="Smoked Charcoal Slate"><i class="tile-dot" style="background:#3d424a"></i><span>Charcoal</span></button>
+            <button class="tile-chip" data-tile="brown" title="Weathered Teak Brown"><i class="tile-dot" style="background:#653d29"></i><span>Teak Brown</span></button>
+            <button class="tile-chip" data-tile="forest" title="Konaseema Forest Green"><i class="tile-dot" style="background:#295b41"></i><span>Forest Green</span></button>
+            <button class="tile-chip" data-tile="ochre" title="Sun-Baked Sand Ochre"><i class="tile-dot" style="background:#b07132"></i><span>Sand Ochre</span></button>
+          </div>
+        </div>
         <div class="m3-btns" style="margin-top:8px">
           <button class="btn-filled" id="startTourViewBtn">🎬 Guided House Walkthrough (All Aspects)</button>
         </div>
@@ -837,11 +860,13 @@
   <button id="qExhaust" title="Kitchen, Bathroom & Pooja exhaust paths (X)">💨 Exhaust</button>
   <button id="qLang" title="భాష మార్చండి · Switch English / తెలుగు">🌐 తెలుగు</button>
   <select id="qVer" title="Switch architectural plan version">
-    <option value="v1_1" selected>📐 v1.1 · SE Courtyard + Balcony (2,598 ft²)</option>
+    <option value="v1_2" selected>🏛️ v1.2 · Vernacular Elevation (2,598 ft²)</option>
+    <option value="v1_1">📐 v1.1 · Modern Elevation (2,598 ft²)</option>
     <option value="v1">📄 v1 · Original PDF (2,233 ft²)</option>
     <option value="v2">✦ v2 · Vastu 4BHK (3,555 ft²)</option>
     <option value="v3">🏛️ v3 · Vastu 5BHK (3,895 ft²)</option>
   </select>
+  <button id="qTile" title="Cycle v1.2 vernacular roof tile colour">🎨 Heritage Clay</button>
   <button id="qMap" title="Cycle Satellite / Hybrid / DTCP Plan">🛰️ Satellite</button>
   <button id="qLight" title="Cycle lighting preset (L)">☀️ Crisp Daylight</button>
   <button id="qExplode" title="Toggle exploded axonometric">Explode</button>
@@ -2122,10 +2147,18 @@ scene.add(sun, sun.target);
 const interiorLights = [], accentLights = [];
 const staticEdgeCount = edgeLines.length;
 const B = FF, LG = 3.6, LF = B + 3.6;
-let sceneMeshes = [], SPACES = [], curVer = 'v1_1';
+let sceneMeshes = [], SPACES = [], curVer = 'v1_2';
 let VER_CAMS = {};
 
 const VERSION_INFO = {
+  v1_2: {
+    sub: 'Eluru · v1.2 Vernacular Elevation (Mangalore Clay Tile & Burma Teak) · 2,598 sq.ft',
+    foot: 'GF 1,524 + FF 1,074 = 2,598 sq.ft · 16 Doors · 24 Windows',
+    axis: "27.84' × 51.9' · Mangalore Tile Hip Roofs · Turned Teak Verandah",
+    gain: 'Vernacular · 16 Doors · 24 Windows',
+    badges: ['🏛️ Mangalore Clay-Tile Roofs', '🪵 Turned Teak Pillars & Chhajjas', '🌿 Manduva Lantern & Tulsi Kota'],
+    note: "South-Indian / Coastal Andhra vernacular elevation built on the exact v1.1 Vastu floor plan (16 even doors, 24 even windows): pitched Mangalore clay-tile hip roofs with exposed teak rafters & brass Kalash finials, Manduva clerestory courtyard lantern, turned Burma-teak balcony pillars, carved Simhadwara portal & Arugu bench, window chhajjas, terracotta jali + Money-Plant wall, and front Tulsi Kota."
+  },
   v1: {
     sub: 'Eluru · Original NEW.pdf · 2,233 sq.ft',
     foot: 'GF 1,381 + FF 852 = 2,233 sq.ft',
@@ -2166,14 +2199,256 @@ const VERSION_INFO = {
 // v1.1 = Extended Front (+6.4' flush front line z=+6.40) + Flipped L-Staircase
 //        (11-tread long ascending flight along West wall -> SW landing -> 4-tread short flight along Front wall)
 // =====================================================================
-VERSION_INFO.v1_1.sub = 'Eluru · v1.1 SE Courtyard, 15\'1" Balcony & Open Atrium · 2,598 sq.ft';
-VERSION_INFO.v1_1.foot = 'GF 1,524 + FF 1,074 = 2,598 sq.ft';
-VERSION_INFO.v1_1.axis = "27.84' × 51.9' · SE Corner Courtyard · 15'1\" FF Balcony";
-VERSION_INFO.v1_1.gain = '+365 sq.ft · SE Courtyard + Balcony';
-VERSION_INFO.v1_1.badges = ['🌿 SE Panoramic Glass Courtyard', '🌅 15\'1" Covered FF Balcony', '🛕 North-Entry Pooja'];
-VERSION_INFO.v1_1.note = "Relocates the lush Courtyard to the South-East corner (with 2 interior glass walls facing the Grand Entrance Foyer & Living Room and 2 panoramic exterior glass windows on the South & East faces), freeing up an unobstructed 18'×9'1\" Front Foyer alongside the double-height stair atrium, 15'1\" FF Balcony, under-stair Utility, center-spine TV, and North-entry Pooja.";
+VERSION_INFO.v1_1.sub = 'Eluru · v1.1 2-Storey Courtyard, Money-Plant Facade & Even Vastu · 2,598 sq.ft';
+VERSION_INFO.v1_1.foot = 'GF 1,524 + FF 1,074 = 2,598 sq.ft · 16 Doors · 24 Windows';
+VERSION_INFO.v1_1.axis = "27.84' × 51.9' · Money-Plant Front Wall · 2-Storey Courtyard";
+VERSION_INFO.v1_1.gain = '16 Doors · 24 Windows · Even Vastu';
+VERSION_INFO.v1_1.badges = ['🌿 Front Money-Plant Green Wall', '🪟 FF Courtyard Front Window', '🚪 16 Doors · 24 Windows (Even)'];
+VERSION_INFO.v1_1.note = "Features a sculpted backlit Money-Plant (Golden Pothos) & teak feature wall on the closed GF Courtyard front facade, an upper panoramic front window on the 2-storey Courtyard shaft, 14'10\" shifted Covered Balcony, NW Toilet 1 door + East shower layout, 16 even doors, and 24 even windows (12 GF + 12 FF).";
 
-function buildVersionV1(isV11 = false) {
+// ---- PROCEDURAL MANGALORE CLAY-TILE ROOF PBR TEXTURE, LIVE COLOUR SWITCHER & VERNACULAR HELPERS (v1.2) ----
+const ROOF_TILE_ORDER = ['terracotta', 'maroon', 'charcoal', 'brown', 'forest', 'ochre'];
+const ROOF_TILE_PALETTES = {
+  terracotta: { en: 'Heritage Clay',   te: 'ఎర్ర పెంకు',     chipEn: 'Heritage Red', chipTe: 'ఎర్ర పెంకు',   swatch: '#9c361f', c0: [122, 37, 21], c1: [162, 54, 32], c2: [140, 45, 26], c3: [100, 29, 16], hi: 'rgba(255,185,140,0.16)', ridge: 0x742514, rough: 0.70 },
+  maroon:     { en: 'Chettinad Maroon',te: 'మెరూన్ పెంకు',   chipEn: 'Maroon',       chipTe: 'మెరూన్',       swatch: '#7a1e24', c0: [92, 22, 26],  c1: [128, 34, 39], c2: [108, 27, 31], c3: [70, 15, 18],  hi: 'rgba(255,175,180,0.17)', ridge: 0x561418, rough: 0.54 },
+  charcoal:   { en: 'Charcoal Slate',  te: 'నల్ల స్లేట్',     chipEn: 'Charcoal',     chipTe: 'నల్ల స్లేట్',   swatch: '#3d424a', c0: [50, 54, 60],  c1: [76, 82, 90],  c2: [61, 66, 73],  c3: [37, 40, 45],  hi: 'rgba(220,232,250,0.15)', ridge: 0x2a2e34, rough: 0.58 },
+  brown:      { en: 'Teak Brown',      te: 'గోధుమ పెంకు',    chipEn: 'Teak Brown',   chipTe: 'గోధుమ',        swatch: '#653d29', c0: [84, 50, 34],  c1: [118, 73, 50], c2: [99, 60, 41],  c3: [65, 38, 25],  hi: 'rgba(245,205,170,0.15)', ridge: 0x4b2c1d, rough: 0.65 },
+  forest:     { en: 'Forest Green',    te: 'ఆకుపచ్చ పెంకు',  chipEn: 'Forest Green', chipTe: 'ఆకుపచ్చ',      swatch: '#295b41', c0: [32, 72, 51],  c1: [50, 104, 75], c2: [40, 86, 61],  c3: [23, 53, 37],  hi: 'rgba(195,250,215,0.16)', ridge: 0x1e4531, rough: 0.54 },
+  ochre:      { en: 'Sand Ochre',      te: 'పసుపు మట్టి',    chipEn: 'Sand Ochre',   chipTe: 'పసుపు మట్టి',  swatch: '#b07132', c0: [152, 96, 40], c1: [190, 126, 56],c2: [170, 110, 48],c3: [126, 78, 31], hi: 'rgba(255,232,180,0.18)', ridge: 0x84501f, rough: 0.72 }
+};
+let curRoofTile = 'terracotta';
+
+const { mangaloreTileMat, mangaloreRidgeMat, lateriteMat, repaintRoofTileCanvas } = (() => {
+  const dc = document.createElement('canvas'), bc = document.createElement('canvas');
+  dc.width = dc.height = bc.width = bc.height = 256;
+  const dx = dc.getContext('2d'), bxCtx = bc.getContext('2d');
+  const rows = 4, cols = 8, rh = 256 / rows, cw = 256 / cols;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x0 = c * cw, y0 = r * rh;
+      const bg = bxCtx.createLinearGradient(x0, y0, x0 + cw, y0);
+      bg.addColorStop(0, '#555'); bg.addColorStop(0.4, '#eee'); bg.addColorStop(0.8, '#aaa'); bg.addColorStop(1, '#333');
+      bxCtx.fillStyle = bg; bxCtx.fillRect(x0, y0, cw, rh);
+      bxCtx.fillStyle = '#222'; bxCtx.fillRect(x0, y0 + rh - 5, cw, 5);
+    }
+  }
+  const mapT = new THREE.CanvasTexture(dc), bumpT = new THREE.CanvasTexture(bc);
+  mapT.colorSpace = THREE.SRGBColorSpace;
+  mapT.wrapS = mapT.wrapT = bumpT.wrapS = bumpT.wrapT = THREE.RepeatWrapping;
+  mapT.anisotropy = maxAniso;
+  const tileM = new THREE.MeshStandardMaterial({ map: mapT, bumpMap: bumpT, bumpScale: 0.085, roughness: 0.70, metalness: 0.02, side: THREE.DoubleSide });
+  const ridgeM = M(0x742514, 0.68, 0.02);
+  const latM = MPBR(pbrStone, 0.065, 1.0, 0, 0x9e4b33);
+
+  function paint(key) {
+    const pal = ROOF_TILE_PALETTES[key] || ROOF_TILE_PALETTES.terracotta;
+    const cl = v => Math.max(0, Math.min(255, v));
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x0 = c * cw, y0 = r * rh;
+        const sh = ((r * 7 + c * 13) % 5 - 2) * 4;
+        const g = dx.createLinearGradient(x0, y0, x0 + cw, y0);
+        g.addColorStop(0.0,  `rgb(${cl(pal.c0[0] + sh)},${cl(pal.c0[1] + sh)},${cl(pal.c0[2] + sh)})`);
+        g.addColorStop(0.38, `rgb(${cl(pal.c1[0] + sh)},${cl(pal.c1[1] + sh)},${cl(pal.c1[2] + sh)})`);
+        g.addColorStop(0.75, `rgb(${cl(pal.c2[0] + sh)},${cl(pal.c2[1] + sh)},${cl(pal.c2[2] + sh)})`);
+        g.addColorStop(1.0,  `rgb(${cl(pal.c3[0] + sh)},${cl(pal.c3[1] + sh)},${cl(pal.c3[2] + sh)})`);
+        dx.fillStyle = g; dx.fillRect(x0, y0, cw + 0.5, rh + 0.5);
+        dx.fillStyle = 'rgba(20,8,4,0.36)'; dx.fillRect(x0, y0 + rh - 5, cw, 5);
+        dx.fillStyle = pal.hi; dx.fillRect(x0 + cw * 0.26, y0 + 2, cw * 0.22, rh - 7);
+      }
+    }
+    mapT.needsUpdate = true;
+    tileM.roughness = pal.rough;
+    ridgeM.color.setHex(pal.ridge);
+  }
+  paint('terracotta');
+  return { mangaloreTileMat: tileM, mangaloreRidgeMat: ridgeM, lateriteMat: latM, repaintRoofTileCanvas: paint };
+})();
+
+function syncRoofTileUI() {
+  const isTe = typeof curLang !== 'undefined' && curLang === 'te';
+  const pal = ROOF_TILE_PALETTES[curRoofTile] || ROOF_TILE_PALETTES.terracotta;
+  const row = document.getElementById('vernTileRow');
+  if (row) row.style.display = curVer === 'v1_2' ? '' : 'none';
+  const qBtn = document.getElementById('qTile');
+  if (qBtn) {
+    qBtn.style.display = curVer === 'v1_2' ? '' : 'none';
+    qBtn.textContent = `🎨 ${isTe ? pal.te : pal.en}`;
+  }
+  const pill = document.getElementById('tileColName');
+  if (pill) pill.textContent = isTe ? pal.te : pal.en;
+  document.querySelectorAll('#tileSwatches .tile-chip').forEach(btn => {
+    const k = btn.dataset.tile;
+    btn.classList.toggle('on', k === curRoofTile);
+    const sp = btn.querySelector('span');
+    if (sp && ROOF_TILE_PALETTES[k]) sp.textContent = isTe ? ROOF_TILE_PALETTES[k].chipTe : ROOF_TILE_PALETTES[k].chipEn;
+  });
+}
+
+function setRoofTileColor(key, silent = false) {
+  if (!ROOF_TILE_PALETTES[key]) key = 'terracotta';
+  curRoofTile = key;
+  repaintRoofTileCanvas(key);
+  try { localStorage.setItem('house3d_tile', key); } catch (_) {}
+  syncRoofTileUI();
+  if (!silent && typeof toast === 'function') {
+    const pal = ROOF_TILE_PALETTES[key];
+    toast(curLang === 'te' ? `పైకప్పు పెంకు రంగు: ${pal.te}` : `Roof tile colour: ${pal.en}`);
+  }
+}
+
+function addBrassFinial(p, x, y0, z, s = 1) {
+  cyl(p, mangaloreRidgeMat, x, y0, z, 0.16 * s, 0.26 * s, 0.22 * s, 14);
+  cyl(p, brass, x, y0 + 0.22 * s, z, 0.09 * s, 0.18 * s, 0.26 * s, 16);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 16, 12), brass);
+  bulb.position.set(x, y0 + 0.58 * s, z); bulb.castShadow = true; p.add(bulb);
+  cyl(p, brass, x, y0 + 0.70 * s, z, 0.015 * s, 0.08 * s, 0.48 * s, 12);
+}
+
+function addTurnedTeakPillar(p, x, y0, y1, z, cutBase) {
+  const h = y1 - y0;
+  // Carved laterite/granite stepped Adhisthana base pedestal
+  bx(p, lateriteMat, x - 0.36, x + 0.36, y0, y0 + 0.38, z - 0.36, z + 0.36, { cut: cutBase });
+  bx(p, coping,      x - 0.30, x + 0.30, y0 + 0.38, y0 + 0.56, z - 0.30, z + 0.30, { cut: cutBase });
+  cyl(p, brass, x, y0 + 0.56, z, 0.23, 0.26, 0.10, 18);
+  // Tapered Chettinad / Konaseema turned Burma-teak shaft
+  const shH = Math.max(1.0, h - 1.56);
+  const sh = cyl(p, woodDark, x, y0 + 0.66, z, 0.16, 0.22, shH, 20);
+  if (cutBase !== undefined) cuts.push({ m: sh, base: cutBase, y0: y0 + 0.66 - cutBase, h: shH });
+  cyl(p, brass, x, y0 + 0.66 + shH * 0.62, z, 0.195, 0.195, 0.08, 18);
+  cyl(p, woodMid, x, y1 - 0.92, z, 0.24, 0.16, 0.22, 18);
+  // Stepped corbelled wooden Potika capital brackets
+  bx(p, woodDark, x - 0.28, x + 0.28, y1 - 0.70, y1 - 0.46, z - 0.28, z + 0.28, { cut: cutBase });
+  bx(p, woodMid,  x - 0.78, x + 0.78, y1 - 0.46, y1 - 0.22, z - 0.22, z + 0.22, { cut: cutBase });
+  bx(p, woodDark, x - 1.12, x + 1.12, y1 - 0.22, y1,        z - 0.24, z + 0.24, { cut: cutBase });
+  bx(p, woodMid,  x - 0.22, x + 0.22, y1 - 0.46, y1 - 0.22, z - 0.62, z + 0.62, { cut: cutBase });
+}
+
+function addVernChhajja(p, axis, wallFace, s0, s1, yTop, outDir, cutBase) {
+  // Sloped Mangalore clay-tile monsoon window hood (chhajja) + twin carved teak brackets outside window jambs
+  const proj = 1.22, drop = 0.48, ov = 0.44;
+  const a0 = s0 - ov, a1 = s1 + ov, yMid = yTop - drop * 0.5;
+  const f0 = wallFace, f1 = wallFace + outDir * proj;
+  const pos = [], uvs = [], idx = [];
+  // Local Y centered at 0 (+drop/2 at wall, -drop/2 at drip edge) so applyCut() positions m.position.y accurately!
+  const pA = axis === 'x' ? [a0, +drop * 0.5, f0] : [f0, +drop * 0.5, a0];
+  const pB = axis === 'x' ? [a1, +drop * 0.5, f0] : [f0, +drop * 0.5, a1];
+  const pC = axis === 'x' ? [a1, -drop * 0.5, f1] : [f1, -drop * 0.5, a1];
+  const pD = axis === 'x' ? [a0, -drop * 0.5, f1] : [f1, -drop * 0.5, a0];
+  pos.push(...pD, ...pC, ...pB, ...pA);
+  const wLen = (a1 - a0) * 0.42, sLen = Math.hypot(proj, drop) * 0.55;
+  if ((axis === 'x' && outDir > 0) || (axis === 'z' && outDir < 0)) idx.push(0, 1, 2, 0, 2, 3);
+  else idx.push(0, 2, 1, 0, 3, 2);
+  uvs.push(0, 0, wLen, 0, wLen, sLen, 0, sLen);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mangaloreTileMat); m.position.y = yMid;
+  m.castShadow = m.receiveShadow = true; p.add(m);
+  if (cutBase !== undefined) cuts.push({ m, base: cutBase, y0: yTop - drop - cutBase, h: drop });
+  // Teak front drip fascia & twin carved corbel brackets placed OUTSIDE the window jambs (a0+0.12, a1-0.12)
+  if (axis === 'x') {
+    bx(p, woodDark, a0, a1, yTop - drop - 0.10, yTop - drop + 0.02, f1 - outDir * 0.08, f1, { cut: cutBase, edge: false });
+    for (const bxPos of [a0 + 0.14, a1 - 0.14]) {
+      bx(p, woodDark, bxPos - 0.07, bxPos + 0.07, yTop - drop - 0.48, yTop - 0.10, Math.min(f0, f0 + outDir * 0.78), Math.max(f0, f0 + outDir * 0.78), { cut: cutBase, edge: false });
+    }
+  } else {
+    bx(p, woodDark, f1 - outDir * 0.08, f1, yTop - drop - 0.10, yTop - drop + 0.02, a0, a1, { cut: cutBase, edge: false });
+    for (const bzPos of [a0 + 0.14, a1 - 0.14]) {
+      bx(p, woodDark, Math.min(f0, f0 + outDir * 0.78), Math.max(f0, f0 + outDir * 0.78), yTop - drop - 0.48, yTop - 0.10, bzPos - 0.07, bzPos + 0.07, { cut: cutBase, edge: false });
+    }
+  }
+}
+
+function addMangaloreHipRoof(p, x0, x1, z0, z1, y0, rise, addFinials = true) {
+  const Wd = x1 - x0, Dp = z1 - z0, y1 = y0 + rise;
+  const inset = Math.min(Wd, Dp) * 0.48;
+  const NW = [x0, y0, z0], NE = [x1, y0, z0], SE = [x1, y0, z1], SW = [x0, y0, z1];
+  const pos = [], uvs = [];
+  const pushTri = (A, B, C, eaveA, eaveB) => {
+    const ux = eaveB[0] - eaveA[0], uz = eaveB[2] - eaveA[2], uL = Math.hypot(ux, uz) || 1;
+    const unx = ux / uL, unz = uz / uL;
+    const mx = (eaveA[0] + eaveB[0]) * 0.5, mz = (eaveA[2] + eaveB[2]) * 0.5;
+    const vx = C[0] - mx, vy = C[1] - y0, vz = C[2] - mz, vL = Math.hypot(vx, vy, vz) || 1;
+    const vnx = vx / vL, vny = vy / vL, vnz = vz / vL;
+    for (const P of [A, B, C]) {
+      pos.push(P[0], P[1], P[2]);
+      const dx = P[0] - eaveA[0], dy = P[1] - y0, dz = P[2] - eaveA[2];
+      uvs.push((dx * unx + dz * unz) * 0.36, (dx * vnx + dy * vny + dz * vnz) * 0.42);
+    }
+  };
+  let rA, rB;
+  if (Wd >= Dp) {
+    const zm = (z0 + z1) * 0.5;
+    rA = [x0 + inset, y1, zm]; rB = [x1 - inset, y1, zm];
+    pushTri(SW, SE, rB, SW, SE); pushTri(SW, rB, rA, SW, SE); // +Z front slope
+    pushTri(SE, NE, rB, SE, NE);                              // +X right hip
+    pushTri(NE, NW, rA, NE, NW); pushTri(NE, rA, rB, NE, NW); // -Z rear slope
+    pushTri(NW, SW, rA, NW, SW);                              // -X left hip
+  } else {
+    const xm = (x0 + x1) * 0.5;
+    rA = [xm, y1, z0 + inset]; rB = [xm, y1, z1 - inset];
+    pushTri(SW, SE, rB, SW, SE);                              // +Z front hip
+    pushTri(SE, NE, rA, SE, NE); pushTri(SE, rA, rB, SE, NE); // +X right slope
+    pushTri(NE, NW, rA, NE, NW);                              // -Z rear hip
+    pushTri(NW, SW, rB, NW, SW); pushTri(NW, rB, rA, NW, SW); // -X left slope
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.computeVertexNormals();
+  const rm = new THREE.Mesh(g, mangaloreTileMat);
+  rm.castShadow = rm.receiveShadow = true; p.add(rm);
+  // Dark Burma-teak wooden ceiling soffit & perimeter fascia eave beam + projecting carved rafter tails
+  quad(p, woodDark, x0 + 0.05, x1 - 0.05, z0 + 0.05, z1 - 0.05, y0 - 0.02);
+  bx(p, woodDark, x0, x1, y0 - 0.22, y0 + 0.04, z1 - 0.14, z1, { edge: false });
+  bx(p, woodDark, x0, x1, y0 - 0.22, y0 + 0.04, z0, z0 + 0.14, { edge: false });
+  bx(p, woodDark, x0, x0 + 0.14, y0 - 0.22, y0 + 0.04, z0, z1, { edge: false });
+  bx(p, woodDark, x1 - 0.14, x1, y0 - 0.22, y0 + 0.04, z0, z1, { edge: false });
+  for (let rx = x0 + 1.1; rx <= x1 - 1.1; rx += 1.85) {
+    bx(p, woodMid, rx - 0.07, rx + 0.07, y0 - 0.28, y0 - 0.04, z1 - 1.35, z1 - 0.04, { edge: false });
+    bx(p, woodMid, rx - 0.07, rx + 0.07, y0 - 0.28, y0 - 0.04, z0 + 0.04, z0 + 1.35, { edge: false });
+  }
+  for (let rz = z0 + 1.1; rz <= z1 - 1.1; rz += 1.85) {
+    bx(p, woodMid, x0 + 0.04, x0 + 1.35, y0 - 0.28, y0 - 0.04, rz - 0.07, rz + 0.07, { edge: false });
+    bx(p, woodMid, x1 - 1.35, x1 - 0.04, y0 - 0.28, y0 - 0.04, rz - 0.07, rz + 0.07, { edge: false });
+  }
+  // Terracotta hip & top ridge cap tiles + traditional brass Kalash finials
+  if (Wd >= Dp) {
+    rail(p, SW, rA, 0.11, mangaloreRidgeMat); rail(p, NW, rA, 0.11, mangaloreRidgeMat);
+    rail(p, SE, rB, 0.11, mangaloreRidgeMat); rail(p, NE, rB, 0.11, mangaloreRidgeMat);
+  } else {
+    rail(p, NW, rA, 0.11, mangaloreRidgeMat); rail(p, NE, rA, 0.11, mangaloreRidgeMat);
+    rail(p, SW, rB, 0.11, mangaloreRidgeMat); rail(p, SE, rB, 0.11, mangaloreRidgeMat);
+  }
+  if (Math.hypot(rB[0] - rA[0], rB[2] - rA[2]) > 0.25) rail(p, [rA[0], y1 + 0.05, rA[2]], [rB[0], y1 + 0.05, rB[2]], 0.14, mangaloreRidgeMat);
+  if (addFinials) {
+    addBrassFinial(p, rA[0], y1 + 0.08, rA[2], 0.92);
+    if (Math.hypot(rB[0] - rA[0], rB[2] - rA[2]) > 2.2) addBrassFinial(p, rB[0], y1 + 0.08, rB[2], 0.92);
+  }
+}
+
+function addMangaloreLeanRoof(p, x0, x1, zBack, zFront, yBack, yFront) {
+  const pos = [x0, yFront, zFront, x1, yFront, zFront, x1, yBack, zBack, x0, yBack, zBack];
+  const wU = (x1 - x0) * 0.36, sV = Math.hypot(zFront - zBack, yBack - yFront) * 0.42;
+  const uvs = [0, 0, wU, 0, wU, sV, 0, sV];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mangaloreTileMat); m.castShadow = m.receiveShadow = true; p.add(m);
+  // Burma-teak sloped rafters underneath & carved front eave fascia beam
+  bx(p, woodDark, x0, x1, yFront - 0.20, yFront + 0.02, zFront - 0.14, zFront, { edge: false });
+  for (let rx = x0 + 0.55; rx <= x1 - 0.45; rx += 1.45) {
+    rail(p, [rx, yBack - 0.10, zBack + 0.08], [rx, yFront - 0.10, zFront - 0.08], 0.075, woodDark);
+  }
+  rail(p, [x0 + 0.06, yBack + 0.06, zBack], [x0 + 0.06, yFront + 0.06, zFront], 0.10, mangaloreRidgeMat);
+  rail(p, [x1 - 0.06, yBack + 0.06, zBack], [x1 - 0.06, yFront + 0.06, zFront], 0.10, mangaloreRidgeMat);
+}
+
+function buildVersionV1(isV11 = false, isV12 = false) {
+  if (isV12) isV11 = true;
   const site = G.site, gf = G.gf, ff = G.ff, roof = G.roof, sky = G.sky;
   const ZSF = isV11 ? 6.40 : 5.40; // Sit-Out & extended v1.1 front outer Z
   const ZSI = ZSF - 0.75;          // v1.1 extended front-left wall inner Z (+5.65')
@@ -2214,16 +2489,17 @@ function buildVersionV1(isV11 = false) {
     const curbM = M(0x55524d, 0.6);
     bx(site, curbM, 19.50, 19.72, GRADE, 0.06, cZ0, cZ1);
     bx(site, curbM, 19.72, 27.09, GRADE, 0.06, 0.0, 0.22);
-    for (let k = 0; k < 4; k++) { const zc = 0.95 + k * 1.25; bx(site, M(0xb9b3a7, 0.85), 22.0, 24.3, -0.5, -0.3, zc - 0.32, zc + 0.32); }
-    for (let i = 0; i < 48; i++) { const px = 19.85 + rnd() * 6.95, pz = 0.35 + rnd() * 5.05; if (px > 21.8 && px < 24.5) continue;
+    for (let k = 0; k < 4; k++) { const zc = 0.95 + k * 1.25; bx(site, M(0xb9b3a7, 0.85), 21.0, 23.0, -0.5, -0.3, zc - 0.32, zc + 0.32); }
+    for (let i = 0; i < 48; i++) { const px = 19.85 + rnd() * 6.95, pz = 0.35 + rnd() * 5.05; if (px > 20.8 && px < 23.2) continue;
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.1 + rnd() * 0.08, 6, 4), pebble); m.position.set(px, -0.42, pz); m.scale.y = 0.5; site.add(m); }
-    tree(site, 25.4, 1.5, -0.44, 7.1);
+    // Tall 12.6' double-height Courtyard palm rising into the First Floor Courtyard shaft!
+    tree(site, 24.1, 2.4, -0.44, 12.6);
     bush(site, 20.6, -0.44, 4.7, 0.95); bush(site, 25.8, -0.44, 4.6, 0.90); bush(site, 20.7, -0.44, 1.0, 0.80);
-    // Exterior travertine steps outside the East Garden Door near the Pooja Room (x = W..W+1.4, z = -26.4..-22.6)
-    bx(site, plinthMat, W, W + 1.35, GRADE, -1.0, -26.4, -22.6);
-    bx(site, plinthMat, W, W + 0.70, GRADE, -0.5, -26.3, -22.7);
-    quad(site, stoneOv, W + 0.70, W + 1.35, -26.4, -22.6, -0.99);
-    quad(site, stoneOv, W, W + 0.70, -26.3, -22.7, -0.49);
+    // Exterior travertine steps outside the East Garden Door near the Pooja Room (x = W..W+1.35, z = -26.0..-22.2)
+    bx(site, plinthMat, W, W + 1.35, GRADE, -1.0, -26.0, -22.2);
+    bx(site, plinthMat, W, W + 0.70, GRADE, -0.5, -25.9, -22.3);
+    quad(site, stoneOv, W + 0.70, W + 1.35, -26.0, -22.2, -0.99);
+    quad(site, stoneOv, W, W + 0.70, -25.9, -22.3, -0.49);
   }
   const stpX0 = isV11 ? 10.7 : 14.5, stpX1 = isV11 ? 16.3 : 20.5;
   bx(site, plinthMat, stpX0, stpX1, GRADE, -1.0, ZSF, ZSF + 1.2);
@@ -2234,7 +2510,7 @@ function buildVersionV1(isV11 = false) {
   {
     const gp = [];
     const gCorners = isV11
-      ? [[0, ZSF], [W, ZSF], [W, -22], [0, -30.875], [12.75, ZSF], [19.50, ZSF], [W, 0]]
+      ? [[0, ZSF], [W, ZSF], [W, -26.25], [0, -30.875], [4.50, ZSF], [19.36, ZSF], [W, 0]]
       : [[0, 0], [W, 0], [W, -22], [0, -30.875], [9.5, 5.4], [W, 5.4]];
     for (const [x, z] of gCorners) gp.push(x, H, z, x, H + 14, z);
     const gg = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gp, 3));
@@ -2244,37 +2520,55 @@ function buildVersionV1(isV11 = false) {
 
   // GF Walls
   if (isV11) {
-    // Extended Front South exterior wall (z = 5.65..6.40, x = 0..27.09): Stair Window + Left-Shifted MD + SE Courtyard Panoramic Glass Window!
-    wall(gf, 0, 'x', ZSI, ZSF, 0, 27.09, [
-      { a: 2.0,   b: 8.6,   t: 'win',  sill: 4.3, head: 9.0 },
-      { a: 11.9,  b: 15.1,  t: 'door', head: 7.5, dbl: true, side: -1, ang: 70, md: true },
-      { a: 20.15, b: 26.45, t: 'win',  sill: 0.9, head: 8.9 }], extPaint);
+    // Extended Front exterior wall (z = 5.65..6.40, x = 0..W): Stair Window + Left-Shifted MD; Courtyard front (x = 19.36..W) CLOSED solid!
+    wall(gf, 0, 'x', ZSI, ZSF, 0, W, [
+      { a: 2.0,  b: 8.6,  t: 'win',  sill: 4.3, head: 9.0 },
+      { a: 11.9, b: 15.1, t: 'door', head: 7.5, dbl: true, side: -1, ang: 70, md: true }], extPaint);
   } else {
     wall(gf, 0, 'x', -0.75, 0, 0, W, [
       { a: 4, b: 9, t: 'win', sill: 7.2, head: 9.4 },
       { a: 15.0, b: 18.2, t: 'door', head: 7.5, dbl: true, side: -1, ang: 70, md: true },
       { a: 20.0, b: 25.5, t: 'win', sill: 3, head: 7.5 }], extPaint);
   }
-  wall(gf, 0, 'x', -45.5, -44.75, 0, W, [
+  wall(gf, 0, 'x', -45.5, -44.75, 0, W, isV11 ? [
+    // v1.1: GF Dress 2 North wall kept solid & private; Bedroom 1 window + Toilet 2 high ventilator
+    { a: 3.0, b: 8.0, t: 'win', sill: 3.0, head: 7.5 },
+    { a: 23.5, b: 25.5, t: 'win', sill: 6.5, head: 8.0 }] : [
     { a: 3, b: 8, t: 'win', sill: 3, head: 7.5 }, { a: 15, b: 17, t: 'win', sill: 3.5, head: 7.5 }, { a: 23.5, b: 25.5, t: 'win', sill: 6.5, head: 8 }], extPaint);
   wall(gf, 0, 'z', 0, 0.75, -44.75, isV11 ? ZSI : -0.75, isV11 ? [
-    { a: -31.5, b: -29.5, t: 'win',  sill: 6.5, head: 8 },
+    { a: -31.0, b: -29.0, t: 'win',  sill: 6.5, head: 8.0 },
     { a: -24.5, b: -20.5, t: 'win',  sill: 3,   head: 7.5 },
     { a: -15.4, b: -11.0, t: 'win',  sill: 3.3, head: 7.5 }, // Expanded Kitchen West window
     { a: -7.95, b: -5.55, t: 'door', head: 6.8, side: +1, hinge: 'a', ang: 65 }, // Under-Stair Utility exterior West door!
     { a: 0.4,   b: 4.4,   t: 'win',  sill: 5.6, head: 8.8 }] : [
     { a: -31.5, b: -29.5, t: 'win', sill: 6.5, head: 8 }, { a: -24.5, b: -20.5, t: 'win', sill: 3, head: 7.5 },
     { a: -17.45, b: -14.85, t: 'door', side: +1, hinge: 'a', ang: 65 }], extPaint);
-  wall(gf, 0, 'z', 27.09, W, -44.75, isV11 ? ZSI : -0.75, [
+  // Side (+X) exterior wall: in v1.1, SE Courtyard front (+Z) is CLOSED solid and side (+X, z = 0.65..4.95) is OPEN panoramic glass!
+  wall(gf, 0, 'z', 27.09, W, -44.75, isV11 ? ZSI : -0.75, isV11 ? [
+    { a: -35.2, b: -30.2, t: 'win',  sill: 3.0, head: 7.5 },
+    { a: -25.6, b: -22.6, t: 'door', head: 7.5, side: -1, hinge: 'a', ang: 75 },
+    { a: -21.0, b: -18.5, t: 'win',  sill: 6.7, head: 8.2 },
+    { a: -13.8, b: -9.2,  t: 'win',  sill: 3.5, head: 7.5 },
+    { a: -5.2,  b: -1.8,  t: 'win',  sill: 3.5, head: 7.5 },
+    { a: 0.65,  b: 4.95,  t: 'win',  sill: 0.9, head: 8.9 }] : [
     { a: -43.2, b: -41.6, t: 'win', sill: 6.5, head: 8 }, { a: -36, b: -31, t: 'win', sill: 3, head: 7.5 },
-    isV11 ? { a: -26.0, b: -23.0, t: 'door', head: 7.5, side: -1, hinge: 'a', ang: 75 } : { a: -26.65, b: -22.35, t: 'open', sill: 0.4, head: 9.3 },
-    { a: -21.5, b: -18.5, t: 'win', sill: isV11 ? 6.7 : 3, head: isV11 ? 8.2 : 7.5 },
-    { a: isV11 ? -13.8 : -9.8, b: isV11 ? -9.2 : -5.2, t: 'win', sill: 3.5, head: 7.5 },
-    ...(isV11 ? [{ a: 0.65, b: 4.95, t: 'win', sill: 0.9, head: 8.9 }] : [])], extPaint);
-  wall(gf, 0, 'x', -32.75, -32.375, 0.75, 10.358, [{ a: 7.2, b: 9.7, t: 'door', side: +1, hinge: 'b' }]);
-  wall(gf, 0, 'x', -26.375, -26.0, 0.75, 13.75, [{ a: 10.6, b: 13.5, t: 'door', side: -1, hinge: 'b' }]);
-  wall(gf, 0, 'x', -27.375, -27.0, 14.125, 27.09, [{ a: 14.4, b: 17.4, t: 'door', side: -1, hinge: 'a' }]);
-  wall(gf, 0, 'x', -39.75, -39.375, 17.75, 27.09);
+    { a: -26.65, b: -22.35, t: 'open', sill: 0.4, head: 9.3 },
+    { a: -21.5, b: -18.5, t: 'win', sill: 3, head: 7.5 },
+    { a: -9.8, b: -5.2, t: 'win', sill: 3.5, head: 7.5 }], extPaint);
+  // Toilet 1 North wall: in v1.1, door moved to NW corner (x = 1.15..3.65, swinging inward along West wall) per sketch!
+  wall(gf, 0, 'x', -32.75, -32.375, 0.75, 10.358, [
+    isV11 ? { a: 1.15, b: 3.65, t: 'door', side: -1, hinge: 'a', ang: 75 } : { a: 7.2, b: 9.7, t: 'door', side: +1, hinge: 'b' }]);
+  if (isV11) {
+    // Symmetrical, flush Ground Floor Bedrooms (both 13'0" × 12'0" = 156 sq.ft, flush South wall z = -26.875..-26.50, zero step!)
+    // + Fully enclosed Ground Floor Dressing Room (x = 14.1075..17.75, z = -44.75..-39.25) with dedicated closure wall & door!
+    wall(gf, 0, 'x', -26.875, -26.50, 0.75, 13.7325, [{ a: 10.55, b: 13.45, t: 'door', side: -1, hinge: 'b' }]);
+    wall(gf, 0, 'x', -26.875, -26.50, 14.1075, 27.09, [{ a: 14.40, b: 17.30, t: 'door', side: -1, hinge: 'a' }]);
+    wall(gf, 0, 'x', -39.25, -38.875, 14.1075, 27.09, [{ a: 14.50, b: 17.25, t: 'door', side: -1, hinge: 'a', ang: 72 }]);
+  } else {
+    wall(gf, 0, 'x', -26.375, -26.0, 0.75, 13.75, [{ a: 10.6, b: 13.5, t: 'door', side: -1, hinge: 'b' }]);
+    wall(gf, 0, 'x', -27.375, -27.0, 14.125, 27.09, [{ a: 14.4, b: 17.4, t: 'door', side: -1, hinge: 'a' }]);
+    wall(gf, 0, 'x', -39.75, -39.375, 17.75, 27.09);
+  }
   if (!isV11) wall(gf, 0, 'x', -17.9, -17.525, 0.75, 5.5, [{ a: 2.15, b: 4.7, t: 'door', side: +1, hinge: 'b', ang: 65 }]);
   else wall(gf, 0, 'x', -17.9, -17.525, 0.75, 2.75); // Breakfast/pantry wing pier for expanded open Kitchen
   wall(gf, 0, 'x', -17.9, -17.525, 11.75, 14.233);
@@ -2287,19 +2581,17 @@ function buildVersionV1(isV11 = false) {
   }
   if (!isV11) wall(gf, 0, 'x', -13.125, -12.75, 19.015, 27.09); // v1.1: Living opens north into the old Pooja bay
   wall(gf, 0, 'x', -17.5, -17.125, isV11 ? 19.725 : 19.015, 27.09);
-  wall(gf, 0, 'z', 13.75, 14.125, -44.75, -26.0);
-  wall(gf, 0, 'z', 9.983, 10.358, -32.375, -26.375);
-  wall(gf, 0, 'z', 17.75, 18.125, -44.75, -39.75, [{ a: -42.3, b: -39.85, t: 'door', side: +1, hinge: 'b' }]);
+  wall(gf, 0, 'z', isV11 ? 13.7325 : 13.75, isV11 ? 14.1075 : 14.125, -44.75, isV11 ? -26.50 : -26.0);
+  wall(gf, 0, 'z', 9.983, 10.358, -32.375, isV11 ? -26.875 : -26.375);
+  wall(gf, 0, 'z', 17.75, 18.125, -44.75, isV11 ? -39.25 : -39.75, [{ a: -42.3, b: -39.85, t: 'door', side: +1, hinge: 'b' }]);
   if (!isV11) wall(gf, 0, 'z', 4.75, 5.125, -17.525, -8.625);
   // In v1.1, extend Kitchen's East spine wall (x = 13.858..14.233) South to z = -3.425 to close Utility & host the Living Room TV!
   wall(gf, 0, 'z', 13.858, 14.233, -17.525, isV11 ? -3.425 : -8.625);
   if (!isV11) wall(gf, 0, 'z', 19.015, 19.39, -17.5, -12.75, [{ a: -16.4, b: -13.85, t: 'open', head: 7.5 }]);
   else {
-    // ---- v1.1: POOJA across the hall (x 19.725..27.09, z -21.975..-17.5), entrance on its NORTH wall facing Entrance Hall ----
+    // ---- v1.1: POOJA across the hall (x 19.725..27.09, z -21.975..-17.5), carved teak double doors on NORTH wall ----
     wall(gf, 0, 'z', 19.725, 20.1, -21.975, -17.5);
-    wall(gf, 0, 'x', -21.975, -21.6, 19.725, 27.09, [{ a: 22.1, b: 24.9, t: 'open', head: 7.6 }]);
-    for (const [px0, px1] of [[21.95, 22.15], [24.85, 25.05]]) bx(gf, woodDark, px0, px1, 0, 7.85, -22.0, -21.58, { cut: 0 });
-    bx(gf, woodDark, 21.95, 25.05, 7.6, 7.85, -22.0, -21.58, { cut: 0 });
+    wall(gf, 0, 'x', -21.975, -21.6, 19.725, 27.09, [{ a: 22.1, b: 24.9, t: 'door', head: 7.6, dbl: true, md: true, side: -1, ang: 72 }]);
     bx(gf, brass, 22.15, 24.85, 0, 0.05, -21.94, -21.64, { cut: 0 });
     quad(gf, stoneOv, 20.1, 27.09, -21.6, -17.5, 0.012);
     // — its bay (x 19.725..27.09, z -27..-22) is merged into the Entrance Hall ----
@@ -2331,16 +2623,180 @@ function buildVersionV1(isV11 = false) {
       bx(slideGrp, brass, cxa - 0.05, sx1 + 0.04, 3.1, 4.5, 1.66, 1.76, { cut: 0 });
     }
   }
-  if (!isV11) bx(gf, extPaint, 9.5, 10.25, 0, H, 4.65, 5.4, { cut: 0 });
-  bx(gf, extPaint, 27.09, W, 0, H, ZSF - 0.75, ZSF, { cut: 0 });
+  if (!isV11) {
+    bx(gf, extPaint, 9.5, 10.25, 0, H, 4.65, 5.4, { cut: 0 });
+    bx(gf, extPaint, 27.09, W, 0, H, ZSF - 0.75, ZSF, { cut: 0 });
+  }
   const slatZ = isV11 ? ZSF : 0, slatX0 = isV11 ? 9.2 : 10.5, slatX1 = isV11 ? 11.5 : 14.6;
-  for (let x = slatX0; x < slatX1; x += 0.32) bx(gf, slatWood, x, x + 0.16, 0, H, slatZ, slatZ + 0.14, { cut: 0 });
-  quad(gf, woodFloor, 0.75, 13.75, -44.75, -32.75, 0.01);
-  quad(gf, woodFloor, 10.358, 13.75, -32.75, -26.375, 0.01);
-  quad(gf, woodFloor, 14.125, 17.75, -44.75, -27.375, 0.01);
-  quad(gf, woodFloor, 17.75, 27.09, -39.375, -27.375, 0.01);
-  quad(gf, antiskid, 0.75, 9.983, -32.375, -26.375, 0.01);
-  quad(gf, antiskid, 18.125, 27.09, -44.75, -39.75, 0.01);
+  if (!isV12) {
+    for (let x = slatX0; x < slatX1; x += 0.32) bx(gf, slatWood, x, x + 0.16, 0, H, slatZ, slatZ + 0.14, { cut: 0 });
+  }
+  if (isV11 && !isV12) {
+    // ---- FRONT FACADE ARCHITECTURAL FEATURE: FLUTED TEAK & TRAVERTINE PANEL + CLIMBING MONEY-PLANT (POTHOS) TRELLIS WALL ----
+    // 1) Architectural dark-bronze & travertine framed feature bay (x = 16.60..26.95, y = 0.45..9.15)
+    bx(gf, stoneOv, 16.60, 26.95, 0.45, 9.10, ZSF, ZSF + 0.11, { cut: 0 });
+    bx(gf, frameMat, 16.55, 27.00, 8.96, 9.16, ZSF, ZSF + 0.34, { cut: 0 });
+    bx(gf, frameMat, 16.55, 16.73, 0.45, 9.16, ZSF, ZSF + 0.30, { cut: 0 });
+    bx(gf, frameMat, 26.82, 27.00, 1.22, 9.16, ZSF, ZSF + 0.30, { cut: 0 });
+    bx(gf, frameMat, 20.15, 20.31, 1.22, 8.96, ZSF, ZSF + 0.26, { cut: 0 });
+    // Warm architectural LED grazing light strip along top soffit & vertical cove
+    bx(gf, ceilLight, 16.80, 26.75, 8.90, 8.96, ZSF + 0.14, ZSF + 0.24, { cut: 0, cast: false, edge: false });
+    bx(gf, ceilLight, 20.06, 20.14, 1.35, 8.85, ZSF + 0.12, ZSF + 0.20, { cut: 0, cast: false, edge: false });
+    // 2) Left sub-bay (x = 16.75..20.12): Designer fluted teak-wood louvers with recessed brass accent reveal
+    for (let fx = 16.92; fx <= 19.88; fx += 0.33) {
+      bx(gf, slatWood, fx, fx + 0.17, 0.65, 8.92, ZSF + 0.11, ZSF + 0.25, { cut: 0, edge: false });
+    }
+    bx(gf, brass, 18.28, 18.42, 1.60, 7.95, ZSF + 0.24, ZSF + 0.29, { cut: 0, edge: false });
+    // 3) Right sub-bay (x = 20.31..26.82): Raised travertine planter trough + bronze cable trellis + organic climbing Money-Plant vines!
+    bx(gf, stoneOv, 20.15, 27.02, 0.02, 1.22, ZSF, ZSF + 0.54, { cut: 0 });
+    bx(gf, coping,  20.08, 27.08, 1.20, 1.29, ZSF, ZSF + 0.58, { cut: 0 });
+    quad(gf, soilMat, 20.30, 26.86, ZSF + 0.08, ZSF + 0.48, 1.22);
+    // Fine dark-bronze & brass climbing trellis grid revealing warm travertine backdrop behind the vines
+    for (let tx = 20.95; tx <= 26.25; tx += 1.06) bx(gf, frameMat, tx - 0.025, tx + 0.025, 1.28, 8.92, ZSF + 0.13, ZSF + 0.16, { cut: 0, edge: false });
+    for (let ty = 2.05; ty <= 8.25; ty += 1.24) bx(gf, brass, 20.35, 26.78, ty - 0.02, ty + 0.02, ZSF + 0.12, ZSF + 0.15, { cut: 0, edge: false });
+    // Organic climbing Money-Plant (Golden Pothos) vines & angled heart-shaped leaves!
+    const pothosMats = [leafMats[0], leafMats[1], M(0x5da032, 0.70), M(0x88c143, 0.65), leafMats[2], M(0xa6d454, 0.62)];
+    const leafGeo = new THREE.ConeGeometry(0.14, 0.28, 5);
+    leafGeo.scale(1.0, 1.0, 0.22);
+    const vineXs = [20.95, 22.01, 23.07, 24.13, 25.19, 26.25];
+    const vineTops = [8.45, 7.65, 8.65, 7.20, 8.50, 7.85];
+    let pIdx = 0;
+    for (let v = 0; v < vineXs.length; v++) {
+      const vx0 = vineXs[v], vTop = vineTops[v];
+      // Base lush foliage along the planter troughlip
+      for (let b = 0; b < 3; b++) {
+        const br = 0.19 + (b % 2) * 0.05;
+        const bm = new THREE.Mesh(new THREE.DodecahedronGeometry(br, 1), pothosMats[(v + b) % pothosMats.length]);
+        bm.scale.set(1.25, 0.85, 0.75);
+        bm.position.set(vx0 + (b - 1) * 0.30, 1.34 + (b % 2) * 0.10, ZSF + 0.32 + (b % 2) * 0.08);
+        bm.castShadow = bm.receiveShadow = true; gf.add(bm);
+        cuts.push({ m: bm, base: 0, y0: 1.15, h: 0.45 });
+      }
+      // Winding vine stem & alternating heart-shaped Pothos leaves climbing upward
+      for (let py = 1.48; py <= vTop; py += 0.24) {
+        const wave = Math.sin(py * 2.1 + v * 1.4) * 0.24;
+        const lx = vx0 + wave, lz = ZSF + 0.19 + Math.cos(py * 2.7 + v) * 0.04;
+        const side = (pIdx % 2 === 0 ? 1 : -1);
+        const lm = new THREE.Mesh(leafGeo, pothosMats[pIdx % pothosMats.length]);
+        lm.position.set(lx + side * 0.09, py, lz + 0.04);
+        lm.rotation.set(0.35 + ((pIdx % 3) * 0.12), side * 0.32, side * (1.05 + ((pIdx * 7) % 5) * 0.08));
+        const sc = 0.82 + (1.0 - (py - 1.4) / 8.2) * 0.42;
+        lm.scale.setScalar(sc);
+        lm.castShadow = lm.receiveShadow = true;
+        gf.add(lm);
+        cuts.push({ m: lm, base: 0, y0: Math.max(0.1, py - 0.18), h: 0.36 });
+        pIdx++;
+      }
+    }
+    // Warm architectural wall-washer PointLight illuminating the Money-Plant & teak feature wall at dusk/night
+    const mpL = new THREE.PointLight(0xffcf8c, 26, 18, 1.8);
+    mpL.position.set(21.8, 7.6, ZSF + 2.2); mpL.userData.base = 26; gf.add(mpL); accentLights.push(mpL);
+  }
+  if (isV12) {
+    // ---- v1.2 COASTAL ANDHRA / KONASEEMA VERNACULAR GROUND-FLOOR ELEVATION ----
+    // 1) Chiselled Laterite Stone Plinth Moulding (Adhisthana) & Mid-Storey Terracotta/Teak Cornice Band
+    bx(site, lateriteMat, -0.14, W + 0.14, GRADE, -0.12, -D - 0.14, ZSF + 0.14, { edge: false });
+    bx(site, coping,      -0.20, W + 0.20, -0.12, 0.04,  -D - 0.20, ZSF + 0.20, { edge: false });
+    bx(gf, woodDark, -0.16, W + 0.16, H - 0.16, H + 0.04, -D - 0.16, ZSF + 0.16, { cut: 0, edge: false });
+    // Corner Laterite Quoin Pilasters on Front Elevation
+    for (const qx of [-0.08, W - 0.62]) bx(gf, lateriteMat, qx, qx + 0.70, 0.04, H - 0.16, ZSF - 0.78, ZSF + 0.12, { cut: 0 });
+
+    // 2) Carved Burma-Teak Simhadwara Main Entrance Portal, Sloped Mangalore Door Hood & Hanging Brass Diyas (x = 11.2..15.8)
+    bx(gf, woodDark, 11.35, 11.88, 0.04, 8.25, ZSF, ZSF + 0.28, { cut: 0 });
+    bx(gf, woodDark, 15.12, 15.65, 0.04, 8.25, ZSF, ZSF + 0.28, { cut: 0 });
+    bx(gf, woodDark, 11.15, 15.85, 7.55, 8.35, ZSF, ZSF + 0.34, { cut: 0 });
+    bx(gf, brass,    12.10, 14.90, 7.82, 8.05, ZSF + 0.32, ZSF + 0.38, { cut: 0, edge: false }); // auspicious Torana brass plate
+    addVernChhajja(gf, 'x', ZSF + 0.12, 11.35, 15.65, 8.75, +1, 0);
+    // Twin hanging brass temple lamps flanking Simhadwara
+    for (const lx of [10.85, 16.15]) {
+      bx(gf, woodDark, lx - 0.08, lx + 0.08, 5.75, 5.90, ZSF, ZSF + 0.48, { cut: 0, edge: false });
+      cyl(gf, brass, lx, 5.15, ZSF + 0.42, 0.03, 0.03, 0.62, 8);
+      cyl(gf, brass, lx, 4.92, ZSF + 0.42, 0.20, 0.08, 0.24, 14);
+      cyl(gf, flame, lx, 5.02, ZSF + 0.42, 0.05, 0.09, 0.18, 10, { cast: false });
+    }
+
+    // 3) Traditional Vernacular Front Pial Bench ("Arugu / Thinnai") beneath Front Stair Window (x = 4.6..9.6)
+    bx(site, lateriteMat, 4.55, 9.65, GRADE, 0.42, ZSF, ZSF + 1.55);
+    bx(gf, woodDark, 4.48, 9.72, 0.42, 0.56, ZSF, ZSF + 1.62, { cut: 0 });
+    cyl(gf, cushion, 4.90, 0.56, ZSF + 0.85, 0.18, 0.18, 0.36, 14); // bolster cushion
+
+    // 4) Vernacular Courtyard Front Feature Wall (x = 16.80..26.85): Carved Teak & Pierced Terracotta Brick-Jali + Money-Plant Wall!
+    bx(gf, woodDark, 16.75, 26.90, 8.85, 9.12, ZSF, ZSF + 0.30, { cut: 0 });
+    bx(gf, woodDark, 16.75, 16.98, 0.40, 8.85, ZSF, ZSF + 0.26, { cut: 0 });
+    bx(gf, woodDark, 20.35, 20.58, 1.25, 8.85, ZSF, ZSF + 0.26, { cut: 0 });
+    bx(gf, woodDark, 26.67, 26.90, 1.25, 8.85, ZSF, ZSF + 0.26, { cut: 0 });
+    // Left bay (x = 16.98..20.35): Traditional recessed lime-plaster & pierced terracotta brick-jali screen panel
+    bx(gf, stoneOv, 16.98, 20.35, 0.40, 8.85, ZSF, ZSF + 0.08, { cut: 0 });
+    const jY0 = 1.45, jY1 = 8.20, jX0 = 17.22, jX1 = 20.11, jRows = 11, jCols = 6;
+    const dJY = (jY1 - jY0) / jRows, dJX = (jX1 - jX0) / jCols;
+    for (let r = 0; r < jRows; r++) {
+      const ry0 = jY0 + r * dJY, ry1 = ry0 + dJY;
+      bx(gf, jaliMat, jX0, jX1, ry1 - 0.06, ry1, ZSF + 0.08, ZSF + 0.22, { cut: 0, edge: false });
+      for (let c = 0; c < jCols; c++) {
+        if ((r + c) % 2 !== 0) continue;
+        bx(gf, jaliMat, jX0 + c * dJX + 0.03, jX0 + (c + 1) * dJX - 0.03, ry0, ry1 - 0.06, ZSF + 0.08, ZSF + 0.22, { cut: 0, edge: false });
+      }
+    }
+    // Right bay (x = 20.58..26.67): Chiselled Laterite Planter + Burma-Teak Lattice + Climbing Money-Plant Vines
+    bx(gf, lateriteMat, 20.35, 26.92, 0.04, 1.22, ZSF, ZSF + 0.56, { cut: 0 });
+    bx(gf, coping,      20.28, 26.98, 1.20, 1.30, ZSF, ZSF + 0.60, { cut: 0 });
+    quad(gf, soilMat, 20.50, 26.76, ZSF + 0.08, ZSF + 0.50, 1.23);
+    bx(gf, stoneOv, 20.58, 26.67, 1.25, 8.85, ZSF, ZSF + 0.09, { cut: 0 });
+    for (let tx = 21.15; tx <= 26.15; tx += 1.0) bx(gf, woodMid, tx - 0.03, tx + 0.03, 1.30, 8.82, ZSF + 0.11, ZSF + 0.16, { cut: 0, edge: false });
+    for (let ty = 2.05; ty <= 8.15; ty += 1.22) bx(gf, woodMid, 20.60, 26.65, ty - 0.03, ty + 0.03, ZSF + 0.11, ZSF + 0.16, { cut: 0, edge: false });
+    const pothosMats = [leafMats[0], leafMats[1], M(0x5da032, 0.70), M(0x88c143, 0.65), leafMats[2], M(0xa6d454, 0.62)];
+    const leafGeo = new THREE.ConeGeometry(0.14, 0.28, 5); leafGeo.scale(1.0, 1.0, 0.22);
+    const vXs = [21.15, 22.15, 23.15, 24.15, 25.15, 26.15], vTops = [8.35, 7.55, 8.55, 7.25, 8.40, 7.75];
+    let pIdx = 0;
+    for (let v = 0; v < vXs.length; v++) {
+      for (let py = 1.45; py <= vTops[v]; py += 0.25) {
+        const lx = vXs[v] + Math.sin(py * 2.1 + v * 1.4) * 0.22, side = (pIdx % 2 === 0 ? 1 : -1);
+        const lm = new THREE.Mesh(leafGeo, pothosMats[pIdx % pothosMats.length]);
+        lm.position.set(lx + side * 0.08, py, ZSF + 0.22);
+        lm.rotation.set(0.35 + ((pIdx % 3) * 0.12), side * 0.30, side * 1.12);
+        lm.scale.setScalar(0.84 + (1.0 - (py - 1.4) / 8.2) * 0.38);
+        lm.castShadow = lm.receiveShadow = true; gf.add(lm);
+        cuts.push({ m: lm, base: 0, y0: Math.max(0.1, py - 0.18), h: 0.36 });
+        pIdx++;
+      }
+    }
+
+    // 5) Auspicious Carved Laterite & Stone Tulsi Kota (Tulsi Vrindavan) in Front-East Forecourt (x = 24.2, z = 10.2)
+    {
+      const tx = 24.2, tz = 10.4;
+      bx(site, coping,      tx - 1.05, tx + 1.05, GRADE, GRADE + 0.28, tz - 1.05, tz + 1.05);
+      bx(site, lateriteMat, tx - 0.78, tx + 0.78, GRADE + 0.28, GRADE + 1.65, tz - 0.78, tz + 0.78);
+      bx(site, coping,      tx - 0.92, tx + 0.92, GRADE + 1.65, GRADE + 1.92, tz - 0.92, tz + 0.92);
+      bx(site, lateriteMat, tx - 0.68, tx + 0.68, GRADE + 1.92, GRADE + 2.85, tz - 0.68, tz + 0.68);
+      bx(site, coping,      tx - 0.80, tx + 0.80, GRADE + 2.85, GRADE + 3.04, tz - 0.80, tz + 0.80);
+      quad(site, soilMat, tx - 0.58, tx + 0.58, tz - 0.58, tz + 0.58, GRADE + 3.02);
+      bush(site, tx, GRADE + 2.98, tz, 0.72);
+      // Small diya niche on front face of Tulsi Kota
+      bx(site, brass, tx - 0.14, tx + 0.14, GRADE + 2.25, GRADE + 2.34, tz + 0.68, tz + 0.86);
+      cyl(site, flame, tx, GRADE + 2.34, tz + 0.78, 0.03, 0.06, 0.14, 8, { cast: false });
+    }
+
+    // 6) Sloped Mangalore Clay-Tile Window Chhajjas on Ground Floor Exterior Windows (positioned cleanly above each lintel!)
+    addVernChhajja(gf, 'x', ZSF, 2.0, 8.6, 9.52, +1, 0);          // Front Stair window
+    addVernChhajja(gf, 'z', W, 0.65, 4.95, 9.42, +1, 0);          // Courtyard GF Side window
+    addVernChhajja(gf, 'z', W, -5.2, -1.8, 8.15, +1, 0);          // Living South-bay window
+    addVernChhajja(gf, 'z', W, -13.8, -9.2, 8.15, +1, 0);         // Living North-bay window
+    addVernChhajja(gf, 'z', W, -25.6, -22.6, 8.15, +1, 0);        // East Garden Door hood
+    addVernChhajja(gf, 'z', W, -35.2, -30.2, 8.15, +1, 0);        // Bedroom 2 East window
+    addVernChhajja(gf, 'x', -D, 3.0, 8.0, 8.15, -1, 0);           // Bedroom 1 North window
+    addVernChhajja(gf, 'z', 0.0, -24.5, -20.5, 8.15, -1, 0);      // Dining West window
+    addVernChhajja(gf, 'z', 0.0, -15.4, -11.0, 8.15, -1, 0);      // Kitchen West window
+    addVernChhajja(gf, 'z', 0.0, 0.4, 4.4, 9.35, -1, 0);          // SW Stair Landing West window
+
+    const mpL = new THREE.PointLight(0xffcf8c, 28, 19, 1.8);
+    mpL.position.set(20.5, 7.4, ZSF + 2.4); mpL.userData.base = 28; gf.add(mpL); accentLights.push(mpL);
+  }
+  quad(gf, woodFloor, 0.75, isV11 ? 13.7325 : 13.75, -44.75, -32.75, 0.01);
+  quad(gf, woodFloor, 10.358, isV11 ? 13.7325 : 13.75, -32.75, isV11 ? -26.875 : -26.375, 0.01);
+  quad(gf, woodFloor, isV11 ? 14.1075 : 14.125, 17.75, -44.75, isV11 ? -39.25 : -27.375, 0.01);
+  quad(gf, woodFloor, isV11 ? 14.1075 : 17.75, 27.09, isV11 ? -38.875 : -39.375, isV11 ? -26.875 : -27.375, 0.01);
+  quad(gf, antiskid, 0.75, 9.983, -32.375, isV11 ? -26.875 : -26.375, 0.01);
+  quad(gf, antiskid, 18.125, 27.09, -44.75, isV11 ? -39.25 : -39.75, 0.01);
   if (!isV11) quad(gf, antiskid, 0.75, 4.75, -17.525, -8.625, 0.01);
   else quad(gf, antiskid, 0.75, 13.858, -8.25, -3.80, 0.01); // Full-width Utility & Laundry room anti-skid slate floor!
   const stairMats = [plaster, plaster, stairTop, plaster, plaster, plaster];
@@ -2460,12 +2916,12 @@ function buildVersionV1(isV11 = false) {
     cyl(gfFurn, brass, 26.38, 2.5, -19.55, 0.25, 0.35, 1.1);
     cyl(gfFurn, flame, 26.28, 2.5, -20.22, 0.04, 0.08, 0.18, 8, { cast: false }); cyl(gfFurn, flame, 26.28, 2.5, -18.88, 0.04, 0.08, 0.18, 8, { cast: false });
     bx(gfFurn, rugC, 22.1, 25.0, 0.02, 0.06, -20.6, -18.5);
-    // v1.1 Entrance Hall north bay (clear of East Garden Door swing at x = 24.1..27.09, z = -26.0..-23.0)
-    bx(gfFurn, woodMid, 19.6, 23.6, 1.0, 1.2, -26.85, -25.95);
-    for (const lx of [19.8, 23.2]) for (const lz of [-26.75, -26.1]) bx(gfFurn, frameMat, lx, lx + 0.14, 0, 1.0, lz, lz + 0.14);
-    bx(gfFurn, cushion, 19.7, 23.5, 1.2, 1.42, -26.8, -26.0);
-    bx(gfFurn, rugC, 20.2, 24.6, 0.02, 0.06, -25.3, -22.7);
-    plant(gfFurn, 18.6, -26.3, 0.01, 1.05); plant(gfFurn, 19.0, -22.8, 0.01, 0.9, potGrey);
+    // v1.1 Entrance Hall north bay (clear of flush z = -26.50 bedroom wall & East Garden Door swing at z = -25.6..-22.6)
+    bx(gfFurn, woodMid, 19.2, 23.2, 1.0, 1.2, -26.40, -25.55);
+    for (const lx of [19.4, 22.8]) for (const lz of [-26.30, -25.70]) bx(gfFurn, frameMat, lx, lx + 0.14, 0, 1.0, lz, lz + 0.14);
+    bx(gfFurn, cushion, 19.3, 23.1, 1.2, 1.42, -26.35, -25.60);
+    bx(gfFurn, rugC, 20.0, 24.4, 0.02, 0.06, -25.1, -22.6);
+    plant(gfFurn, 18.4, -25.9, 0.01, 1.05); plant(gfFurn, 19.0, -22.5, 0.01, 0.9, potGrey);
   }
   if (!isV11) { bx(gfFurn, woodLight, 25.9, 27.05, 0, 1.5, -21.3, -18.7); plant(gfFurn, 19.4, -21.4, 0, 1.0, potGrey); }
   bx(gfFurn, steel, 11.85, 13.84, 0, 6.0, -17.5, -15.45, { cut: 0 });
@@ -2500,24 +2956,32 @@ function buildVersionV1(isV11 = false) {
   for (const [x, z] of [[6.75, -23.45], [9.25, -23.45], [6.75, -20.45], [9.25, -20.45]]) bx(gfFurn, woodDark, x - 0.08, x + 0.08, 0, 2.4, z - 0.08, z + 0.08);
   chair(gfFurn, 5.6, -22.9, 0, 0); chair(gfFurn, 5.6, -21.0, 0, 0); chair(gfFurn, 10.4, -22.9, Math.PI, 0); chair(gfFurn, 10.4, -21.0, Math.PI, 0);
   cyl(gfFurn, brass, 8, 7.2, -21.95, 0.6, 0.9, 0.6, 24, { cast: false }); cyl(gfFurn, black, 8, 7.8, -21.95, 0.01, 0.01, 2.2, 4, { cast: false });
-  vanity(gfFurn, 0.76, 2.4, -25.95, -24.3, 'W', 0, 0);
+  const t1S = isV11 ? -26.88 : -26.38, b2S = isV11 ? -26.88 : -27.38, dr2S = isV11 ? -39.25 : -39.75;
+  vanity(gfFurn, 0.76, 2.4, isV11 ? -26.45 : -25.95, isV11 ? -24.80 : -24.3, 'W', 0, 0);
   bed(gfFurn, 0.76, 7.8, -42.75, -37.25, 'W', 0, duvetA);
   nightstand(gfFurn, 0.76, 2.3, -44.6, -43.05, 0); nightstand(gfFurn, 0.76, 2.3, -36.95, -35.4, 0);
   bx(gfFurn, rugB, 3.6, 10.2, 0.02, 0.06, -43.4, -36.6);
-  wardrobe(gfFurn, 11.75, 13.74, -44.74, -38.4, 0, 8, 'W', 0);
-  shower(gfFurn, 0.76, 3.4, -32.37, -26.38, 0, 'x', 3.43, -32.37, -29.4, 0);
-  wc(gfFurn, 5.7, -26.38, 'S', 0);
-  vanity(gfFurn, 8.0, 9.97, -28.1, -26.38, 'S', 0, 0);
-  bed(gfFurn, 19.5, 25.5, -34.4, -27.38, 'S', 0, duvetB);
-  nightstand(gfFurn, 17.9, 19.35, -29.0, -27.38, 0); nightstand(gfFurn, 25.65, 27.08, -29.0, -27.38, 0);
-  bx(gfFurn, rugC, 18.6, 26.4, 0.02, 0.06, -36.2, -30.6);
-  wardrobe(gfFurn, 20.9, 27.08, -39.37, -37.4, 0, 8, 'S', 0);
-  wardrobe(gfFurn, 14.13, 15.6, -44.74, -40.2, 0, 7.5, 'E', 0);
+  wardrobe(gfFurn, 11.75, isV11 ? 13.72 : 13.74, -44.74, -38.4, 0, 8, 'W', 0);
+  if (isV11) {
+    // Toilet 1 (v1.1): NW door (x = 1.15..3.65) -> SW dry vanity -> Center-South WC -> Moved East wet shower (x = 7.35..9.97)!
+    vanity(gfFurn, 1.15, 3.25, t1S - 1.62, t1S, 'S', 0, 0);
+    wc(gfFurn, 5.25, t1S, 'S', 0);
+    shower(gfFurn, 7.35, 9.97, -32.37, t1S, 0, 'x', 7.32, -32.37, -29.55, 0);
+  } else {
+    shower(gfFurn, 0.76, 3.4, -32.37, t1S, 0, 'x', 3.43, -32.37, -29.4, 0);
+    wc(gfFurn, 5.7, t1S, 'S', 0);
+    vanity(gfFurn, 8.0, 9.97, t1S - 1.70, t1S, 'S', 0, 0);
+  }
+  bed(gfFurn, 19.5, 25.5, b2S - 7.02, b2S, 'S', 0, duvetB);
+  nightstand(gfFurn, 17.9, 19.35, b2S - 1.62, b2S, 0); nightstand(gfFurn, 25.65, 27.08, b2S - 1.62, b2S, 0);
+  bx(gfFurn, rugC, 18.6, 26.4, 0.02, 0.06, b2S - 8.82, b2S - 3.22);
+  wardrobe(gfFurn, 20.9, 27.08, (isV11 ? -38.87 : -39.37), (isV11 ? -36.90 : -37.4), 0, 8, 'S', 0);
+  wardrobe(gfFurn, isV11 ? 14.12 : 14.13, 15.6, -44.74, isV11 ? -39.65 : -40.2, 0, 7.5, 'E', 0);
   bx(gfFurn, mirror, 17.7, 17.75, 1.0, 7.0, -44.3, -42.5, { cut: 0, cast: false });
   vanity(gfFurn, 18.13, 20.0, -44.74, -43.2, 'N', 0, 0);
   wc(gfFurn, 22.6, -44.74, 'N', 0);
-  shower(gfFurn, 24.4, 27.08, -44.74, -39.76, 0, 'x', 24.4, -44.74, -42.0, 0);
-  const tbX = isV11 ? 23.6 : 23.2, tbZ = isV11 ? 3.0 : 2.7;
+  shower(gfFurn, 24.4, 27.08, -44.74, dr2S - 0.01, 0, 'x', 24.4, -44.74, -42.0, 0);
+  const tbX = isV11 ? 16.0 : 23.2, tbZ = isV11 ? 3.1 : 2.7;
   if (!isV11) {
     cyl(gfFurn, frameMat, tbX, 0.01, tbZ, 0.12, 0.6, 2.35, 16); cyl(gfFurn, stairTop, tbX, 2.35, tbZ, 1.25, 1.25, 0.1, 32);
     chair(gfFurn, tbX - 1.6, tbZ - 0.3, -0.25, 0.01, M(0x2e2e2e, 0.4, 0.5)); chair(gfFurn, tbX + 1.5, tbZ - 0.9, Math.PI + 0.55, 0.01, M(0x2e2e2e, 0.4, 0.5)); chair(gfFurn, tbX + 1.0, tbZ + 1.4, Math.PI - 0.9, 0.01, M(0x2e2e2e, 0.4, 0.5));
@@ -2529,47 +2993,70 @@ function buildVersionV1(isV11 = false) {
   }
 
   // Slab & First Floor
-  // In v1.1, slide First Floor Upper Living 4.25' back (North, z = -25.50..-17.00) so the double-height
-  // OPEN TO BELOW ceiling expands from 12' 0" to 16' 3" (z = -17.00..-0.75), uncovering 100% of the GF Living Room!
+  // In v1.1:
+  //  - Upper Living slid 4.25' North (z = -25.50..-17.00) -> 16' 3" double-height OPEN TO BELOW over Living Room
+  //  - SE Courtyard (x = 19.50..27.09, z = 0..5.65) extends full double-height through First Floor to a roof skylight!
+  //  - Covered First Floor Balcony shifts left across x = 4.50..19.36, z = 0..6.40 (14' 10" × 6' 5")!
   const ulShift = isV11 ? 4.25 : 0;
   const lvZ1 = 12.75 + ulShift;        // 17.00 in v1.1, 12.75 in v1
   const ulInZ = 21.25 + ulShift;       // 25.50 in v1.1, 21.25 in v1
   const ulOutZ = 22.0 + ulShift;       // 26.25 in v1.1, 22.00 in v1
-  const balcX0 = isV11 ? 12.75 : 9.5;
+  const balcX0 = isV11 ? 4.50 : 9.5;
+  const balcX1 = isV11 ? 19.36 : W;
   const STAIRVOID = [0.75, 13.1, 0.75, 8.25];
-  // v1.1 keeps the stairwell + front-left atrium strip (x = 0.75..12.00, z = 2.25..5.65) open to below, with walkable FF foyer over z = -11..+2.25!
-  const STAIR_OPEN_11 = [[0.75, -ZSI], [0.75, 8.25], [3.75, 8.25], [3.75, -2.25], [12.00, -2.25], [12.00, -ZSI]];
+  const STAIR_OPEN_11 = [0.75, 3.75, -ZSI, 8.25];
+  const CY_OPEN_11 = [19.50, 27.09, -ZSI, 0.0];
   const LIVVOID = isV11 ? [18.95, 27.09, 0.75, lvZ1] : [18.6, 27.09, 0.75, 12.75];
   const slabPts = isV11
     ? [[0, -ZSF], [W, -ZSF], [W, D], [0, D]]
     : [[0, 0], [9.5, 0], [9.5, -5.4], [W, -5.4], [W, D], [0, D]];
-  slab(G.slab, shapeFrom(slabPts, isV11 ? [STAIR_OPEN_11, LIVVOID] : [STAIRVOID, LIVVOID, CY]), H, 0.5, [plaster, slabEdge]);
+  slab(G.slab, shapeFrom(slabPts, isV11 ? [STAIR_OPEN_11, LIVVOID, CY_OPEN_11] : [STAIRVOID, LIVVOID, CY]), H, 0.5, [plaster, slabEdge]);
   const FFL = isV11
-    ? [[0, -ZSF], [12.75, -ZSF], [12.75, 0], [W, 0], [W, ulOutZ], [15, ulOutZ], [15, 30.875], [0, 30.875]]
+    ? [[0, -ZSF], [4.50, -ZSF], [4.50, 0], [W, 0], [W, ulOutZ], [15, ulOutZ], [15, 30.875], [0, 30.875]]
     : [[0, 0], [W, 0], [W, 22], [15, 22], [15, 30.875], [0, 30.875]];
   flat(ff, shapeFrom(FFL, isV11 ? [STAIR_OPEN_11, LIVVOID] : [STAIRVOID, LIVVOID]), B + 0.01, porcelainOv);
   quad(ff, woodFloor, 0.75, 14.25, -23.75, -11.375, B + 0.02);
   quad(ff, woodFloor, 10.358, 14.25, -30.125, -23.75, B + 0.02);
   quad(ff, antiskid, 0.75, 9.983, -30.125, -24.125, B + 0.02);
-  quad(ff, stoneOv, balcX0, W, 0, ZSF, B + 0.01);
+  quad(ff, stoneOv, balcX0, balcX1, 0, ZSF, B + 0.01);
   flat(ff, shapeFrom(isV11
     ? [[0, 30.875], [15, 30.875], [15, ulOutZ], [W, ulOutZ], [W, D], [0, D]]
     : [[0, 30.875], [15, 30.875], [15, 22], [20.1, 22], [20.1, 27], [W, 27], [W, D], [0, D]]), B + 0.01, terraceOv);
 
   if (isV11) {
-    // FF Balcony back wall across x = 12.00..W with Double Balcony Door from FF Foyer + Double-Height Living Window
-    wall(ff, B, 'x', -0.75, 0, 12.00, W, [
-      { a: 13.9, b: 17.1, t: 'door', head: 7.5, dbl: true, side: -1, ang: 70, md: true },
-      { a: 20.0, b: 26.5, t: 'win',  sill: 1.0, head: 8.5 }], extPaint);
-    // FF Front-Left exterior wall enclosing the double-height open stair & courtyard atrium (x = 0..12.75)
-    wall(ff, B, 'x', ZSI, ZSF, 0, 12.75, [
-      { a: 2.0, b: 10.4, t: 'win', sill: 2.2, head: 8.4 }], extPaint);
-    // FF Return wall separating the double-height open atrium from the expanded 15'1" Covered Balcony (x = 12.00..12.75)
-    wall(ff, B, 'z', 12.00, 12.75, 0, ZSI, [
+    // Shifted FF Covered Balcony back wall across x = 3.75..19.36 (Foyer Window + Double Balcony Doors)
+    wall(ff, B, 'x', -0.75, 0, 3.75, 19.36, [
+      { a: 5.6,  b: 9.6,  t: 'win',  sill: 2.2, head: 8.2 },
+      { a: 11.4, b: 14.6, t: 'door', head: 7.5, dbl: true, side: -1, ang: 70, md: true }], extPaint);
+    // FF Front-Left Stairwell exterior wall (x = 0..4.50) + Return wall to Balcony (x = 3.75..4.50)
+    wall(ff, B, 'x', ZSI, ZSF, 0, 4.50, [
+      { a: 1.05, b: 3.45, t: 'win', sill: 2.2, head: 8.4 }], extPaint);
+    wall(ff, B, 'z', 3.75, 4.50, 0, ZSI, [
       { a: 1.2, b: 4.4, t: 'win', sill: 2.2, head: 8.4 }], extPaint);
+    // FF Double-Height SE Courtyard Front exterior wall (z = 5.65..6.40, x = 19.36..W) — Panoramic Upper Front Window!
+    wall(ff, B, 'x', ZSI, ZSF, 19.36, W, [
+      { a: 20.60, b: 26.55, t: 'win', sill: 1.4, head: 8.6 }], extPaint);
+    // FF Double-Height SE Courtyard Interior Glass Walls (West facing Balcony x = 19.36..19.50 + North facing Living Void z = -0.75..0)
+    {
+      const cxa = 19.36, cxb = 27.09, gt = 0.14;
+      const frF = (x0, x1, z0, z1, y0, y1) => bx(ff, frameMat, x0, x1, B + y0, B + y1, z0, z1, { cut: B });
+      const pnF = (x0, x1, z0, z1, y0 = 0.18, y1 = 9.86) => bx(ff, courtGlass, x0, x1, B + y0, B + y1, z0, z1, { cut: B, cast: false });
+      // West glass wall between Balcony and Upper Courtyard shaft
+      frF(cxa, cxa + gt, 0, ZSI, 0.0, 0.16); frF(cxa, cxa + gt, 0, ZSI, 9.84, 10.0);
+      for (const mz of [0, 1.85, 3.75, ZSI - gt]) frF(cxa, cxa + gt, mz, mz + gt, 0.0, 10.0);
+      pnF(cxa + 0.05, cxa + 0.09, gt, 1.85); pnF(cxa + 0.05, cxa + 0.09, 1.99, 3.75); pnF(cxa + 0.05, cxa + 0.09, 3.89, ZSI - gt);
+      // North glass wall between Upper Courtyard shaft and Double-Height Living Open Ceiling
+      frF(cxa, cxb, -0.30, -0.14, 0.0, 0.16); frF(cxa, cxb, -0.30, -0.14, 9.84, 10.0);
+      const nxs = [cxa, 21.90, 24.45, cxb - gt];
+      for (const mx of nxs) frF(mx, mx + gt, -0.30, -0.14, 0.0, 10.0);
+      for (let i = 0; i < nxs.length - 1; i++) pnF(nxs[i] + gt, nxs[i + 1], -0.24, -0.20);
+      bx(ff, extPaint, 18.95, cxa, B, B + H, -0.75, 0.0, { cut: B });
+    }
     wall(ff, B, 'z', 0, 0.75, -30.125, ZSI, [
-      { a: -28.6, b: -26.8, t: 'win', sill: 6, head: 7.5 }, { a: -20, b: -15.5, t: 'win', sill: 3, head: 7.5 },
-      { a: -10.4, b: -8.8, t: 'win', sill: 3, head: 7.5 }, { a: -3.2, b: 2.6, t: 'win', sill: 2.8, head: 8.2 }], extPaint);
+      { a: -28.6, b: -26.8, t: 'win', sill: 6, head: 7.5 },
+      { a: -20.0, b: -15.5, t: 'win', sill: 3, head: 7.5 },
+      { a: -10.4, b: -8.8,  t: 'win', sill: 3, head: 7.5 },
+      { a: -3.2,  b: 2.6,   t: 'win', sill: 2.8, head: 8.2 }], extPaint);
   } else {
     wall(ff, B, 'x', -0.75, 0, 0, W, [
       { a: 3, b: 9.2, t: 'win', sill: 2.5, head: 8 },
@@ -2578,19 +3065,47 @@ function buildVersionV1(isV11 = false) {
     wall(ff, B, 'z', 0, 0.75, -30.125, -0.75, [
       { a: -28.6, b: -26.8, t: 'win', sill: 6, head: 7.5 }, { a: -20, b: -15.5, t: 'win', sill: 3, head: 7.5 }, { a: -10.4, b: -8.8, t: 'win', sill: 3, head: 7.5 }], extPaint);
   }
-  wall(ff, B, 'x', -30.875, -30.125, 0, 15.0, [{ a: 11, b: 13.2, t: 'win', sill: 3.5, head: 7.5 }], extPaint);
+  // FF Master Dress North wall: solid & windowless in v1.1 so the 1st Floor Dressing Room stays 100% private from the Open Terrace!
+  wall(ff, B, 'x', -30.875, -30.125, 0, 15.0, isV11 ? [] : [{ a: 11, b: 13.2, t: 'win', sill: 3.5, head: 7.5 }], extPaint);
   wall(ff, B, 'z', 14.25, 15.0, -30.125, -ulOutZ, [], extPaint);
-  wall(ff, B, 'x', -ulOutZ, -ulInZ, 14.25, W, [
+  // FF Upper Living North wall: in v1.1, opens onto the Open Terrace via a wide 2-panel Sliding Glass Door (x = 15.30..20.70)!
+  wall(ff, B, 'x', -ulOutZ, -ulInZ, 14.25, W, isV11 ? [
+    { a: 15.30, b: 20.70, t: 'open', head: 7.8 },
+    { a: 21.60, b: 26.00, t: 'win',  sill: 3.0, head: 7.8 }] : [
     { a: 15.5, b: 18.5, t: 'door', head: 7.5, side: +1, hinge: 'a' },
     { a: 20.5, b: 26, t: 'win', sill: 3, head: 7.5 }], extPaint);
-  wall(ff, B, 'z', 27.09, W, -ulInZ, -0.75, [
+  if (isV11) {
+    // Wide 2-panel Architectural Sliding Glass Terrace Door (x = 15.30..20.70, z = -26.25..-25.50)
+    const tzC = -0.5 * (ulOutZ + ulInZ); // -25.875
+    bx(ff, frameMat, 15.30, 20.70, B, B + 0.14, tzC - 0.18, tzC + 0.18, { cut: B });
+    bx(ff, frameMat, 15.30, 20.70, B + 7.66, B + 7.80, tzC - 0.18, tzC + 0.18, { cut: B });
+    bx(ff, frameMat, 15.30, 15.44, B + 0.14, B + 7.66, tzC - 0.18, tzC + 0.18, { cut: B });
+    bx(ff, frameMat, 20.56, 20.70, B + 0.14, B + 7.66, tzC - 0.18, tzC + 0.18, { cut: B });
+    // Fixed East glass leaf (x = 17.96..20.56)
+    bx(ff, frameMat, 17.96, 18.08, B + 0.14, B + 7.66, tzC + 0.02, tzC + 0.12, { cut: B });
+    bx(ff, courtGlass, 18.08, 20.56, B + 0.18, B + 7.62, tzC + 0.05, tzC + 0.09, { cut: B, cast: false });
+    // Sliding West glass door leaf (x = 15.44..18.06 -> slides East when open)
+    const terrSlideGrp = new THREE.Group(); terrSlideGrp.position.x = 2.32; ff.add(terrSlideGrp);
+    doorPivots.push({ slide: terrSlideGrp, openX: 2.32, closedX: 0 });
+    bx(terrSlideGrp, frameMat, 15.44, 18.06, B + 0.14, B + 0.26, tzC - 0.11, tzC - 0.01, { cut: B });
+    bx(terrSlideGrp, frameMat, 15.44, 18.06, B + 7.54, B + 7.66, tzC - 0.11, tzC - 0.01, { cut: B });
+    bx(terrSlideGrp, frameMat, 15.44, 15.56, B + 0.26, B + 7.54, tzC - 0.11, tzC - 0.01, { cut: B });
+    bx(terrSlideGrp, frameMat, 17.94, 18.06, B + 0.26, B + 7.54, tzC - 0.11, tzC - 0.01, { cut: B });
+    bx(terrSlideGrp, courtGlass, 15.56, 17.94, B + 0.26, B + 7.54, tzC - 0.08, tzC - 0.04, { cut: B, cast: false });
+    bx(terrSlideGrp, brass, 15.62, 15.69, B + 3.0, B + 4.4, tzC - 0.16, tzC + 0.04, { cut: B });
+  }
+  wall(ff, B, 'z', 27.09, W, -ulInZ, isV11 ? ZSI : -0.75, [
     { a: -19.5 - ulShift, b: -15 - ulShift, t: 'win', sill: 3, head: 7.5 },
-    { a: isV11 ? -15.0 : -11, b: -3, t: 'win', sill: 1.5, head: 8.5 }], extPaint);
+    { a: isV11 ? -15.0 : -11, b: -3, t: 'win', sill: 1.5, head: 8.5 },
+    ...(isV11 ? [{ a: 0.65, b: 4.95, t: 'win', sill: 0.8, head: 8.6 }] : [])], extPaint);
   wall(ff, B, 'z', 14.25, 14.625, -ulInZ, -11.375);
   wall(ff, B, 'x', -11.375, -11.0, 0.75, 14.625, [{ a: 11.0, b: 14.0, t: 'door', side: -1, hinge: 'b' }]);
-  wall(ff, B, 'x', -24.125, -23.75, 0.75, 10.358);
+  // FF Enclosed Private Dressing Room South closure wall + private door (x = 10.358..14.25 in v1.1)
+  wall(ff, B, 'x', -24.125, -23.75, 0.75, isV11 ? 14.25 : 10.358, isV11 ? [{ a: 10.80, b: 13.55, t: 'door', side: +1, hinge: 'b', ang: 72 }] : []);
   wall(ff, B, 'z', 9.983, 10.358, -30.125, -24.125, [{ a: -26.75, b: -24.25, t: 'door', side: -1, hinge: 'b' }]);
-  for (let x = isV11 ? 10.7 : 2.8; x < (isV11 ? 12.55 : 9.4); x += 0.42) bx(ff, slatWood, x, x + 0.12, B + 0.4, B + 9.6, isV11 ? ZSF : 0, (isV11 ? ZSF : 0) + 0.35, { cut: B });
+  if (!isV12) {
+    for (let x = isV11 ? 3.65 : 2.8; x < (isV11 ? 4.45 : 9.4); x += 0.36) bx(ff, slatWood, x, x + 0.12, B + 0.4, B + 9.6, isV11 ? ZSF : 0, (isV11 ? ZSF : 0) + 0.35, { cut: B });
+  }
 
   if (!isV11) {
     bx(ff, frameMat, 9.50, 9.88, B, B + H, 5.02, 5.40, { cut: B });
@@ -2599,20 +3114,85 @@ function buildVersionV1(isV11 = false) {
     glassRail(ff, 'x', -8.41, -8.25, 3.75, 13.1, B);
     glassRail(ff, 'z', 13.1, 13.26, -8.41, -0.75, B);
   } else {
-    // Clean L-shaped glass balustrade framing the upper stairwell + open front stair atrium (z = 2.25..5.65)
-    glassRail(ff, 'z', 3.75, 3.91, -8.25, 2.25, B);
-    glassRail(ff, 'x', 2.09, 2.25, 3.75, 12.00, B);
+    // Indoor balustrade along the West stairwell opening inside FF Foyer (z = -8.25..-0.75)
+    if (isV12) {
+      bx(ff, woodDark, 3.73, 3.93, B, B + 0.16, -8.25, -0.75, { cut: B });
+      bx(ff, woodDark, 3.71, 3.95, B + 3.10, B + 3.32, -8.25, -0.75, { cut: B });
+      for (let bz = -8.05; bz <= -0.95; bz += 0.48) cyl(ff, woodMid, 3.83, B + 0.16, bz, 0.055, 0.065, 2.94, 10);
+    } else {
+      glassRail(ff, 'z', 3.75, 3.91, -8.25, -0.75, B);
+    }
   }
   const lvX = isV11 ? 18.79 : 18.44;
-  bx(ff, frameMat, W - 0.38, W, B, B + H, ZSF - 0.38, ZSF, { cut: B });
-  bx(ff, frameMat, W - 0.38, W, B, B + H, 0, 0.32, { cut: B });
-  glassRail(ff, 'z', lvX, lvX + 0.16, -(lvZ1 + 0.16), -0.75, B);
-  glassRail(ff, 'x', -(lvZ1 + 0.16), -lvZ1, lvX + 0.16, 27.09, B);
-  glassRail(ff, 'x', ZSF - 0.20, ZSF - 0.04, isV11 ? 12.75 : 9.88, W - 0.38, B);
-  glassRail(ff, 'z', W - 0.20, W - 0.04, 0.32, ZSF - 0.38, B);
+  if (!isV11) {
+    bx(ff, frameMat, W - 0.38, W, B, B + H, ZSF - 0.38, ZSF, { cut: B });
+    bx(ff, frameMat, W - 0.38, W, B, B + H, 0, 0.32, { cut: B });
+    glassRail(ff, 'z', W - 0.20, W - 0.04, 0.32, ZSF - 0.38, B);
+  } else if (!isV12) {
+    bx(ff, frameMat, 4.50, 4.86, B, B + H, ZSF - 0.38, ZSF, { cut: B });
+    bx(ff, frameMat, 18.98, 19.36, B, B + H, ZSF - 0.38, ZSF, { cut: B });
+  }
+  if (isV12) {
+    // Turned Burma-Teak Verandah Pillars (Stambham), Carved Architrave Beam & Turned Wooden Balustrades on FF Balcony & Living Overlook!
+    for (const px of [4.95, 11.93, 18.90]) addTurnedTeakPillar(ff, px, B, B + 8.05, ZSF - 0.28, B);
+    bx(ff, woodDark, 4.50, 19.36, B + 8.05, B + 8.48, ZSF - 0.50, ZSF - 0.04, { cut: B });
+    // Turned teakwood front balcony balustrade (x = 4.50..19.36)
+    bx(ff, woodDark, 4.50, 19.36, B, B + 0.18, ZSF - 0.38, ZSF - 0.16, { cut: B });
+    bx(ff, woodDark, 4.50, 19.36, B + 3.08, B + 3.30, ZSF - 0.40, ZSF - 0.14, { cut: B });
+    for (let bxP = 5.45; bxP <= 18.45; bxP += 0.48) {
+      if (Math.abs(bxP - 11.93) < 0.42) continue;
+      const sp = cyl(ff, woodMid, bxP, B + 0.18, ZSF - 0.27, 0.055, 0.07, 2.90, 10);
+      cuts.push({ m: sp, base: B, y0: 0.18, h: 2.90 });
+    }
+    // Turned teakwood indoor gallery balustrade overlooking the 16'3" double-height living room
+    bx(ff, woodDark, lvX, lvX + 0.18, B, B + 0.16, -(lvZ1 + 0.16), -0.75, { cut: B });
+    bx(ff, woodDark, lvX - 0.02, lvX + 0.20, B + 3.10, B + 3.30, -(lvZ1 + 0.16), -0.75, { cut: B });
+    for (let bz = -(lvZ1 - 0.10); bz <= -0.95; bz += 0.52) {
+      const sp = cyl(ff, woodMid, lvX + 0.09, B + 0.16, bz, 0.05, 0.065, 2.94, 10);
+      cuts.push({ m: sp, base: B, y0: 0.16, h: 2.94 });
+    }
+    bx(ff, woodDark, lvX + 0.16, 27.09, B, B + 0.16, -(lvZ1 + 0.16), -lvZ1 + 0.02, { cut: B });
+    bx(ff, woodDark, lvX + 0.16, 27.09, B + 3.10, B + 3.30, -(lvZ1 + 0.18), -lvZ1 + 0.04, { cut: B });
+    for (let bxP = lvX + 0.55; bxP <= 26.75; bxP += 0.52) {
+      const sp = cyl(ff, woodMid, bxP, B + 0.16, -lvZ1 - 0.07, 0.05, 0.065, 2.94, 10);
+      cuts.push({ m: sp, base: B, y0: 0.16, h: 2.94 });
+    }
+    // (First Floor exterior windows are sheltered directly by the 1.45' overhanging Mangalore hip roof eaves & teak rafters!)
+  } else {
+    glassRail(ff, 'z', lvX, lvX + 0.16, -(lvZ1 + 0.16), -0.75, B);
+    glassRail(ff, 'x', -(lvZ1 + 0.16), -lvZ1, lvX + 0.16, 27.09, B);
+    glassRail(ff, 'x', ZSF - 0.20, ZSF - 0.04, isV11 ? 4.86 : 9.88, isV11 ? 18.98 : (W - 0.38), B);
+  }
 
-  bx(ff, extPaint, 0, W, B, B + 3, -45.5, -44.75); bx(ff, extPaint, 0, 0.75, B, B + 3, -44.75, -30.875); bx(ff, extPaint, 27.09, W, B, B + 3, -44.75, -ulOutZ);
-  bx(ff, coping, -0.08, W + 0.08, B + 3, B + 3.12, -45.58, -44.67); bx(ff, coping, -0.08, 0.83, B + 3, B + 3.12, -44.67, -30.875); bx(ff, coping, 27.01, W + 0.08, B + 3, B + 3.12, -44.67, -ulOutZ);
+  if (isV12) {
+    // Vernacular Open Terrace Parapet: Lime-Plaster Piers + Pierced Terracotta Brick-Jali Balustrade Panels + Terracotta Coping!
+    const buildJaliParapet = (axis, f0, f1, s0, s1) => {
+      bx(ff, extPaint, axis === 'x' ? s0 : f0, axis === 'x' ? s1 : f1, B, B + 0.65, axis === 'x' ? f0 : s0, axis === 'x' ? f1 : s1);
+      bx(ff, mangaloreRidgeMat, (axis === 'x' ? s0 : f0) - 0.08, (axis === 'x' ? s1 : f1) + 0.08, B + 3.05, B + 3.24, (axis === 'x' ? f0 : s0) - 0.08, (axis === 'x' ? f1 : s1) + 0.08);
+      const span = s1 - s0, bays = Math.max(1, Math.round(span / 4.6)), bw = span / bays;
+      for (let b = 0; b <= bays; b++) {
+        const pMid = s0 + b * bw, pa = Math.max(s0, pMid - 0.32), pb = Math.min(s1, pMid + 0.32);
+        bx(ff, extPaint, axis === 'x' ? pa : f0, axis === 'x' ? pb : f1, B + 0.65, B + 3.05, axis === 'x' ? f0 : pa, axis === 'x' ? f1 : pb);
+        if (b < bays) {
+          const ja = pMid + 0.34, jb = pMid + bw - 0.34, fc = 0.5 * (f0 + f1);
+          for (let jr = 0; jr < 5; jr++) {
+            const jy0 = B + 0.72 + jr * 0.45;
+            bx(ff, jaliMat, axis === 'x' ? ja : fc - 0.16, axis === 'x' ? jb : fc + 0.16, jy0 + 0.36, jy0 + 0.43, axis === 'x' ? fc - 0.16 : ja, axis === 'x' ? fc + 0.16 : jb, { edge: false });
+            for (let js = ja + 0.12; js < jb - 0.20; js += 0.44) {
+              if ((Math.round((js - ja) / 0.44) + jr) % 2 !== 0) continue;
+              bx(ff, jaliMat, axis === 'x' ? js : fc - 0.15, axis === 'x' ? js + 0.24 : fc + 0.15, jy0, jy0 + 0.36, axis === 'x' ? fc - 0.15 : js, axis === 'x' ? fc + 0.15 : js + 0.24, { edge: false });
+            }
+          }
+        }
+      }
+    };
+    buildJaliParapet('x', -45.5, -44.75, 0, W);
+    buildJaliParapet('z', 0, 0.75, -44.75, -30.875);
+    buildJaliParapet('z', 27.09, W, -44.75, -ulOutZ);
+  } else {
+    bx(ff, extPaint, 0, W, B, B + 3, -45.5, -44.75); bx(ff, extPaint, 0, 0.75, B, B + 3, -44.75, -30.875); bx(ff, extPaint, 27.09, W, B, B + 3, -44.75, -ulOutZ);
+    bx(ff, coping, -0.08, W + 0.08, B + 3, B + 3.12, -45.58, -44.67); bx(ff, coping, -0.08, 0.83, B + 3, B + 3.12, -44.67, -30.875); bx(ff, coping, 27.01, W + 0.08, B + 3, B + 3.12, -44.67, -ulOutZ);
+  }
   for (const [x, z] of [[7, -17.5], [21, -17 - ulShift], [7, -9.6], [5.4, -27], [16.5, isV11 ? -9.5 : -6]]) ceilingLamp(ff, x, z, B + 10);
   const chandZ = isV11 ? -9.2 : -6.5;
   cyl(ff, brass, 22.8, B + 5.5, chandZ, 0.9, 1.4, 1.0, 24, { cast: false }); cyl(ff, black, 22.8, B + 6.5, chandZ, 0.01, 0.01, 3.5, 4, { cast: false });
@@ -2682,58 +3262,127 @@ function buildVersionV1(isV11 = false) {
   nightstand(ffFurn, 0.8, 2.25, -13.0, -11.38, B); nightstand(ffFurn, 8.15, 9.6, -13.0, -11.38, B);
   bx(ffFurn, rugA, 1.6, 8.8, B + 0.03, B + 0.07, -21.6, -15.6);
   wardrobe(ffFurn, 12.6, 14.24, -30.1, -24.6, B, 7.5, 'W', B);
+  if (isV11) bx(ffFurn, mirror, 10.75, 12.35, B + 1.1, B + 7.0, -30.11, -30.06, { cut: B, cast: false });
   shower(ffFurn, 0.76, 3.0, -30.12, -24.13, B, 'x', 3.03, -30.12, -27.0, B);
   wc(ffFurn, 5.4, -30.12, 'N', B); vanity(ffFurn, 8.1, 9.97, -30.12, -28.5, 'N', B, B);
-  sofa(ffFurn, 19.6, 25.6, -21.25 - ulShift, -18.6 - ulShift, 'N', B, fabricSofa);
-  sofa(ffFurn, 15.2, 17.6, -16.6 - ulShift, -14.0 - ulShift, 'W', B, fabricSofa2);
-  bx(ffFurn, rugB, 18.8, 26.4, B + 0.03, B + 0.07, -18.9 - ulShift, -14.0 - ulShift);
-  bx(ffFurn, woodMid, 20.8, 24.2, B + 1.1, B + 1.25, -17.4 - ulShift, -15.8 - ulShift); bx(ffFurn, woodDark, 21.2, 23.8, B + 0.07, B + 1.1, -17.1 - ulShift, -16.1 - ulShift);
+  // Keep x = 15.30..20.70 completely clear in v1.1 for the Sliding Glass Terrace Door walkway!
+  sofa(ffFurn, isV11 ? 21.05 : 19.6, isV11 ? 26.65 : 25.6, -21.25 - ulShift, -18.6 - ulShift, 'N', B, fabricSofa);
+  sofa(ffFurn, isV11 ? 14.70 : 15.2, isV11 ? 17.15 : 17.6, -16.6 - ulShift, -14.0 - ulShift, 'W', B, fabricSofa2);
+  bx(ffFurn, rugB, isV11 ? 19.4 : 18.8, 26.4, B + 0.03, B + 0.07, -18.9 - ulShift, -14.0 - ulShift);
+  bx(ffFurn, woodMid, isV11 ? 21.3 : 20.8, isV11 ? 24.7 : 24.2, B + 1.1, B + 1.25, -17.4 - ulShift, -15.8 - ulShift);
+  bx(ffFurn, woodDark, isV11 ? 21.7 : 21.2, isV11 ? 24.3 : 23.8, B + 0.07, B + 1.1, -17.1 - ulShift, -16.1 - ulShift);
   bx(ffFurn, woodLight, 26.0, 27.08, B, B + 7, -14.4 - ulShift, -13.0 - ulShift, { cut: B });
   cyl(ffFurn, frameMat, tbX, B + 0.01, tbZ, 0.12, 0.55, 2.35, 16); cyl(ffFurn, stairTop, tbX, B + 2.35, tbZ, 1.2, 1.2, 0.1, 32);
   chair(ffFurn, tbX - 1.6, tbZ - 0.3, -0.25, B + 0.01, M(0x2e2e2e, 0.4, 0.5)); chair(ffFurn, tbX + 1.5, tbZ - 0.9, Math.PI + 0.55, B + 0.01, M(0x2e2e2e, 0.4, 0.5)); chair(ffFurn, tbX + 1.0, tbZ + 1.4, Math.PI - 0.9, B + 0.01, M(0x2e2e2e, 0.4, 0.5));
-  plant(ffFurn, isV11 ? 13.5 : 1.8, isV11 ? 5.1 : -9.8, B, 1.05, potGrey);
+  plant(ffFurn, isV11 ? 5.3 : 1.8, isV11 ? 5.1 : -9.8, B, 1.05, potGrey);
   if (isV11) {
-    chair(ffFurn, 18.2, 4.3, -Math.PI * 0.42, B + 0.01, woodMid, cushion);
-    plant(ffFurn, 26.8, 5.1, B + 0.01, 0.95);
+    chair(ffFurn, 7.6, 3.8, -Math.PI * 0.32, B + 0.01, woodMid, cushion);
+    plant(ffFurn, 18.5, 5.1, B + 0.01, 0.95);
   }
 
   // Roof & Balcony Canopy & Skylight
   const RY = B + H, RP = RY + 0.5;
-  slab(roof, shapeFrom(FFL, []), RY, 0.5, [plaster, slabEdge]);
-  const roofParapets = isV11
-    ? [[0, 12.75, ZSI, ZSF], [12.00, 12.75, 0, ZSI], [12.75, W, -0.75, 0], [0, 0.75, -30.875, ZSI], [0.75, 15, -30.875, -30.125], [14.25, 15, -30.125, -ulOutZ], [15, W, -ulOutZ, -ulInZ], [27.09, W, -ulInZ, -0.75]]
-    : [[0, W, -0.75, 0], [0, 0.75, -30.875, -0.75], [0.75, 15, -30.875, -30.125], [14.25, 15, -30.125, -22.0], [15, W, -22.0, -21.25], [27.09, W, -21.25, -0.75]];
-  for (const b of roofParapets) bx(roof, extPaint, b[0], b[1], RP, RP + 2.5, b[2], b[3]);
-  bx(roof, plinthMat, 3, 7, RP, RP + 4, -27, -23);
-  {
-    const cy0 = RY - 0.12, cy1 = RY + 0.42, cX0 = isV11 ? 12.75 : 9.42;
-    bx(roof, frameMat, cX0, W + 0.08, cy0, cy1, ZSF - 0.22, ZSF + 0.18);
-    bx(roof, frameMat, cX0, W + 0.08, cy0, cy1, -0.08, 0.24);
-    bx(roof, frameMat, cX0, cX0 + 0.40, cy0, cy1, 0.24, ZSF - 0.22);
-    bx(roof, frameMat, W - 0.32, W + 0.08, cy0, cy1, 0.24, ZSF - 0.22);
-    const rafters = isV11 ? [17.75, 22.80] : [15.55, 21.65];
-    for (const ox of rafters) {
-      bx(roof, frameMat, ox - 0.14, ox + 0.14, cy0 + 0.02, cy1 - 0.04, 0.24, ZSF - 0.22);
-      bx(roof, ceilLight, ox - 0.05, ox + 0.05, cy0 - 0.02, cy0 + 0.03, 0.55, ZSF - 0.55, { cast: false, edge: false });
+  const roofPts11 = [[0, -ZSF], [4.50, -ZSF], [4.50, 0], [19.36, 0], [19.36, -ZSF], [W, -ZSF], [W, ulOutZ], [15, ulOutZ], [15, 30.875], [0, 30.875]];
+  slab(roof, shapeFrom(isV11 ? roofPts11 : FFL, isV11 ? [CY_OPEN_11] : []), RY, 0.5, [plaster, slabEdge]);
+  if (isV12) {
+    // ---- v1.2 MULTI-TIERED PITCHED MANGALORE CLAY-TILE HIP ROOFS, VERANDAH LEAN-TO & MANDUVA COURTYARD LANTERN ----
+    // 1) Main First Floor Hipped Mangalore Roof (over FF Foyer, Master Bed, Upper Living & Double-Height Living)
+    addMangaloreHipRoof(roof, -1.45, W + 1.45, -27.55, 0.85, RP - 0.15, 4.55, true);
+    // 2) North Master Bath & Private Dress Wing Interlocking Hip Roof
+    addMangaloreHipRoof(roof, -1.35, 16.25, -32.15, -22.20, RP - 0.15, 2.85, false);
+    // 3) Front-Left Stairwell Pavilion Hip Roof
+    addMangaloreHipRoof(roof, -1.35, 5.75, -1.10, ZSF + 1.35, RP - 0.15, 2.55, true);
+    // 4) Sloped Mangalore Clay-Tile Verandah Roof over the 14'10" Shifted Front Balcony (supported on the 3 turned teak pillars!)
+    addMangaloreLeanRoof(roof, 4.35, 19.45, -0.25, ZSF + 1.28, RP - 0.05, B + 8.38);
+    // 5) 2-Storey SE Courtyard "Manduva Logili" Clerestory Tile Skirt + Louvered Teak Drum + Clear Glass Skylight Cap (G.sky)
+    {
+      const ox0 = 18.85, ox1 = W + 1.35, oz0 = -0.45, oz1 = ZSF + 1.35;
+      const ix0 = 20.30, ix1 = 26.80, iz0 = 0.75, iz1 = 5.45;
+      const yE = RP - 0.15, yC = RP + 1.05;
+      const skPos = [], skUvs = [];
+      const addTrap = (A, B, C, D) => {
+        const uL = Math.hypot(B[0] - A[0], B[2] - A[2]) * 0.36, vL = 0.85;
+        skPos.push(...A, ...B, ...C, ...A, ...C, ...D);
+        skUvs.push(0, 0, uL, 0, uL * 0.8, vL, 0, 0, uL * 0.8, vL, uL * 0.2, vL);
+      };
+      addTrap([ox0, yE, oz1], [ox1, yE, oz1], [ix1, yC, iz1], [ix0, yC, iz1]); // Front skirt
+      addTrap([ox1, yE, oz1], [ox1, yE, oz0], [ix1, yC, iz0], [ix1, yC, iz1]); // East side skirt
+      addTrap([ox1, yE, oz0], [ox0, yE, oz0], [ix0, yC, iz0], [ix1, yC, iz0]); // North skirt
+      addTrap([ox0, yE, oz0], [ox0, yE, oz1], [ix0, yC, iz1], [ix0, yC, iz0]); // West skirt
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(skPos, 3));
+      sg.setAttribute('uv', new THREE.Float32BufferAttribute(skUvs, 2));
+      sg.computeVertexNormals();
+      const sm = new THREE.Mesh(sg, mangaloreTileMat); sm.castShadow = sm.receiveShadow = true; sky.add(sm);
+      bx(sky, woodDark, ox0, ox1, yE - 0.18, yE + 0.03, oz1 - 0.12, oz1, { edge: false });
+      bx(sky, woodDark, ox1 - 0.12, ox1, yE - 0.18, yE + 0.03, oz0, oz1, { edge: false });
+      rail(sky, [ox0, yE + 0.03, oz1], [ix0, yC + 0.03, iz1], 0.09, mangaloreRidgeMat);
+      rail(sky, [ox1, yE + 0.03, oz1], [ix1, yC + 0.03, iz1], 0.09, mangaloreRidgeMat);
+      rail(sky, [ox1, yE + 0.03, oz0], [ix1, yC + 0.03, iz0], 0.09, mangaloreRidgeMat);
+      rail(sky, [ox0, yE + 0.03, oz0], [ix0, yC + 0.03, iz0], 0.09, mangaloreRidgeMat);
+      // Raised Burma-teak louvered clerestory ventilation drum + clear glass skylight cap (keeps rain out & floods natural sky light!)
+      for (const [cx, cz] of [[ix0, iz0], [ix0, iz1 - 0.14], [ix1 - 0.14, iz0], [ix1 - 0.14, iz1 - 0.14]]) {
+        bx(sky, woodDark, cx, cx + 0.14, yC, yC + 1.15, cz, cz + 0.14);
+      }
+      for (let ly = yC + 0.22; ly < yC + 1.08; ly += 0.28) {
+        bx(sky, slatWood, ix0, ix1, ly, ly + 0.07, iz1 - 0.10, iz1 - 0.02, { edge: false });
+        bx(sky, slatWood, ix0, ix1, ly, ly + 0.07, iz0 + 0.02, iz0 + 0.10, { edge: false });
+        bx(sky, slatWood, ix1 - 0.10, ix1 - 0.02, ly, ly + 0.07, iz0 + 0.10, iz1 - 0.10, { edge: false });
+        bx(sky, slatWood, ix0 + 0.02, ix0 + 0.10, ly, ly + 0.07, iz0 + 0.10, iz1 - 0.10, { edge: false });
+      }
+      bx(sky, courtGlass, ix0 - 0.24, ix1 + 0.24, yC + 1.15, yC + 1.24, iz0 - 0.24, iz1 + 0.24, { cast: false });
+      bx(sky, woodDark, ix0 - 0.26, ix1 + 0.26, yC + 1.14, yC + 1.26, iz1 + 0.18, iz1 + 0.26);
+      bx(sky, woodDark, ix0 - 0.26, ix1 + 0.26, yC + 1.14, yC + 1.26, iz0 - 0.26, iz0 - 0.18);
+      bx(sky, woodDark, ix0 - 0.26, ix0 - 0.18, yC + 1.14, yC + 1.26, iz0 - 0.18, iz1 + 0.18);
+      bx(sky, woodDark, ix1 + 0.18, ix1 + 0.26, yC + 1.14, yC + 1.26, iz0 - 0.18, iz1 + 0.18);
     }
-    bx(roof, ceilLight, cX0 + 0.6, W - 0.7, cy0 - 0.02, cy0 + 0.02, ZSF - 0.30, ZSF - 0.23, { cast: false, edge: false });
-    for (let lx = cX0 + 0.55; lx < W - 0.45; lx += 0.48) {
-      if (rafters.some(rx => Math.abs(lx - rx) < 0.26)) continue;
-      bx(roof, slatWood, lx, lx + 0.13, cy0 + 0.06, cy1 - 0.10, 0.24, ZSF - 0.22, { edge: false });
+  } else {
+    const roofParapets = isV11
+      ? [[0, 4.50, ZSI, ZSF], [3.75, 4.50, 0, ZSI], [4.50, 19.36, -0.75, 0], [0, 0.75, -30.875, ZSI], [0.75, 15, -30.875, -30.125], [14.25, 15, -30.125, -ulOutZ], [15, W, -ulOutZ, -ulInZ], [27.09, W, -ulInZ, -0.75]]
+      : [[0, W, -0.75, 0], [0, 0.75, -30.875, -0.75], [0.75, 15, -30.875, -30.125], [14.25, 15, -30.125, -22.0], [15, W, -22.0, -21.25], [27.09, W, -21.25, -0.75]];
+    for (const b of roofParapets) bx(roof, extPaint, b[0], b[1], RP, RP + 2.5, b[2], b[3]);
+    bx(roof, plinthMat, 3, 7, RP, RP + 4, -27, -23);
+    {
+      const cy0 = RY - 0.12, cy1 = RY + 0.42, cX0 = isV11 ? 4.50 : 9.42, cX1 = isV11 ? 19.36 : W;
+      bx(roof, frameMat, cX0, cX1 + 0.08, cy0, cy1, ZSF - 0.22, ZSF + 0.18);
+      bx(roof, frameMat, cX0, cX1 + 0.08, cy0, cy1, -0.08, 0.24);
+      bx(roof, frameMat, cX0, cX0 + 0.40, cy0, cy1, 0.24, ZSF - 0.22);
+      bx(roof, frameMat, cX1 - 0.32, cX1 + 0.08, cy0, cy1, 0.24, ZSF - 0.22);
+      const rafters = isV11 ? [9.45, 14.40] : [15.55, 21.65];
+      for (const ox of rafters) {
+        bx(roof, frameMat, ox - 0.14, ox + 0.14, cy0 + 0.02, cy1 - 0.04, 0.24, ZSF - 0.22);
+        bx(roof, ceilLight, ox - 0.05, ox + 0.05, cy0 - 0.02, cy0 + 0.03, 0.55, ZSF - 0.55, { cast: false, edge: false });
+      }
+      bx(roof, ceilLight, cX0 + 0.6, cX1 - 0.7, cy0 - 0.02, cy0 + 0.02, ZSF - 0.30, ZSF - 0.23, { cast: false, edge: false });
+      for (let lx = cX0 + 0.55; lx < cX1 - 0.45; lx += 0.48) {
+        if (rafters.some(rx => Math.abs(lx - rx) < 0.26)) continue;
+        bx(roof, slatWood, lx, lx + 0.13, cy0 + 0.06, cy1 - 0.10, 0.24, ZSF - 0.22, { edge: false });
+      }
+      bx(roof, courtGlass, cX0 + 0.20, cX1 - 0.15, cy1 - 0.06, cy1, 0.15, ZSF - 0.05, { cast: false });
+      bx(roof, coping, cX0 - 0.04, cX1 + 0.12, cy1, cy1 + 0.08, ZSF - 0.25, ZSF + 0.22);
     }
-    bx(roof, courtGlass, cX0 + 0.20, W - 0.15, cy1 - 0.06, cy1, 0.15, ZSF - 0.05, { cast: false });
-    bx(roof, coping, cX0 - 0.04, W + 0.12, cy1, cy1 + 0.08, ZSF - 0.25, ZSF + 0.22);
-  }
-  if (!isV11) {
-    for (const [x, z] of [[19.95, -27.2], [19.95, -22.15], [26.95, -27.2], [26.95, -22.15]]) bx(sky, frameMat, x, x + 0.16, B, B + 2.0, z, z + 0.16);
-    for (let ly = B + 0.35; ly < B + 1.95; ly += 0.38) {
-      bx(sky, slatWood, 19.98, 20.10, ly, ly + 0.10, -27.15, -22.05, { edge: false });
-      bx(sky, slatWood, 20.10, 27.05, ly, ly + 0.10, -27.18, -27.06, { edge: false });
-      bx(sky, slatWood, 27.05, 27.17, ly, ly + 0.10, -27.15, -22.05, { edge: false });
+    if (!isV11) {
+      for (const [x, z] of [[19.95, -27.2], [19.95, -22.15], [26.95, -27.2], [26.95, -22.15]]) bx(sky, frameMat, x, x + 0.16, B, B + 2.0, z, z + 0.16);
+      for (let ly = B + 0.35; ly < B + 1.95; ly += 0.38) {
+        bx(sky, slatWood, 19.98, 20.10, ly, ly + 0.10, -27.15, -22.05, { edge: false });
+        bx(sky, slatWood, 20.10, 27.05, ly, ly + 0.10, -27.18, -27.06, { edge: false });
+        bx(sky, slatWood, 27.05, 27.17, ly, ly + 0.10, -27.15, -22.05, { edge: false });
+      }
+      bx(sky, glass, 19.75, 27.45, B + 2.0, B + 2.06, -27.35, -21.85, { cast: false });
+      for (const z of [-27.35, -25.98, -24.6, -23.22, -21.91]) bx(sky, frameMat, 19.75, 27.45, B + 2.06, B + 2.16, z, z + 0.06);
+      for (const x of [19.75, 23.6, 27.39]) bx(sky, frameMat, x, x + 0.06, B + 2.06, B + 2.16, -27.35, -21.85);
+    } else {
+      // Roof-level architectural glass & teak-louver skylight crowning the 2-storey SE Courtyard shaft (x = 19.36..W, z = 0..ZSF)
+      for (const [x, z] of [[19.40, -0.10], [19.40, ZSF - 0.16], [W - 0.16, -0.10], [W - 0.16, ZSF - 0.16]]) bx(sky, frameMat, x, x + 0.16, RP, RP + 1.85, z, z + 0.16);
+      for (let ly = RP + 0.30; ly < RP + 1.80; ly += 0.36) {
+        bx(sky, slatWood, 19.42, 19.54, ly, ly + 0.09, -0.05, ZSF - 0.05, { edge: false });
+        bx(sky, slatWood, W - 0.14, W - 0.02, ly, ly + 0.09, -0.05, ZSF - 0.05, { edge: false });
+        bx(sky, slatWood, 19.54, W - 0.14, ly, ly + 0.09, ZSF - 0.14, ZSF - 0.02, { edge: false });
+      }
+      bx(sky, courtGlass, 19.22, W + 0.14, RP + 1.85, RP + 1.92, -0.25, ZSF + 0.14, { cast: false });
+      for (const z of [-0.25, 1.95, 4.15, ZSF + 0.08]) bx(sky, frameMat, 19.22, W + 0.14, RP + 1.92, RP + 2.02, z, z + 0.06);
+      for (const x of [19.22, 23.50, W + 0.08]) bx(sky, frameMat, x, x + 0.06, RP + 1.92, RP + 2.02, -0.25, ZSF + 0.14);
     }
-    bx(sky, glass, 19.75, 27.45, B + 2.0, B + 2.06, -27.35, -21.85, { cast: false });
-    for (const z of [-27.35, -25.98, -24.6, -23.22, -21.91]) bx(sky, frameMat, 19.75, 27.45, B + 2.06, B + 2.16, z, z + 0.06);
-    for (const x of [19.75, 23.6, 27.39]) bx(sky, frameMat, x, x + 0.06, B + 2.06, B + 2.16, -27.35, -21.85);
   }
 
   // ---- PHYSICAL 3D ARCHITECTURAL EXHAUST DUCTS, AXIAL FANS, EXTERIOR LOUVER COWLS & ROOF VENT STACK ----
@@ -2761,7 +3410,7 @@ function buildVersionV1(isV11 = false) {
   // 2) Pooja Room Brass-Trimmed Smoke & Heat Axial Exhaust Fan above Mandir -> East Garden
   addWallExhaust(gf, 'x', 27.09, W, isV11 ? -19.55 : -15.12, 8.78, 0, brass);
   // 3) GF Toilet 1 Ceiling Extraction Duct + West Setback Exhaust Cowl
-  bx(gf, laminate, 0.75, 5.95, 8.80, 9.20, -28.25, -27.75, { cut: 0 });
+  bx(gf, laminate, 0.75, isV11 ? 8.35 : 5.95, 8.80, 9.20, -28.25, -27.75, { cut: 0 });
   addWallExhaust(gf, 'x', 0.75, 0.0, -28.0, 8.95, 0);
   // 4) GF Toilet 2 Axial Exhaust Fan above WC -> North Rear Setback
   addWallExhaust(gf, 'z', -44.75, -45.50, 22.60, 8.92, 0);
@@ -2791,23 +3440,23 @@ function buildVersionV1(isV11 = false) {
   label('POOJA', `7' 8.4" × 4'`, isV11 ? 23.6 : 23.2, LG, isV11 ? -19.5 : -15.6, 'gf');
   label('PASSAGE', `4'`, 16.4, LG, -15.0, 'gf');
   label('FOYER', '', 17.3, LG, -19.6, 'gf');
-  label('COURTYARD', isV11 ? '2 glass walls · 2 glass windows' : '2 glass walls · porous jali', isV11 ? 23.3 : 23.6, LG, isV11 ? 2.8 : -24.5, 'gf');
+  label('COURTYARD', isV11 ? '2-storey shaft · front closed · side glass' : '2 glass walls · porous jali', isV11 ? 23.3 : 23.6, LG, isV11 ? 2.8 : -24.5, 'gf');
   label('KITCHEN', isV11 ? `13' 1" × 8' 10.8"` : `8' 8.8" × 8' 10.8"`, isV11 ? 7.3 : 9.0, LG, -13.2, 'gf');
   label('UTILITY', isV11 ? `13' 1" × 4' 5" · Under Stair` : `4' × 8' 10.8"`, isV11 ? 8.8 : 2.75, LG, isV11 ? -6.0 : -14.0, 'gf');
   label('DINING', `14' 3.2" × 8' 1.2"`, 7.8, LG + 1, -22.0, 'gf');
   label('BED', `13' × 12'`, 6.0, LG + 1, -40.0, 'gf');
-  label('TOILET', `9' 2.8" × 6'`, 5.6, LG, -29.6, 'gf');
-  label('BED', `12' 11.6" × 12'`, 21.5, LG + 1, -33.0, 'gf');
-  label('DRESS', `4'`, 15.9, LG, -42.0, 'gf');
-  label('TOILET', `8' 11.6" × 5'`, 21.8, LG, -41.8, 'gf');
+  label('TOILET', isV11 ? `9' 3" × 5' 6"` : `9' 2.8" × 6'`, 5.6, LG, -29.6, 'gf');
+  label('BED', isV11 ? `13' × 12'` : `12' 11.6" × 12'`, 21.5, LG + 1, -33.0, 'gf');
+  label('DRESS', isV11 ? `4' × 5' 6"` : `4'`, 15.8, LG, -42.1, 'gf');
+  label('TOILET', isV11 ? `9' × 5' 6"` : `8' 11.6" × 5'`, isV11 ? 22.8 : 21.8, LG, -41.8, 'gf');
   label('STAIR', isV11 ? 'UP ← Short then ↑ Long' : 'UP ← then N', isV11 ? 4.5 : 8.5, isV11 ? 4.2 : 7.5, isV11 ? 4.1 : -2.3, 'gf');
-  label('BALCONY', isV11 ? `15' 1" × 6' 5"` : `18' 4" × 5'`, isV11 ? 20.3 : 18.7, B + 1.0, ZSF / 2, 'ff');
-  label('UPPER LIVING', `12' 5.6" × 8' 1.2"`, 21.0, LF, -16.6 - ulShift, 'ff');
-  label(isV11 ? 'FF FOYER & GALLERY' : 'FOYER', isV11 ? `15' × 13' 3"` : '', isV11 ? 10.5 : 7.0, LF, isV11 ? -3.8 : -9.7, 'ff');
-  if (isV11) label('OPEN TO BELOW', 'front stair atrium', 7.4, B + 2.0, 4.0, 'ff');
+  label('BALCONY', isV11 ? `14' 10" × 6' 5"` : `18' 4" × 5'`, isV11 ? 11.9 : 18.7, B + 1.0, ZSF / 2, 'ff');
+  label('UPPER LIVING', isV11 ? `12' 6" × 8' 6" · Sliding Terrace Door` : `12' 5.6" × 8' 1.2"`, 21.0, LF, -16.6 - ulShift, 'ff');
+  label(isV11 ? 'FF FOYER & GALLERY' : 'FOYER', isV11 ? `15' × 10' 3"` : '', isV11 ? 11.2 : 7.0, LF, isV11 ? -5.2 : -9.7, 'ff');
+  if (isV11) label('COURTYARD (UPPER)', `7' 7" × 5' 8" · Open to GF`, 23.3, B + 2.2, 2.8, 'ff');
   label('BED', `13' 6" × 12'`, 6.0, LF + 1, -19.0, 'ff');
   label('TOILET', `9' 2.8" × 6'`, 5.6, LF, -27.2, 'ff');
-  label('DRESS', '', 12.2, LF, -27.2, 'ff');
+  label('DRESS', isV11 ? 'Private Enclosed' : '', 12.2, LF, -27.2, 'ff');
   label('OPEN TERRACE', 'lounge · sun deck · BBQ', 17.2, B + 3.6, isV11 ? -35.2 : -33.2, 'ff');
   label('OPEN TO BELOW', isV11 ? `16' 3" × 8' 2" · double-height living` : 'double-height living', 22.8, B + 2.0, isV11 ? -8.9 : -6.0, 'ff');
 
@@ -2832,13 +3481,13 @@ function buildVersionV1(isV11 = false) {
   if (isV11) {
     SPACES[6] = { id: 'kitchen', name: 'Expanded Open Kitchen', floor: 'gf', dims: `13' 1" × 8' 10.8"`, sqft: 117, mat: 'Calacatta & Granite', b: [0.75, 13.86, -17.53, -8.63], cam: [[6.5, 5.2, -20.2], [7.5, 3.2, -10.5]] };
     SPACES[7] = { id: 'utility', name: 'Utility & Laundry Room', floor: 'gf', dims: `13' 1" × 4' 5" Under Stair`, sqft: 58, mat: 'Anti-Skid Slate', b: [0.75, 13.86, -8.25, -3.80], cam: [[5.5, 5.0, -7.8], [10.5, 2.5, -5.0]] };
-    SPACES[12] = { id: 'balc', name: 'Expanded Covered Balcony', floor: 'ff', dims: `15' 1" × 6' 5"`, sqft: 97, mat: 'Travertine & Teak', b: [12.75, 27.84, 0, 6.4], cam: [[14.4, B + 5.0, 5.2], [24.0, B + 3.2, 2.5]] };
-    SPACES.shift(); // SE Sit-Out slot is now the relocated SE Courtyard!
+    SPACES[12] = { id: 'balc', name: 'Shifted Front Covered Balcony', floor: 'ff', dims: `14' 10" × 6' 5"`, sqft: 95, mat: 'Travertine & Teak Canopy', b: [4.50, 19.36, 0, 6.4], cam: [[6.2, B + 5.0, 4.8], [18.5, B + 3.4, 2.6]] };
+    SPACES.shift(); // SE Sit-Out slot is now the 2-storey SE Courtyard!
     SPACES.splice(1, 0,
       { id: 'lounge11', name: 'Extended Front Entrance Foyer', floor: 'gf', dims: `18' × 9' 1"`, sqft: 164, mat: 'Left-Shifted MD & Stairs', b: [0.75, 19.36, -3.43, 5.65], cam: [[14.8, 5.0, 4.2], [4.2, 4.2, 0.8]] }
     );
     SPACES.push(
-      { id: 'study11', name: 'FF Foyer & Courtyard Gallery', floor: 'ff', dims: `15' × 13' 3"`, sqft: 186, mat: 'Calacatta & Glass Rail', b: [3.75, 18.75, -11.0, 2.25], cam: [[14.5, B + 5.0, -7.5], [7.5, B + 1.5, 3.2]] }
+      { id: 'study11', name: 'FF Foyer & Courtyard Gallery', floor: 'ff', dims: `15' × 10' 3"`, sqft: 154, mat: 'Calacatta & Glass Rail', b: [3.75, 18.75, -11.0, -0.75], cam: [[14.5, B + 5.0, -7.5], [12.0, B + 3.0, 2.0]] }
     );
   }
   VER_CAMS = {
@@ -2853,10 +3502,16 @@ function buildVersionV1(isV11 = false) {
     const sp = id => SPACES.find(s => s.id === id);
     Object.assign(sp('living'), { b: [14.23, 27.09, -16.75, -0.14], cam: [[22.8, 5.2, -4.2], [17.5, 3.3, -12.2]] });
     Object.assign(sp('pooja'), { name: 'Pooja Room (North Entry)', dims: `7' 8" × 4' 1"`, sqft: 31, b: [20.1, 27.09, -21.6, -17.5], cam: [[23.5, 4.8, -24.8], [26.0, 3.4, -19.5]] });
-    Object.assign(sp('foyer'), { name: 'Entrance Hall', dims: `12' × 9'`, sqft: 108, b: [15.02, 27.09, -27.0, -22.0], cam: [[16.0, 4.8, -22.5], [24.0, 3.8, -26.0]] });
-    label('ENTRANCE HALL', `12' × 9' · East Garden Door`, 22.4, LG, -24.8, 'gf');
-    Object.assign(sp('court'), { name: 'South-East Courtyard', dims: `7' 7" × 5' 8"`, sqft: 43, mat: 'Natural Soil & Glass', b: [19.36, 27.84, -0.14, 6.4], cam: [[14.6, 4.7, 2.8], [23.8, 3.4, 2.6]] });
-    Object.assign(sp('uppr'), { b: [14.63, 27.09, -25.50, -17.00], cam: [[15.6, B + 5.0, -24.0], [23.2, B + 1.8, -9.2]] });
+    Object.assign(sp('foyer'), { name: 'Entrance Hall', dims: `12' × 8' 6"`, sqft: 102, b: [15.02, 27.09, -26.5, -22.0], cam: [[16.0, 4.8, -22.5], [24.0, 3.8, -25.6]] });
+    label('ENTRANCE HALL', `12' × 8' 6" · East Garden Door`, 22.4, LG, -24.4, 'gf');
+    Object.assign(sp('bed1'), { dims: `13' × 12' (Symmetrical)`, sqft: 156, b: [0.75, 13.73, -44.75, -32.75] });
+    Object.assign(sp('bed2'), { dims: `13' × 12' (Symmetrical)`, sqft: 156, b: [14.11, 27.09, -38.88, -26.88] });
+    Object.assign(sp('toil2'), { name: 'Enclosed Dress & Toilet 2', dims: `4'×5'6" + 9'×5'6"`, sqft: 71, b: [14.11, 27.09, -44.75, -39.25] });
+    Object.assign(sp('court'), { name: '2-Storey SE Courtyard (Angan)', dims: `7' 7" × 5' 8" · 20.5' Shaft`, sqft: 43, mat: 'Closed Front · Side Glass & Skylight', b: [19.36, 27.84, -0.14, 6.4], cam: [[14.6, 4.7, 2.8], [23.8, 5.4, 2.6]] });
+    Object.assign(sp('uppr'), { dims: `12' 6" × 8' 6" · Terrace Slider`, b: [14.63, 27.09, -25.50, -17.00], cam: [[15.6, B + 5.0, -24.0], [23.2, B + 1.8, -9.2]] });
+    SPACES.push(
+      { id: 'ffdress', name: 'FF Private Enclosed Dressing', floor: 'ff', dims: `3' 11" × 6' · Private`, sqft: 24, mat: 'Enclosed · No Terrace Window', b: [10.36, 14.25, -30.13, -24.13], cam: [[12.2, B + 4.8, -21.0], [12.3, B + 3.4, -28.0]] }
+    );
     Object.assign(sp('terrace'), { b: [0.75, 27.09, -44.75, -26.25] });
     VER_CAMS.court = [[14.6, 4.7, 2.8], [23.8, 3.4, 2.6]];
     VER_CAMS.living = [[22.8, 5.2, -4.2], [17.5, 3.3, -12.2]];
@@ -3418,15 +4073,25 @@ function refreshSceneMaterialCache() {
 let curLang = 'en';
 
 const TE_VER = {
+  v1_2: {
+    optPlan: 'v1.2 · సాంప్రదాయ మంగళూరు పెంకు ఎలివేషన్ (2,598 చ.అ.)',
+    optQuick: '🏛️ v1.2 · సాంప్రదాయ ఎలివేషన్ (2,598 చ.అ.)',
+    sub: 'ఏలూరు · v1.2 సాంప్రదాయ ఆంధ్ర ఎలివేషన్ (మంగళూరు పెంకు & టేకు) · 2,598 చ.అ.',
+    foot: 'గ్రౌండ్ 1,524 + మొదటి 1,074 = 2,598 చ.అ. · 16 ద్వారాలు · 24 కిటికీలు',
+    axis: '27.84\' × 51.9\' · మంగళూరు పెంకు పైకప్పు · టేకు స్తంభాల వరండా',
+    gain: 'సాంప్రదాయ ఎలివేషన్ · వాస్తు',
+    badges: ['🏛️ మంగళూరు పెంకు పైకప్పు', '🪵 టేకు స్తంభాలు & ఛజ్జాలు', '🌿 మండువా స్కైలైట్ & తులసి కోట'],
+    note: 'v1.1 వాస్తు ప్లాన్ (16 ద్వారాలు, 24 కిటికీలు) ఆధారంగా నిర్మించిన సాంప్రదాయ ఆంధ్ర / కోనసీమ ఎలివేషన్: ఏటవాలు మంగళూరు పెంకు పైకప్పులు, ఇత్తడి కలశాలు, మండువా కోర్ట్‌యార్డ్ లాంతరు, చెక్కిన బర్మా టేకు స్తంభాల బాల్కనీ, సింహద్వారం, అరుగు, కిటికీ ఛజ్జాలు, టెర్రకోట జాలీ + మనీ-ప్లాంట్ వాల్ మరియు ముందు తులసి కోట.'
+  },
   v1_1: {
-    optPlan: 'v1.1 · ఆగ్నేయ కోర్ట్‌యార్డ్ & 15\'1" బాల్కనీ (2,598 చ.అ.)',
-    optQuick: '📐 v1.1 · SE కోర్ట్‌యార్డ్ + బాల్కనీ (2,598 చ.అ.)',
-    sub: 'ఏలూరు · v1.1 ఆగ్నేయ కోర్ట్‌యార్డ్ & 15\'1" బాల్కనీ · 2,598 చ.అ.',
-    foot: 'గ్రౌండ్ 1,524 + మొదటి 1,074 = 2,598 చ.అ.',
-    axis: '27.84\' × 51.9\' · SE కోర్ట్‌యార్డ్ · 15\'1" బాల్కనీ',
-    gain: '+365 చ.అ. · కోర్ట్‌యార్డ్ + బాల్కనీ',
-    badges: ['🌿 SE పనోరమిక్ గాజు కోర్ట్‌యార్డ్', '🌅 15\'1" కవర్డ్ బాల్కనీ', '🛕 ఉత్తర ప్రవేశ పూజ గది'],
-    note: 'కోర్ట్‌యార్డ్‌ను ముందు మూల (South-East) కు మార్చడంతో 18\'×9\'1" విశాలమైన ముందు ఫోయర్ ఏర్పడింది; కోర్ట్‌యార్డ్‌కు 2 లోపలి గాజు గోడలు & 2 బయటి పెద్ద గాజు కిటికీలు, పైన 15\'1" బాల్కనీ, మెట్ల క్రింద యుటిలిటీ, మరియు ఉత్తర ప్రవేశ పూజ గది ఉన్నాయి.'
+    optPlan: 'v1.1 · ముందు మనీ-ప్లాంట్ వాల్ & 2-అంతస్తుల కోర్ట్‌యార్డ్ (2,598 చ.అ.)',
+    optQuick: '📐 v1.1 · 16 ద్వారాలు · 24 కిటికీలు (2,598 చ.అ.)',
+    sub: 'ఏలూరు · v1.1 · 16 ద్వారాలు & 24 కిటికీలు (సరి సంఖ్య) · 2,598 చ.అ.',
+    foot: 'గ్రౌండ్ 1,524 + మొదటి 1,074 = 2,598 చ.అ. · 16 ద్వారాలు · 24 కిటికీలు',
+    axis: '27.84\' × 51.9\' · మనీ-ప్లాంట్ ఫ్రంట్ వాల్ · 2-అంతస్తుల కోర్ట్‌యార్డ్',
+    gain: '16 ద్వారాలు · 24 కిటికీలు · వాస్తు',
+    badges: ['🌿 ముందు మనీ-ప్లాంట్ గ్రీన్ వాల్', '🪟 FF కోర్ట్‌యార్డ్ ముందు కిటికీ', '🚪 16 ద్వారాలు · 24 కిటికీలు (సరి)'],
+    note: 'ముందు గోడపై అందమైన మనీ-ప్లాంట్ (Golden Pothos) & టేకు డిజైన్ వాల్, 2-అంతస్తుల కోర్ట్‌యార్డ్ పై అంతస్తులో ముందు కిటికీ + పక్క గాజు కిటికీలు, 14\'10" కవర్డ్ బాల్కనీ, బాత్‌రూమ్ 1 కొత్త డోర్ & తూర్పు షవర్, మరియు వాస్తు ప్రకారం సరి సంఖ్యలో 16 ద్వారాలు & 24 కిటికీలు (12 GF + 12 FF).'
   },
   v1: {
     optPlan: 'v1 · ఒరిజినల్ PDF ప్లాన్ (NEW.pdf · 2,233 చ.అ.)',
@@ -3542,6 +4207,7 @@ const TE_MAP = {
 
   // View Tab
   'Architectural plan version': 'ఇంటి ప్లాన్ వెర్షన్',
+  'Roof tile colour': 'పైకప్పు పెంకు రంగు',
   '🎬 Guided House Walkthrough (All Aspects)': '🎬 ఇంటి పూర్తి 3D వాక్‌త్రూ (అన్ని భాగాలు)',
   'Show 3D Vastu 9-Zone Mandala Compass': '3D వాస్తు 9-భాగాల మండల దిక్సూచి',
   'Eluru map & survey overlay': 'ఏలూరు మ్యాప్ & సర్వే లేఅవుట్',
@@ -3711,6 +4377,17 @@ const TE_MAP = {
   'Upper Living': 'పై అంతస్తు ఫ్యామిలీ హాల్',
   'FF Master Bedroom': 'మొదటి అంతస్తు మాస్టర్ బెడ్‌రూమ్',
   'Open Terrace Deck': 'ఓపెన్ టెర్రస్ డెక్',
+  'East-closed angan · front & interior glass': 'తూర్పు మూసిన అంగణం · ముందు & లోపలి గాజు',
+  'Private Enclosed': 'ప్రైవేట్ మూసిన డ్రెస్సింగ్',
+  "4' × 5' 6\" · Enclosed": "4' × 5' 6\" · మూసిన డ్రెస్సింగ్",
+  "12' 6\" × 8' 6\" · Sliding Terrace Door": "12' 6\" × 8' 6\" · టెర్రస్ స్లైడింగ్ డోర్",
+  'COURTYARD (UPPER)': 'కోర్ట్‌యార్డ్ (పై భాగం)',
+  '2-storey shaft · front closed · side glass': '2-అంతస్తుల కోర్ట్‌యార్డ్ · ముందు గోడ · పక్క గాజు',
+  "7' 7\" × 5' 8\" · Open to GF": "7' 7\" × 5' 8\" · క్రిందికి ఓపెన్",
+  '2-Storey SE Courtyard (Angan)': '2-అంతస్తుల ఆగ్నేయ అంగణం (కోర్ట్‌యార్డ్)',
+  'Shifted Front Covered Balcony': 'ముందు కవర్డ్ బాల్కనీ (14\'10")',
+  'Enclosed Dress & Toilet 2': 'మూసిన డ్రెస్సింగ్ & బాత్‌రూమ్ 2',
+  'FF Private Enclosed Dressing': 'మొదటి అంతస్తు ప్రైవేట్ డ్రెస్సింగ్ గది',
   "16' 3\" × 8' 2\" · double-height living": "16' 3\" × 8' 2\" · డబుల్-హైట్ లివింగ్ సీలింగ్",
   'NE Ishanya Verandah': 'ఈశాన్య వరండా',
   'NE Pooja Mandir': 'ఈశాన్య పూజ మందిరం',
@@ -3892,7 +4569,7 @@ function applyLanguage(lang, silent = false) {
     const k = sp.dataset.i18n;
     sp.textContent = isTe ? (TE_MAP[k] || k) : k;
   });
-  ['v1_1', 'v1', 'v2', 'v3'].forEach(vk => {
+  ['v1_2', 'v1_1', 'v1', 'v2', 'v3'].forEach(vk => {
     const op1 = document.querySelector(`#planVer option[value="${vk}"]`);
     const op2 = document.querySelector(`#qVer option[value="${vk}"]`);
     if (op1) {
@@ -4057,13 +4734,15 @@ function toggleLanguage() {
 }
 
 const EN_SHORT_SUB = {
-  v1_1: 'Eluru · v1.1 SE Courtyard · 2,598 sq.ft',
+  v1_2: 'Eluru · v1.2 Vernacular · 2,598 sq.ft',
+  v1_1: 'Eluru · v1.1 Modern · 2,598 sq.ft',
   v1:   'Eluru · v1 Original PDF · 2,233 sq.ft',
   v2:   'Eluru · v2 Vastu 4BHK · 3,555 sq.ft',
   v3:   'Eluru · v3 Vastu 5BHK · 3,895 sq.ft'
 };
 const TE_SHORT_SUB = {
-  v1_1: 'ఏలూరు · v1.1 · 2,598 చ.అ.',
+  v1_2: 'ఏలూరు · v1.2 సాంప్రదాయ · 2,598 చ.అ.',
+  v1_1: 'ఏలూరు · v1.1 మోడరన్ · 2,598 చ.అ.',
   v1:   'ఏలూరు · v1 PDF · 2,233 చ.అ.',
   v2:   'ఏలూరు · v2 వాస్తు 4BHK · 3,555 చ.అ.',
   v3:   'ఏలూరు · v3 వాస్తు 5BHK · 3,895 చ.అ.'
@@ -4084,14 +4763,16 @@ function updateVersionBanner(ver) {
   document.getElementById('verNote').textContent = info.note;
   const allBtn = document.querySelector('#spaceFilter button[data-sf="all"]');
   if (allBtn) allBtn.textContent = isTe ? `అన్నీ (${SPACES.length})` : `All (${SPACES.length})`;
+  if (typeof syncRoofTileUI === 'function') syncRoofTileUI();
 }
 
 function setPlanVersion(ver, silent = false) {
-  if (!VERSION_INFO[ver]) ver = 'v1_1';
+  if (!VERSION_INFO[ver]) ver = 'v1_2';
   curVer = ver;
   clearHouse();
-  if (ver === 'v1') buildVersionV1(false);
-  else if (ver === 'v1_1') buildVersionV1(true);
+  if (ver === 'v1') buildVersionV1(false, false);
+  else if (ver === 'v1_2') buildVersionV1(true, true);
+  else if (ver === 'v1_1') buildVersionV1(true, false);
   else if (ver === 'v3') buildVersionV2(true);
   else buildVersionV2(false);
   refreshSceneMaterialCache();
@@ -4745,9 +5426,10 @@ document.getElementById('resetBtn').onclick = () => {
   document.getElementById('sunArcChk').checked = sunArcGrp.visible = false;
   setVastuGrid(false);
   document.getElementById('doorsOpen').checked = true;
-  setPlanVersion('v1_1', true);
+  setPlanVersion('v1_2', true);
+  setRoofTileColor('terracotta', true);
   setMapMode('sat'); applyStyle('pbr'); setLighting('day'); setMode('full'); setCut(10); selectCam('iso'); syncRanges();
-  toast('Studio reset to v1.1 Extended Front & Flipped L-Stair');
+  toast('Studio reset to v1.2 Vernacular Elevation');
 };
 
 /* =====================================================================
@@ -4833,8 +5515,8 @@ function buildExhaustStreamsForCurrentVer() {
   clearFlowGroup(exhGF, exhaustLabels, exhaustArrows);
   while (exhFF.children.length) exhFF.remove(exhFF.children[0]);
 
-  if (curVer === 'v1_1' || curVer === 'v1') {
-    const is11 = curVer === 'v1_1';
+  if (curVer === 'v1_2' || curVer === 'v1_1' || curVer === 'v1') {
+    const is11 = curVer === 'v1_2' || curVer === 'v1_1';
     // 1. Kitchen Chimney & West Duct Exhaust (Amber-Orange #f97316)
     addFlowStream(exhGF, exhaustArrows, [
       [9.05, 3.15, -9.55], [9.05, 5.2, -9.35], [9.05, 8.95, -8.98],
@@ -4904,8 +5586,8 @@ function buildWindStreamsForCurrentVer() {
   clearFlowGroup(windGF, windLabels, windArrows);
   while (windFF.children.length) windFF.remove(windFF.children[0]);
 
-  if (curVer === 'v1_1' || curVer === 'v1') {
-    const is11 = curVer === 'v1_1';
+  if (curVer === 'v1_2' || curVer === 'v1_1' || curVer === 'v1') {
+    const is11 = curVer === 'v1_2' || curVer === 'v1_1';
     if (windDir === 'east') {
       // EAST MORNING GARDEN BREEZE: enters East Garden Door, Living East Window & Bed 2 East Window -> sweeps West!
       addFlowStream(windGF, windArrows, [
@@ -5113,7 +5795,7 @@ let tourSavedState = null;
 
 function buildTourChapters(ver) {
   const isTe = curLang === 'te';
-  if (ver === 'v1_1') {
+  if (ver === 'v1_1' || ver === 'v1_2') {
     const chs = [
       { zone: 'SITE & CONTEXT', title: 'Plot 3 · Janaki Nagar Aerial Arrival',
         desc: 'Aerial overview of Plot 3 (40.3\' × 67.0\') in Janaki Nagar, Eluru with 10m/12m roads, paved footpaths, storm drains, and landscaped setbacks.',
@@ -5558,7 +6240,20 @@ function loop(now) {
   let initLang = q.get('lang');
   if (!initLang) { try { initLang = localStorage.getItem('house3d_lang'); } catch (_) {} }
   curLang = initLang === 'te' ? 'te' : 'en';
-  setPlanVersion(q.get('ver') || 'v1_1', true);
+  let initTile = q.get('tile');
+  if (!initTile) { try { initTile = localStorage.getItem('house3d_tile'); } catch (_) {} }
+  if (initTile && ROOF_TILE_PALETTES[initTile]) setRoofTileColor(initTile, true);
+  setPlanVersion(q.get('ver') || 'v1_2', true);
+  document.querySelectorAll('#tileSwatches .tile-chip').forEach(btn => {
+    btn.onclick = () => setRoofTileColor(btn.dataset.tile, false);
+  });
+  const qTileEl = document.getElementById('qTile');
+  if (qTileEl) {
+    qTileEl.onclick = () => {
+      const idx = (ROOF_TILE_ORDER.indexOf(curRoofTile) + 1) % ROOF_TILE_ORDER.length;
+      setRoofTileColor(ROOF_TILE_ORDER[idx], false);
+    };
+  }
   setMapMode('sat'); setLighting('day'); applyCut(); updateVis(); applyLanguage(curLang, true); syncRanges();
   if (q.get('seed')) { document.body.dataset.seed = q.get('seed'); document.querySelectorAll('#seedPicker .seed-dot').forEach(d => d.classList.toggle('on', d.dataset.seed === q.get('seed'))); }
   if (q.get('map')) setMapMode(q.get('map'));
